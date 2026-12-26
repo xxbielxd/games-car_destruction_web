@@ -73,3 +73,7 @@ A direção local de d985450 foi aprovada pelo jogador. D10 · Preservar a físi
 - A montagem dos painéis em src/server/Vehicle.luau e o controle de câmera em src/client/Startup.client.luau são compartilhados. O experimento usa quatro rodas com suspensão e simulação local. O driver original permanece exclusivo do lugar padrão.
 - Suítes Luau aprovadas, incluindo tests/raycer.test.luau. Ambos os lugares foram gerados. No Studio, T no Raycer mostrou 0,00 de deriva e 146,1 studs de avanço. U mostrou 28,3 à direita e 62,2 à frente, com parada. R retornou à largada. Referência anterior d985450 em U foi 16,1 à direita e 71,4 à frente. Uma execução por versão não mede preferência. T no Raycer é local, no padrão é medido pelo servidor.
 - Pendente ouvir a preferência entre as versões e completar a avaliação manual T02. Manter o experimento fora do multiplayer.
+
+### 2026-12-26 · P1-03 · Velocidade
+
+D11 · O jogador percebeu pouca diferença entre os chassis e pediu mais velocidade e freio de mão. Manter o arcade aprovado como principal para a derrapagem. Em roblox/src/shared/Drive.luau e roblox/experiment/Tune.luau, aumentar a máxima de 80 para 96 studs/s e a aceleração de 34 para 42 studs/s². Freio reto de 95 para 100 studs/s² para manter parada em até um segundo. Ré e esterço comum preservados. Suítes e builds passaram. O ensaio de reta em tests/drive.test.luau passou a exigir velocidade 96 e distância de 177 a 181 studs a 30, 60 e 120 Hz.

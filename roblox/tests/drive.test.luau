@@ -1,7 +1,7 @@
 local drive = require("../src/shared/Drive")
 assert(drive.step(0, 0, false, 1) == 0)
-assert(drive.step(0, 1, false, 1) == 34)
-assert(drive.step(75, 1, false, 1) == 80)
+assert(drive.step(0, 1, false, 1) == 42)
+assert(drive.step(75, 1, false, 1) == 96)
 assert(drive.step(60, -1, false, 0.5) == 27.5)
 assert(drive.step(0, -1, false, 1) == -28)
 assert(drive.step(60, 1, true, 1) == 0)
@@ -19,7 +19,8 @@ for _, hz in {30, 60, 120} do
         speed = drive.step(speed, 1, false, 1 / hz)
         distance += speed / hz
     end
-    assert(distance > 145 and distance < 150)
+    assert(speed == 96)
+    assert(distance > 177 and distance < 181)
     for _ = 1, hz do
         speed = drive.step(speed, 0, true, 1 / hz)
     end

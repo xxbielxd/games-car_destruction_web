@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P1-02 em validação. Próximo passo — colher a preferência entre a direção aprovada e o Raycer experimental em P1-03 e completar a avaliação manual T02 antes de P2.
+**Última atualização em 26/12/2026.** P1-02 em validação. Próximo passo — testar o freio de mão no arcade com a nova velocidade e completar T02 antes de P2.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
