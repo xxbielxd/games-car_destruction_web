@@ -124,6 +124,7 @@ local function vehicleFX(car)
             return a
         end
         local trail = Instance.new("Trail")
+        trail.Name = "RastroNitro"
         trail.Attachment0,trail.Attachment1 = outlet(-0.82),outlet(-0.34)
         trail.Color,trail.Transparency = ColorSequence.new(ice,rgb(25,121,255)),NumberSequence.new(0,1)
         trail.FaceCamera,trail.LightEmission,trail.Lifetime = true,1,0.145

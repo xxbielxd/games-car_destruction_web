@@ -36,7 +36,9 @@ O rastro deve aparecer em azul, a faixa verde deve contornar também o para-choq
 1. No Studio solo, antes de sair, T posiciona dois carros no raio da plataforma e inicia a contagem. O laranja está mais perto. Ao ver PRESSIONE SHIFT, toque Shift. O ensaio tenta gastar a mesma carga de novo, lê a velocidade e confere o fim do impulso em dois segundos. Verifique o rastro azul.
 2. O carro é reposicionado no ponto oeste. O azul atinge a traseira. O medidor verde deve perder pontos sem baixar a vida de 200. O ponto leste renova até 20 por mais 10 s. Ver T07 OK com velocidade acima de 100, dano absorvido e tempo. Aguardar os contadores. N deve limpar a carga, a blindagem, contadores e efeitos.
 3. Repetir a coleta livre com Shift+V, W pelo centro e Shift apenas com carga. Frear cancela o impulso. Usar R, confirmar que não duplica a carga, contornar a ilha até o lado externo. Testar N durante o bônus. Os itens reaparecem após 12 s no centro e 15 s em cada lateral. Para pegar novamente é preciso sair do raio e entrar após a reposição.
-4. Em F7, repetir a disputa. Comparar nos dois clientes o item indisponível, o rastro e o contorno verde. Nenhum espectador pode ativar o nitro. Repetir a bateria de efeitos em P4-02.
+4. Em F7, seguir o passo 4 de T06. Na frontal, conferir apenas uma carga e o ponto central indisponível nos dois clientes. Nas laterais, cada piloto atravessa uma caixa e freia junto ao escudo. Devem restar duas caixas. Ambos devem ver duas faixas verdes e 20 HP de proteção. Ao tentar ativar os dois nitros, só o dono da carga deixa rastros. O freio corta o impulso. Aguardar a expiração das faixas e conferir quatro caixas e zero cargas na revanche.
+
+5. Na entrada tardia do passo 3 de T06, confirmar que o espectador não pode ativar nitro. Repetir a bateria de efeitos em P4-02.
 
 ### T02 · Pátio 07
 
@@ -75,7 +77,7 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Aguarde DUELO e dois carros com 200 de vida. Clique na pista e use W ou Enter. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
 2. Feche a janela do piloto laranja durante o duelo. Confira vitória azul, vencedor no topo, indicação SAIU e retorno ao solo com dois bots após 8 s. Encerre a sessão pelo botão vermelho.
 3. Repita com 1 cliente. Inicie com W e use o monitor com + para adicionar 1 jogador durante a rodada. O segundo observa até a próxima largada. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Verifique a transição para duelo com dois carros intactos.
-4. Para a regressão controlada, gere e abra apenas `roblox/build/Arena-T06.rbxlx` sem conectar o Rojo. F7 com 2 clientes. [StudioDuel](../roblox/tests/studio/StudioDuel/init.luau) atrasa o registro do segundo piloto, injeta comandos inválidos e mede contato, empate e revanche. Aguarde o aviso e feche apenas o cliente azul em até 40 s. Confira T06 OK no restante. Este ensaio complementa a entrada real do passo 3.
+4. Para a regressão controlada, gere e abra `roblox/build/Arena-T06.rbxlx` sem conectar o Rojo. F7 com 2 clientes. [StudioDuel](../roblox/tests/studio/StudioDuel/init.luau) atrasa o registro do segundo piloto, injeta comandos inválidos e mede contato, empurrão, itens de T07, empate e revanche. Deixe os dois clientes abertos durante a validade da blindagem e o placar de empate. Só ao ver **T06 - fechar apenas o cliente AZUL** na revanche, feche a janela que indica **VOCÊ / AZUL** em até 40 s. Confira vitória laranja por saída e depois **T06 OK**, dono do nitro e três carros na largada. Este ensaio complementa a entrada real do passo 3.
 5. Encerre a sessão, feche o diagnóstico e volte ao modo Teste da Arena padrão. F5 deve abrir o solo. Não publicar os arquivos de teste.
 
 ## Combate e destruição · Arena padrão
@@ -106,6 +108,8 @@ Shift+H reproduz os mesmos eixos pelo cliente. Esperar T11 L OK. Além dos limit
 ### T12 · Prensagem
 
 Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e ré até 4,6 s. Aos 5,2 s esperar T12 OK, sem dano de aproximação, perda de 12 a 20 pontos apenas por pressão e vida constante após a ré. N restaura a partida.
+
+Após N, aguardar um segundo e repetir com Shift+Q na ilha de concreto. Exigir as mesmas medidas e o fim do contato. Evitar Shift+P, que aciona a câmera livre do Studio.
 
 ### T13 · Capotamento no Studio solo
 

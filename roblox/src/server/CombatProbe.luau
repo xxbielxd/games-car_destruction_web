@@ -2,7 +2,7 @@
 local Probe = {}
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
 local offsets = {G = 0, deckF = 0, F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0, Y = 0,
-    B = 0, island = 0,
+    B = 0, island = 0, pinIsland = 32,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -28,7 +28,7 @@ function Probe.round(session,key)
 end
 
 function Probe.speed(key)
-    if key == "B" or key == "island" then return 0 end
+    if key == "B" or key == "island" or key == "pinIsland" then return 0 end
     if key == "G" or key == "deckF" then return 0 end
     if key == "duel" then return 42 end
     if key == "F" or key == "E" or key == "Y" then return 0 end
@@ -70,11 +70,13 @@ function Probe.start(session, key, now)
         return
     end
     local z = if key == "P" or key == "H" or key == "localH" then 109.4 else 100
-    if key == "V" then
-        z = -154.7
-        session.car.CFrame = CFrame.new(0,1.24,z+8.85)
+    local x = offsets[key]
+    if key == "V" or key == "pinIsland" then
+        z = if key == "V" then -154.7 else 74.3
+        session.car.CFrame = CFrame.new(x,1.24,z+8.85)
+        key = "V"
     end
-    blue.CFrame = CFrame.new(offsets[key],1.24,z) * CFrame.Angles(0,math.pi/2,0)
+    blue.CFrame = CFrame.new(x,1.24,z) * CFrame.Angles(0,math.pi/2,0)
     blue.AssemblyLinearVelocity = Vector3.zero
     local axis = key:sub(-1)
     if axis == "X" or axis == "Z" then

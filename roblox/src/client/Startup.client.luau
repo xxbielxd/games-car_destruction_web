@@ -88,8 +88,7 @@ local key = Enum.KeyCode
 local watching = "AZUL"
 local viewSlot = 1
 local tests = {T=true, B=true, G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
-local roundTests = {E="fragilePlayer",Y="fragileBots",V="timer"}
-local slowTests = {J=true, K=true, L=true, X=true, Z=true}
+local probeKey = require(shared:WaitForChild("ProbeKey"))
 input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
@@ -111,16 +110,7 @@ input.InputBegan:Connect(function(event, used)
             if event.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
         end
         if run:IsStudio() and not slot and car:GetAttribute("Ready") and tests[event.KeyCode.Name] then
-            pending = event.KeyCode.Name
-            if held[key.LeftShift] or held[key.RightShift] then pending = roundTests[pending] or pending end
-            if pending == "H" and (held[key.LeftShift] or held[key.RightShift]) then pending = "localH" end
-            if pending == "Q" then pending = "duel" end
-            if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
-            if pending == "G" and (held[key.LeftShift] or held[key.RightShift]) then pending = "deckF" end
-            if pending == "B" and (held[key.LeftShift] or held[key.RightShift]) then pending = "island" end
-            if slowTests[pending] and (held[key.LeftShift] or held[key.RightShift]) then
-                pending = "slow" .. pending
-            end
+            pending = probeKey(event.KeyCode.Name,held[key.LeftShift] or held[key.RightShift])
         end
         if event.KeyCode == key.Return and car:GetAttribute("Ready") then
             remote:FireServer(0,0,false,"start",car:GetAttribute("SessionId"))

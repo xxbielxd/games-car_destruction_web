@@ -2,6 +2,12 @@ local objects = require("../src/shared/Obstacles")
 local pressure = require("../src/server/Pressure")
 local probe = require("../src/server/CombatProbe")
 local input = require("../src/shared/TrialInput")
+local key = require("../src/shared/ProbeKey")
+local drive = require("../src/shared/Drive")
+assert(key("P",true)==nil and key("P",false)=="P")
+assert(key("Q",true)=="pinIsland" and key("Q",false)=="duel")
+assert(key("K",true)=="slowK" and key("V",true)=="timer" and key("B",true)=="island")
+assert(probe.allowed("pinIsland") and probe.speed("pinIsland")==0)
 assert(#objects.islands==4 and #objects.crates==4)
 for _,box in objects.islands do
     local x,z = box.x,box.z
@@ -48,5 +54,25 @@ for _,name in {"B","island"} do
     assert(input(name,1.5)==1)
     local gas,brake = input(name,2)
     assert(gas==0 and brake)
+end
+-- T07: two clients must pass one row of boxes and stop before the other.
+local function stopAt(start,signal,hz,delay)
+    local z,speed,wait = start,0,nil
+    for frame=1,5*hz do
+        if z<=signal and not wait then wait=frame+math.ceil(delay*hz) end
+        local brake = wait and frame>=wait
+        speed = drive.step(speed,if brake then 0 else 1,brake,1/hz)
+        z -= speed/hz
+        if speed==0 then return z end
+    end
+    error("no stop")
+end
+for _,hz in {30,60,120} do
+    -- Even 80 ms between server detection and client braking spoils the old run.
+    assert(stopAt(108,6.7,hz,0.08)<-37,"old run fails to stop before second row")
+    for _,delay in {0,0.08,0.15,0.2} do
+        local z = stopAt(78,20,hz,delay)
+        assert(z<=6.7 and z > -37,tostring(z))
+    end
 end
 print("Roadblocks: separating axes, glancing blows, break speed, pin, recovery and detour OK")

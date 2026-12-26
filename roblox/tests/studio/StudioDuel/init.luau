@@ -22,7 +22,7 @@ return function(room,drivers)
         print(result)
         observer:SetAttribute("Stage",result)
     end
-    task.delay(100,function() finish("T06 TIMEOUT "..stage) end)
+    task.delay(135,function() finish("T06 TIMEOUT "..stage) end)
     local function untilTrue(label,fn,limit)
         stage = label
         observer:SetAttribute("Stage",label)
@@ -71,9 +71,12 @@ return function(room,drivers)
         request:InvokeClient(q,"stop")
         task.wait(0.5)
         local left,right = request:InvokeClient(p,"read"),request:InvokeClient(q,"read")
+        local owner = if a.stats.charge then "Orange" else "Blue"
+        assert((a.stats.charge==true)~=(b.stats.charge==true),"one central item")
         for i,s in {left,right} do
             assert(s.Slot == i and s.OrangeLife == 190 and s.BlueLife == 190,s.hud)
             assert(s.hud:find("LARANJA") and s.hud:find("AZUL") and s.hud:find("190 / 200"),s.hud)
+            assert(s.pad>0 and s[owner.."Charge"] and not (s.OrangeCharge and s.BlueCharge),"central item replication")
         end
         local function pose(d,frame)
             d.car.CFrame = frame
@@ -91,6 +94,51 @@ return function(room,drivers)
         local travel = math.round(109.4-b.car.Position.Z)
         assert(travel > 25 and b.stats.life < 190 and b.stats.life >= 184,tostring(travel).." life "..b.stats.life)
         task.wait(0.6)
+        -- Both clients drive through a different crate into a lateral pickup.
+        pose(a,CFrame.new(-60,1.24,78))
+        pose(b,CFrame.new(60,1.24,78))
+        task.wait(0.4)
+        for _,client in {p,q} do request:InvokeClient(client,"go") end
+        -- At 92 studs/s the 42-stud stopping distance reaches row two.
+        -- Brake ahead of each pad, independently of the other client's ping.
+        local braking = {}
+        untilTrue("T07 - aproximação",function()
+            for i,d in {a,b} do
+                if not braking[i] and d.car.Position.Z<=20 then
+                    braking[i] = true
+                    request:InvokeClient(if i==1 then p else q,"brake")
+                end
+            end
+            return braking[1] and braking[2]
+        end,5)
+        untilTrue("T07 - escudos",function() return a.stats.shield==20 and b.stats.shield==20 end,6)
+        task.wait(1.3)
+        assert(a.car.Position.Z > -37 and b.car.Position.Z > -37,"overshot second row")
+        for _,client in {p,q} do
+            local info = request:InvokeClient(client,"read")
+            assert(info.crates==2,"caixas "..info.crates)
+            assert(info.OrangeShield==20 and info.BlueShield==20,"replicated shields")
+            assert(info.OrangeGuard==8 and info.BlueGuard==8 and info.hud:find("20 HP"),info.hud)
+            request:InvokeClient(client,"stop")
+        end
+        local driver = if owner=="Orange" then p else q
+        local rival = if driver==p then q else p
+        request:InvokeClient(rival,"boost")
+        request:InvokeClient(driver,"boost")
+        task.wait(0.55)
+        for _,client in {p,q} do
+            local info = request:InvokeClient(client,"read")
+            assert(info[owner.."Exhaust"]==2 and info.OrangeExhaust+info.BlueExhaust==2,"exhaust replicated")
+        end
+        request:InvokeClient(driver,"brake")
+        untilTrue("T07 - freio",function() return not a.stats.boostEnd and not b.stats.boostEnd end,1)
+        untilTrue("T07 - validade",function() return not a.stats.shield and not b.stats.shield end,11)
+        request:InvokeClient(driver,"stop")
+        task.wait(0.4)
+        for _,client in {p,q} do
+            local info = request:InvokeClient(client,"read")
+            assert(info.OrangeGuard+info.BlueGuard+info.OrangeExhaust+info.BlueExhaust==0,"stale FX")
+        end
         stage = "last hit"
         -- Keep the 60-stud closing test on flat asphalt, clear of the deck.
         pose(a,CFrame.new(0,1.24,121))
@@ -112,6 +160,10 @@ return function(room,drivers)
         untilTrue("rematch",function() return room.duel ~= duel end,11)
         assert(a.stats.life == 200 and b.stats.life == 200 and a.stats.kills == 0 and b.stats.kills == 0)
         task.wait(0.6)
+        for _,client in {p,q} do
+            local info = request:InvokeClient(client,"read")
+            assert(info.pad==0 and info.crates==4 and not info.OrangeCharge and not info.BlueCharge,"restored yard")
+        end
         request:InvokeClient(p,"start")
         untilTrue("restart",function() return room.duel.phase == "live" end)
         untilTrue("T06 - fechar apenas o cliente AZUL",function() return #room.roster == 1 end,40)
@@ -120,7 +172,7 @@ return function(room,drivers)
         assert(result.Winner == 1 and result.Reason == "left" and result.hud:find("LARANJA VENCEU"),result.hud)
         untilTrue("solo again",function() return a.session and a.session.bots end,11)
         assert(#tags:GetTagged("ArenaCar") == 3 and a.car:GetAttribute("Life") == 200)
-        return "T06 OK | late + invalid | 190/190 | push "..travel.." | draw 1/1 | restart + leave | solo 3"
+        return "T06 OK | T07 "..owner.." | 190/190 | push "..travel.." | draw 1/1 | restart + leave | solo 3"
     end
     task.spawn(function()
         local ok,result = pcall(run)

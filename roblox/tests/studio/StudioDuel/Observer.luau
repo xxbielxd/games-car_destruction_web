@@ -19,6 +19,8 @@ return function(car,remote,gui)
         if op == "start" or op == "new" then send(0,op) end
         if op == "go" then state.gas,state.brake = 1,false end
         if op == "stop" then state.gas,state.brake = 0,false end
+        if op == "brake" then state.gas,state.brake = 0,true end
+        if op == "boost" then send(0,"nitro") end
         if op == "invalid" then
             send(2,"start")
             send(1,"start",car:GetAttribute("SessionId")-1)
@@ -26,6 +28,27 @@ return function(car,remote,gui)
             send(1,"new")
         end
         local stats = {}
+        stats.pad = workspace:GetAttribute("PadCentro")
+        stats.crates = 0
+        if workspace:FindFirstChild("Circuito") then
+            for i=1,4 do
+                local box = workspace.Circuito:FindFirstChild("Caixa"..i)
+                if box and box.CanCollide then stats.crates += 1 end
+            end
+        end
+        for _,prefix in {"Orange","Blue"} do
+            local body = workspace:FindFirstChild(car:GetAttribute(prefix.."Car") or "")
+            if body then
+                stats[prefix.."Charge"] = body:GetAttribute("NitroCharge")
+                stats[prefix.."Shield"] = body:GetAttribute("Shield")
+                local guard,exhaust = 0,0
+                for _,part in body:GetChildren() do
+                    if part:IsA("Beam") and part.Name=="Blindagem" and part.Enabled then guard += 1 end
+                    if part:IsA("Trail") and part.Name=="RastroNitro" and part.Enabled then exhaust += 1 end
+                end
+                stats[prefix.."Guard"],stats[prefix.."Exhaust"] = guard,exhaust
+            end
+        end
         for _,key in {"Slot","Phase","Winner","Reason","OrangeLife","BlueLife","OrangeKills","BlueKills","SessionId"} do
             stats[key] = car:GetAttribute(key)
         end
