@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Pátio 07 validado em solo e duelo local. Próxima tarefa P4-02.
+**Última atualização em 26/12/2026.** Pátio 07 validado em solo e duelo local. Em andamento P4-02.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -50,7 +50,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P4 · Fechamento do piloto após P3
 
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
-- [ ] P4-02 · Adicionar poeira, aviso de vida baixa e conferir efeitos de P3.2 nos dois clientes. T04 e T08.
+- [ ] P4-02 · Em andamento. Poeira na derrapagem, aviso de vida baixa e efeitos de P3.2 nos dois clientes. T04, T08 e T15.
 - [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 

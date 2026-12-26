@@ -56,6 +56,8 @@ A suíte raycer.test.luau verifica se o ajuste usa chaves válidas, se os limite
 
 ### T02 · Derrapagem no arcade
 
+No treino M, o ensaio G exige também os dois emissores e as duas marcas ativos durante a derrapagem e desligados após recuperar a aderência. Conferir **DRIFT + PÓ / OK**, duas faixas junto à pista e dissipação da poeira em até 0,58 s. Usar R e conferir o desaparecimento das marcas. No pátio, comparar deslizamento no plano, subida e passagem pela crista sem apoio.
+
 Em Test solo na largada, use G com o carro parado. O teste acelera por 1,95 s, vira com freio de mão por 0,5 s, solta a direção e o freio por 0,55 s e então freia em reta. Exigir pico lateral acima de 15 studs/s, recuperação abaixo de 5 e parada abaixo de 1. Conferir marcas e aviso na curva. Repetir manualmente a 20, 50 e 85 studs/s, dos dois lados e com e sem espaço. Conferir que a derrapagem aumenta com a velocidade e que o carro volta a responder ao soltar o freio.
 
 ### T03 e T04 · Alvo fixo no Studio
@@ -125,6 +127,10 @@ O ensaio F exige passagem pela lateral nos dois sentidos, inversão de teto, gir
 ### T14 · Danos localizados
 
 E dispara seis colisões reais na Arena solo. Os carros voltam à posição de ensaio entre investidas e mantêm a vida. Conferir os estágios 1, 2, 2, 2 e 3 na traseira esquerda com a direita em zero. A última investida deixa direita em 1 e esquerda em 3. O teste exige 164 no jogador, 140 no azul e massa do jogador estável. Observar a peça se desprender na quinta batida e sumir em até 1,65 s. N deve restaurar lanternas, painéis e vidas. Repetir Shift+H, Shift+F e M seguido de B para conferir arrasto, giro e dano no alvo. As dez posições, limite por golpe e influência da armadura têm cobertura em panels.test.luau.
+
+### T08 · Vida baixa
+
+Em F5, Shift+E deve mostrar **VIDA CRÍTICA / 1 HP** no carro laranja, sem cobrir a contagem nem o velocímetro. Após a eliminação, conferir que o aviso sumiu enquanto acompanha os bots. Recomeçar com N e verificar vida 200 e ausência de fumaça. Em Y a fumaça é do adversário e o piloto saudável não recebe o aviso. A suíte tirefx.test.luau confere o limite inclusivo de 30%, espectadores e placar.
 
 ### T15 · Efeitos no Studio solo
 

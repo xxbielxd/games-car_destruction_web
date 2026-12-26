@@ -20,6 +20,8 @@ Para testar os itens em sequência no Studio solo, pressione **T** na largada do
 
 Na largada do Pátio 07, G testa a travessia das rampas. Shift+G provoca uma capotagem na plataforma. N volta à largada. Com M você volta à pista plana e G continua testando a derrapagem.
 
+Quando a traseira escapar, cada pneu em contato com a pista deixa uma marca e levanta poeira. Com 60 de vida ou menos, o motor solta fumaça e aparece **VIDA CRÍTICA** com os pontos restantes. A proteção verde absorve o próximo dano, mas não recupera esses pontos.
+
 B testa uma caixa de madeira e Shift+B uma ilha de concreto. Fora dos ensaios, acerte a caixa a partir de 22 studs/s de aproximação para abrir passagem. As caixas reaparecem na próxima rodada. No treino plano B continua sendo a batida no alvo.
 
 Para ver o dano de prensagem, use **Shift+Q** antes da largada. Seu carro empurra o azul contra uma ilha e dá ré. Compare com **V** no muro externo. O aviso de pressão deve sumir quando os carros se separam. Q sozinho continua testando a disputa lado a lado.

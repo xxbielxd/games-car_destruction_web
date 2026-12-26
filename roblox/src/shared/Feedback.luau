@@ -11,6 +11,17 @@ function Feedback.smoking(life,maximum)
     return life > 0 and life <= maximum*0.3
 end
 
+function Feedback.warning(life,maximum,slot,hidden)
+    if hidden or slot == 0 or not Feedback.smoking(life,maximum) then return nil end
+    return string.format("VIDA CRÍTICA   /   %d HP",life)
+end
+
+-- Per rear tyre. Do not draw across a gap when the chassis clears a crest.
+function Feedback.dust(sliding,side,gap)
+    if not sliding or math.abs(gap)>0.38 then return 0 end
+    return math.round(8 + 24*math.clamp((math.abs(side)-5)/27,0,1))
+end
+
 -- The player's root stays replicated for the HUD and the next round. Hide
 -- the shell under the explosion, preserving the panel-specific local trim.
 function Feedback.hideWreck(body,state,life)

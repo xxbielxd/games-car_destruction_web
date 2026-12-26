@@ -22,6 +22,7 @@
 | [SupplyProbe](../roblox/src/server/SupplyProbe.luau) e [suíte T07](../roblox/tests/supplies.test.luau) | Ensaio com Shift no Studio e regressões isoladas |
 | [SupplyEffects](../roblox/src/client/SupplyEffects.luau) | Contorno por feixes no perímetro do carro e ativação ou limpeza dos rastros |
 | [ProbeKey](../roblox/src/shared/ProbeKey.luau) e [CombatProbe](../roblox/src/server/CombatProbe.luau) | Atalhos do Studio solo e medições dos ensaios de contato, piso, recuperação e efeitos |
+| [SkidMarks](../roblox/src/client/SkidMarks.luau), [CombatHud](../roblox/src/client/CombatHud.luau) e [teste](../roblox/tests/tirefx.test.luau) | Apoio de cada pneu traseiro, poeira, marcas e aviso de vida do piloto |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -261,3 +262,9 @@ Em Arena-T06, StudioDuel comanda os dois clientes pelos eixos da partida. Observ
 F7 repetido com dois clientes locais deu T06 OK e T07 Blue. Na subida desde a largada, um nitro e vida 190/190. Empurrão de 47 studs. Após alinhar os carros nas laterais, cada um quebrou uma caixa e coletou 20 de blindagem em movimento. Ambos os clientes confirmaram duas caixas intactas, duas faixas verdes, rastros apenas no dono da carga e limpeza no freio e na expiração. Empate 1/1, quatro caixas na revanche, vitória laranja por saída e retorno aos três carros. O teste automatizou os comandos. A avaliação livre com teclado em Shift+V faz parte da volta do piloto em P4-04. Não houve teste pela internet.
 
 Passaram o iniciador, as 18 suítes e os três builds. Sessão de rede encerrada, um editor em Teste e Rojo local em 34872. Próximo passo P4-02, poeira e leitura da vida baixa. Referência Git por P4-01.
+
+### 2026-12-26 · P4-02 · D37 · Derrapagem e vida baixa
+
+O efeito anterior marcava apenas os pneus do jogador no plano. SkidMarks agora acompanha cada ArenaCar localmente, sem transmitir partículas. Cada pneu traseiro projeta as extremidades da marca no piso de Yard. A emissão depende do deslizamento lateral, com teto de 32 partículas/s por pneu e duração de até 0,58 s. Um pneu sem apoio, a recuperação da aderência e o capotamento cortam a emissão. A troca de sessão limpa os efeitos. Feedback e CombatHud usam o mesmo limite da fumaça, 30% de vida. O aviso já existente ganhou os pontos restantes e sai ao assistir ou ver o resultado.
+
+O iniciador, 19 suítes e três builds passaram. Em F5, M e G deram DRIFT + PÓ / OK, pico lateral 31,8, recuperação 0,7 e parada. O ensaio em Startup agora também exige os dois emissores e marcas em atividade e desligamento após recuperar a aderência. R e B deram IMPACTO OK a 96 com vidas 190/170. Voltando ao pátio, Shift+E mostrou VIDA CRÍTICA / 1 HP, que sumiu na eliminação ao seguir o azul. N e Y deram T15 OK, 1 explosão, 0 efeitos pendentes, 17 ms médios, pico de áudio 637 e vidas 190/0/200. O pico mede sinal interno. Próximo passo, repetir Y e conferir efeitos nos dois clientes do diagnóstico. Referência Git por P4-02.

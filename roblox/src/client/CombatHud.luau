@@ -1,5 +1,6 @@
 local combat = require(game:GetService("ReplicatedStorage").Shared.Combat)
 local round = require(game:GetService("ReplicatedStorage").Shared.Round)
+local feedback = require(game:GetService("ReplicatedStorage").Shared.Feedback)
 
 return function(gui, car)
     local function text(x,y,width)
@@ -44,8 +45,14 @@ return function(gui, car)
     local timer = text(-252,54,82)
     timer.TextSize = 18
     local showRound = require(script.Parent:WaitForChild("RoundView"))(gui,car)
-    local warning = text(0,88,215)
-    warning.Text,warning.BackgroundColor3 = "VIDA CRÍTICA",Color3.fromRGB(151,38,22)
+    local warning = text(0,90,230)
+    warning.Name,warning.BackgroundColor3 = "VidaCritica",Color3.fromRGB(147,28,20)
+    for _,edge in {0,1} do
+        local stripe = Instance.new("Frame")
+        stripe.AnchorPoint,stripe.Position = Vector2.new(edge,0),UDim2.fromScale(edge,0)
+        stripe.Size,stripe.BorderSizePixel = UDim2.new(0,5,1,0),0
+        stripe.BackgroundColor3,stripe.Parent = Color3.fromRGB(255,136,64),warning
+    end
     local function message()
         local bots = car:GetAttribute("Bots")
         local phase = car:GetAttribute("Phase")
@@ -67,7 +74,8 @@ return function(gui, car)
         player.Position = UDim2.new(0.5,if bots then -156 else -78,0,12)
         local result = car:GetAttribute("Result")
         local life = car:GetAttribute("Life") or combat.maxLife
-        warning.Visible = not result and life > 0 and life <= combat.maxLife*0.3
+        local alert = feedback.warning(life,combat.maxLife,slot,resultBoard or result or car:GetAttribute("Watching"))
+        warning.Visible,warning.Text = alert ~= nil,alert or ""
         local action = if bots then "N   REVANCHE" else "N   NOVO TREINO"
         notice.Text = if result then result .. "   /   " .. action
             elseif slot == 0 then "ESPECTADOR    /    A   LARANJA    /    D   AZUL" .. (if versus then "" else "    /    S   VERMELHO")

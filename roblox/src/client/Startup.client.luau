@@ -180,7 +180,7 @@ car:GetAttributeChangedSignal("SessionId"):Connect(function()
     impact.clear(car)
     if clearFragments then clearFragments() end
     if feedback then feedback.reset() end
-    if marks then marks(false,true) end
+    if marks then marks(true) end
     if resetMotion then resetMotion(car) end
 end)
 run.PreSimulation:Connect(function(dt)
@@ -240,7 +240,8 @@ run.PreSimulation:Connect(function(dt)
         if t >= 3 and not trial.recovered then trial.recovered = side end
         if t >= 4 then
             local ok = trial.peak > 15 and trial.recovered < 5 and car.AssemblyLinearVelocity.Magnitude < 1
-            trialResult = string.format("DRIFT  /  %s    %.1f  →  %.1f", if ok then "OK" else "FALHA",trial.peak,trial.recovered)
+                and trial.dust and trial.dustStopped
+            trialResult = string.format("DRIFT + PÓ  /  %s    %.1f  →  %.1f", if ok then "OK" else "FALHA",trial.peak,trial.recovered)
             print(trialResult)
             trial = nil
         end
@@ -267,7 +268,7 @@ run.PreSimulation:Connect(function(dt)
         if resetMotion and not car:GetAttribute("Rolling") then resetMotion(car) end
         wheel, yaw = 0, 0
         if not car:GetAttribute("Rolling") then cameraAngle = nil end
-        if marks then marks(false, true) end
+        if marks then marks(true) end
     end
     if rayStep then
         rayStep(gas, steer, brake, dt, pending == true)
@@ -351,9 +352,12 @@ run.RenderStepped:Connect(function(dt)
     speed.Visible,status.Visible,hint.Visible = not results,not results,not results and focus == car
     speed.Text = string.format("%03d   STUDS/S", math.round(focus.AssemblyLinearVelocity.Magnitude))
     local velocity = car.AssemblyLinearVelocity
-    local sliding = marks ~= nil and yard.grounded(car) and drive.sliding(
-        velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
-    if marks then marks(sliding, false) end
+    local tyres = if marks then marks(false) else 0
+    local sliding = tyres > 0
+    if trial and trial.drift then
+        if tyres == 2 then trial.dust = true end
+        if trial.elapsed >= 3 then trial.dustStopped = tyres == 0 end
+    end
     if feedback then camera.CFrame *= feedback.step(dt,sliding,velocity:Dot(car.CFrame.RightVector),focus) end
     if car:GetAttribute("Bots") then
         if focus ~= car then
