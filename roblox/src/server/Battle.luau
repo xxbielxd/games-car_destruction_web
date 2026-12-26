@@ -70,14 +70,19 @@ end
 
 local impact = require(shared.Impact)
 
-local function respond(car, other, outward, closing, centre, share)
-    local tangent = outward:Cross(Vector3.yAxis)
+local function offsets(a, b, axis)
+    local tangent = Vector3.yAxis:Cross(axis)
     local function radius(body)
         return (math.abs(body.CFrame.RightVector:Dot(tangent)) * body.Size.X
             + math.abs(body.CFrame.LookVector:Dot(tangent)) * body.Size.Z) / 2
     end
-    local offset = impact.offset((other.Position-car.Position):Dot(tangent), radius(car), radius(other))
-    local target, spin, strength = impact.response(closing, centre, share, offset)
+    local distance = (b.Position-a.Position):Dot(tangent)
+    local ra, rb = radius(a), radius(b)
+    return impact.offset(distance,ra,rb), impact.offset(distance,rb,ra)
+end
+
+local function respond(car, outward, closing, centre, share, offset, eccentricity)
+    local target, spin, strength = impact.response(closing, centre, share, offset, eccentricity)
     local owner = car:GetNetworkOwner()
     if owner then
         game.ReplicatedStorage.DriveInput:FireClient(owner, outward, target, spin, strength)
@@ -92,8 +97,10 @@ local function separateCars(a, b, normal, closing)
     local axis = flat.Unit
     local fraction = a.AssemblyMass / (a.AssemblyMass + b.AssemblyMass)
     local centre = a.AssemblyLinearVelocity:Lerp(b.AssemblyLinearVelocity, 1 - fraction):Dot(axis)
-    respond(a, b, -axis, closing, -centre, 1 - fraction)
-    respond(b, a, axis, closing, centre, fraction)
+    local left, right = offsets(a,b,axis)
+    local eccentricity = math.max(math.abs(left),math.abs(right))
+    respond(a, -axis, closing, -centre, 1 - fraction, left, eccentricity)
+    respond(b, axis, closing, centre, fraction, right, eccentricity)
 end
 
 local push = require(shared.Push)
@@ -177,7 +184,7 @@ function Battle:collide(now, pair, a, b, dt)
     local fa, fb = a.car.CFrame.LookVector:Dot(normal), b.car.CFrame.LookVector:Dot(-normal)
     if a.ai then brain.engage(a.ai, fa, fb) end
     if b.ai then brain.engage(b.ai, fb, fa) end
-    self.car:SetAttribute("Impact",string.format("%s  −%d     •     %s  −%d",a.name,hit.a,b.name,hit.b))
+    self.car:SetAttribute("Impact",combat.message(hit,a.name,b.name))
     self.car:SetAttribute("HitTime",now)
     self:publish()
 end

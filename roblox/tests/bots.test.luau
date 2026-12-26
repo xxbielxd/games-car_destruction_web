@@ -45,3 +45,18 @@ for _, hz in {30,60,120} do
     assert(brain.controls(bot,1/hz,0,-18,32) > 0)
 end
 print("Bots: orbit recovery OK")
+
+for _, hz in {30,60,120} do
+    for index = 1,2 do
+        local bot = brain.new(index)
+        brain.engage(bot,1,1)
+        for _ = 1,hz/4 do
+            local gas, steer = brain.controls(bot,1/hz,0,0,11)
+            assert(gas == 0 and steer == 0, "no immediate reverse after head-on collision")
+        end
+        for _ = 1,hz/2 do brain.controls(bot,1/hz,0,0,11) end
+        assert(brain.controls(bot,1/hz,0,0,11) == -1)
+        brain.engage(bot,1,0)
+        assert(brain.controls(bot,1/hz,0,0,9) == 1)
+    end
+end

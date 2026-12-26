@@ -9,6 +9,7 @@
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
+| [Impactos](IMPACTOS.md) | Pesquisa, calibração de colisões, zonas e contrato da armadura |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -158,3 +159,9 @@ A primeira versão parou de lado. Ajustamos a velocidade do atacante e o giro du
 A pedido do jogador, adotar a sincronização do disco para o editor no desenvolvimento da Arena. Abrir Arena.cmd chama roblox/dev.ps1, que usa o Rojo 7.8.1 do projeto, o plugin local RojoManagedPlugin.rbxm, a porta 34872 em loopback e o mapeamento default.project.json. Sem instalação de serviço ou publicação. O build continua disponível para entregas independentes. Usar o editor para sincronizar e reiniciar somente o teste. Ver docs/PC.md e T00.
 
 Instalado o plugin local, iniciado o servidor e conectado Arena.rbxlx. O Studio mostrou ROJO OK / TESTE LOCAL após mudança temporária no CombatHud e voltou à mensagem original após restauração e novo F5. Nenhum rebuild entre os dois testes. Diff do HUD limpo. Atalho reutilizou o processo e a janela em uso. roblox/tests/dev.test.ps1 passou no Windows PowerShell e no PowerShell 7. Verificação local -Check passou. O caminho de primeira abertura pelo atalho em PC sem ferramentas foi simulado apenas na parte de abertura, sem ensaio de instalação em um segundo computador. Próxima sessão de jogo retoma T10 e T11.
+
+### 2026-12-26 · P3.1-01 e P3.1-05 · D24 · Frontal e armadura
+
+O jogador percebeu os carros se repelindo na frontal e pediu proteção maior atrás. O teste de referência reproduziu recuo positivo no Impact, ré imediata em BotBrain e dano traseiro igual ao lateral em Combat. Em roblox/src/shared, esses módulos agora absorvem a aproximação central, separam no máximo 2 studs/s adicionais nas quinas, dão um intervalo aos bots na frontal e aplicam divisores 5/3/1 para traseira, frente e portas. Ver pesquisa em IMPACTOS.md. Os testes em roblox/tests/impact, bots e combat.test.luau mudaram as expectativas antigas deliberadamente. Cobrem também massas diferentes, perfil inválido e isolamento de upgrade.
+
+Em roblox/src, server/Battle e Training publicam as regiões no client/CombatHud. server/CombatProbe e client/Startup acionam X e Z. Studio solo T10 em X e Shift+X mostrou pico de ré 0,0 studs/s nos dois e perdas 10/10 e 8/8. Em Z e Shift+Z o azul avançou 36,5 e 6,9 studs em 1,4 s com perdas frente/traseira de 9/5 e 4/2. Todos mostraram OK. Suítes e builds Arena e Raycer passaram. Próximo passo em P3.1-06, comparar F e K e medir o tempo para recuperar. Referência Git pelo ID P3.1-05.

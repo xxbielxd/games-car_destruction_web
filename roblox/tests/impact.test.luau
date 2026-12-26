@@ -6,7 +6,17 @@ local side, spin, strength = impact.response(80, 40, 0.5, corner)
 local slow, opposite = impact.response(30, 15, 0.5, -corner)
 assert(side > slow and spin > 0 and opposite < 0)
 local rebound, straight = impact.response(160, 0, 0.5, 0)
-assert(rebound > 0 and rebound <= 18 and straight == 0)
+assert(rebound == 0 and straight == 0, "equal head-on cars must not be ejected")
+for _, speed in {10,40,80,160,192} do
+    for _, share in {0.25,0.5,0.75} do
+        local received = impact.response(speed,17,share,0)
+        assert(received == 17)
+        local glance = impact.response(speed,17,share,0.8)
+        assert(glance >= 17 and glance <= 19)
+        local other = impact.response(speed,-17,1-share,-0.8)
+        assert(math.abs((glance-17)*(1-share) - (other+17)*share) < 1e-6)
+    end
+end
 assert(impact.delta(side + 2, side) == 0)
 assert(impact.delta(0, side) == side and impact.delta(-150, side) == 95)
 assert(impact.response(80, 40, 0.25, corner) < side)
@@ -34,3 +44,12 @@ impact.apply(car, 1, 15, spin, strength)
 for _ = 1, 60 do impact.step(car, 1/60) end
 assert(impact.step(car, 1/60) == 0)
 print("Impact: impulse and reset OK")
+
+local probe = require("../src/server/CombatProbe")
+for _, key in {"X","Z"} do
+    assert(probe.allowed(key) and probe.allowed("slow"..key))
+    assert(probe.speed(key) == 75 and probe.speed("slow"..key) == 35)
+end
+local targetA = impact.response(60,-23,0.25,0,0.7)
+local targetB = impact.response(60,23,0.75,0.7,0.7)
+assert(math.abs(3 * (targetA + 23) - (targetB - 23)) < 1e-6)

@@ -10,9 +10,12 @@ end
 
 -- Speeds are measured along the outward normal of the receiving car.
 -- Only restore missing separation, since Roblox may have resolved the hit.
-function Impact.response(closing, centre, share, offset)
+function Impact.response(closing, centre, share, offset, eccentricity)
     local strength = math.clamp((closing - 8) / 80, 0, 1)
-    local target = centre + math.min(18, closing * 0.36 * share)
+    -- A centred impact absorbs the normal approach. Allow a small release
+    -- at a corner, shared by mass and fading at higher closing speeds.
+    local release = (eccentricity or math.abs(offset)) * closing * 0.1 / (1 + (closing / 40)^2)
+    local target = centre + release * share
     local spin = math.clamp(offset * strength * share * 9, -3.6, 3.6)
     return target, spin, strength
 end

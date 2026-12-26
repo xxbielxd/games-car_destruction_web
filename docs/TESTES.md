@@ -15,7 +15,7 @@ Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio,
 | T00 | Abrir o lugar gerado, F5, parar e reabrir. Baseplate é opcional. | Uma pista, um carro, painel visível e resposta ao teste T nas duas execuções. |
 | T01 | Em piso plano, aguardar 2 s sem entrada. Anotar posição no servidor, acelerar por 3 s e medir deslocamento horizontal. Repetir após reinício. | Deriva inicial menor que 1 stud e avanço superior a 10 studs nas duas tentativas. Rodas animadas sem deslocamento reprovam. |
 | T02 | Frear, dar ré, fazer um oito entre cones, usar espaço, orbitar e soltar a câmera, perder foco com W pressionado e recuperar um capotamento. | Direção previsível, freio reduz velocidade, câmera retorna, entrada solta ao perder foco, carro volta ao chão sem ganhar vida. |
-| T03 | Simular aproximação de 9, 10, 40 e 100 studs/s e afastamento. Comparar frente e lateral. Repetir colisão perpendicular na pista. | Pares de dano 0/0, 1/4, 5/15, 10/30 e 0/0 nas funções puras. Na pista, cálculo confere com a velocidade registrada. |
+| T03 | Simular aproximação de 9, 10, 40 e 100 studs/s e afastamento. Comparar traseira, frente e lateral. Repetir colisão perpendicular na pista. | Danos 0/0/0, 1/1/4, 3/5/15, 6/10/30 e 0/0/0. Validar perfil individual sem interferência e rejeitar perfis inválidos. Na pista, cálculo confere com a velocidade registrada. |
 | T04 | Encostar por 2 s, separar e bater novamente antes e depois do intervalo. Testar dois bots e destruição simultânea. | Uma cobrança por impacto válido e por vítima. Vida mínima zero, uma eliminação e um efeito por carro. Empate se os últimos caírem juntos. |
 | T05 | Jogar sozinho contra dois bots, bloquear um deles em canto, vencer, perder e esperar o tempo acabar. | Bots avançam e saem do canto. Vitória, espectador, desempate e reinício funcionam. Não sobra carro da rodada anterior. |
 | T06 | Abrir dois clientes. Colidir, sair durante a rodada, entrar tarde e enviar ação inválida em teste controlado. | Ambos veem os mesmos valores e resultado. Entrada tardia observa. Saída atualiza sobreviventes. Ação inválida não altera o estado. |
@@ -65,6 +65,8 @@ Executar em solo com dois bots e repetir com dois clientes em P3-03. Registrar v
 Em T10, iniciar com Enter sem acelerar. Quando os bots empurrarem o carro até a barreira traseira, conferir se o carro permanece visível e se a parede volta a ficar opaca ao sair.
 
 ### T10 e T11 · Medição no Studio solo
+
+Na largada, X e Shift+X lançam dois carros iguais um contra o outro a 75 ou 35 studs/s cada. Exigir um impacto, dano idêntico, recuo máximo abaixo de 3 studs/s e avanço do azul menor que 5,5 studs em 1,4 s. Em Z e Shift+Z o azul começa parado de costas. Exigir um impacto, menos dano atrás que na frente e avanço maior que 2 studs, mais distante na corrida rápida. Conferir as zonas no painel e T10 OK. Usar N e esperar um segundo entre ensaios.
 
 Procedimento em [PC](PC.md). Entre ensaios, usar N e aguardar um segundo. O servidor mantém os dois bots sem pilotar durante as medidas. J/K/L com e sem Shift comparam deslocamento longitudinal e rotação do alvo após 1,4 s. Centro deve girar perto de zero e as quinas em sentidos opostos. Comparar velocidades iniciais iguais e repetir o centro em velocidade menor.
 

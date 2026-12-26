@@ -23,15 +23,23 @@ function Brain.backOut(state)
 end
 
 function Brain.engage(state, facing, rivalFacing)
+    state.pause = 0
     if facing > 0.72 and math.abs(rivalFacing) < 0.55 then
         state.push = if state.index == 1 then 1.05 else 1.4
         state.reverse, state.align, state.escape = 0, 0, 0
     else
         Brain.backOut(state)
+        if facing > 0.7 and rivalFacing > 0.7 then
+            state.pause = if state.index == 1 then 0.36 else 0.55
+        end
     end
 end
 
 function Brain.controls(state, dt, angle, speed, distance)
+    if (state.pause or 0) > 0 then
+        state.pause -= dt
+        return 0, 0, false
+    end
     if (state.push or 0) > 0 then
         state.push -= dt
         if state.push > 0 and math.abs(angle) < 0.85 and distance < 22 then

@@ -81,6 +81,7 @@ Na arena com bots, antes de acelerar, clique na pista e escolha uma tecla. Para 
 - **H** posiciona o azul de lado, com os dois bots sem pilotar. Segure W para empurrar a porta, vire com A/D e dê ré com S. Observe EMPURRANDO. Essa opção usa a direção local da partida.
 - **P** faz o mesmo teste automaticamente sob controle do servidor. Após cerca de quatro segundos, confira a distância, o tempo sob pressão e o número de impactos com dano.
 - **J, K, L** fazem testes automáticos de quina, centro e quina oposta. Segure Shift junto com a tecla para reduzir a velocidade inicial de 75 para 35 studs/s. O painel mostra deslocamento e giro do azul.
+- **X** testa a frontal equilibrada e mede o recuo. **Z** acerta o azul por trás e mede o avanço. Use Shift com qualquer uma para testar mais devagar. Compare no topo a região atingida e o dano. A [armadura](IMPACTOS.md) é mais forte atrás e mais fraca nas portas.
 - Para jogar com a IA ativa, use W ou Enter na largada. Durante uma disputa o painel indica EMPURRANDO ou SENDO EMPURRADO. M continua alternando o treino com alvo fixo.
 
 ## Pressão na parede

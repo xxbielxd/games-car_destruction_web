@@ -35,7 +35,7 @@ return function(gui, car)
     local target = meter("ALVO","TargetLife",78,Color3.fromRGB(35,165,255))
     local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
     local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
-    local notice = text(0,54,370)
+    local notice = text(0,54,500)
     local function message()
         local bots = car:GetAttribute("Bots")
         target.Visible = not bots

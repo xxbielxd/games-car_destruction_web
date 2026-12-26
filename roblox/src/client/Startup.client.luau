@@ -69,6 +69,8 @@ local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
 local trial, trialResult
 local key = Enum.KeyCode
+local tests = {F=true, V=true, H=true, P=true, J=true, K=true, L=true, X=true, Z=true}
+local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
@@ -77,11 +79,10 @@ input.InputBegan:Connect(function(event, used)
     if event.KeyCode == key.C then smooth = not smooth end
     if event.KeyCode == key.M and not rayStep then pending = "mode" end
     if car:GetAttribute("Bots") then
-        if run:IsStudio() and car:GetAttribute("Ready") and
-            (event.KeyCode == key.F or event.KeyCode == key.V or event.KeyCode == key.H or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
+        if run:IsStudio() and car:GetAttribute("Ready") and tests[event.KeyCode.Name] then
             pending = event.KeyCode.Name
             if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
-            if (pending == "J" or pending == "K" or pending == "L") and (held[key.LeftShift] or held[key.RightShift]) then
+            if slowTests[pending] and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
             end
         end

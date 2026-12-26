@@ -1,6 +1,8 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {F = 0, botF = 0, V = 0, H = 0, P = 0, J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
+local offsets = {F = 0, botF = 0, V = 0, H = 0, P = 0,
+    X = 0, Z = 0, slowX = 0, slowZ = 0,
+    J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
 function Probe.allowed(key)
     return offsets[key] ~= nil
@@ -22,6 +24,14 @@ function Probe.start(session, key, now)
     end
     blue.CFrame = CFrame.new(offsets[key],1.24,z) * CFrame.Angles(0,math.pi/2,0)
     blue.AssemblyLinearVelocity = Vector3.zero
+    local axis = key:sub(-1)
+    if axis == "X" or axis == "Z" then
+        blue.CFrame = CFrame.new(0,1.24,z)
+        if axis == "X" then
+            blue.CFrame *= CFrame.Angles(0,math.pi,0)
+            blue.AssemblyLinearVelocity = Vector3.new(0,0,Probe.speed(key))
+        end
+    end
     blue.AssemblyAngularVelocity = Vector3.zero
     session:start(now)
     if key == "F" or key == "botF" then
@@ -92,6 +102,25 @@ function Probe.measure(session, now, dt)
         return
     end
     local distance = test.z - blue.car.Position.Z
+    local axis = test.key:sub(-1)
+    if axis == "X" or axis == "Z" then
+        local front = axis == "X"
+        if test.hits > 0 and front then
+            test.recoil = math.max(test.recoil or 0,session.car.AssemblyLinearVelocity.Z,
+                -blue.car.AssemblyLinearVelocity.Z)
+        end
+        if t < 1.4 then return end
+        local a, b = 200 - session.player.stats.life, 200 - blue.stats.life
+        local ok = test.hits == 1 and b > 0 and (if front then a == b and test.recoil < 3
+            and math.abs(distance) < 5.5 else a > b and distance > 2)
+        local measurement = if front then string.format("ré %.1f",test.recoil or 0)
+            else string.format("%.1f studs",distance)
+        local result = string.format("T10 %s %s   /   %s",axis,if ok then "OK" else "FALHA",measurement)
+        session.car:SetAttribute("Test",result)
+        print(result,a,b)
+        session.finished = true
+        return
+    end
     local pushing = test.key == "P"
     if blue.load > 0 then test.pushed += dt end
     if pushing and t >= 2.5 and not test.released then

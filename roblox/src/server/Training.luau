@@ -44,7 +44,7 @@ function Training:step(now)
 
     publish(car,self.a)
     car:SetAttribute("TargetLife", self.b.life)
-    car:SetAttribute("Impact",string.format("IMPACTO   %d studs/s     •     VOCÊ  −%d     ALVO  −%d", math.round(speed), hit.a, hit.b))
+    car:SetAttribute("Impact",string.format("%d studs/s    •    %s", math.round(speed), combat.message(hit,"VOCÊ","ALVO")))
     car:SetAttribute("HitTime",now)
     if self.a.life == 0 then
         car.Anchored = true

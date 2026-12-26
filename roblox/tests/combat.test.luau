@@ -1,9 +1,26 @@
 local combat = require("../src/shared/Combat")
-for _, case in {{-40,0,0},{9,0,0},{10,1,4},{40,5,15},{80,10,30},{100,10,30}} do
-    local speed, front, side = table.unpack(case)
+for _, case in {{-40,0,0,0},{9,0,0,0},{10,1,4,1},{40,5,15,3},{80,10,30,6},{100,10,30,6}} do
+    local speed, front, side, rear = table.unpack(case)
     assert(combat.damage(speed,0.701) == front)
     assert(combat.damage(speed,0.7) == side)
-    assert(combat.damage(speed,-1) == side)
+    assert(combat.damage(speed,-0.7) == side)
+    assert(combat.damage(speed,-0.701) == rear and combat.damage(speed,-1) == rear)
+end
+
+local profile = {front=4, rear=6, side=2}
+local upgraded, stock = combat.car(profile), combat.car()
+profile.front = 100
+assert(table.isfrozen(upgraded.armor) and upgraded.armor.front == 4)
+assert(stock.armor.front == 3 and stock.armor.rear == 5 and stock.armor.side == 1)
+local hitRear = combat.contact({},1,true,upgraded,stock,80,1,-1)
+assert(hitRear.a == 8 and hitRear.b == 6 and hitRear.zoneA == "front" and hitRear.zoneB == "rear")
+local notice = combat.message(hitRear,"VOCÊ","AZUL")
+assert(notice:find("VOCÊ  FRENTE −8") and notice:find("AZUL  TRASEIRA −6"))
+local hitSide = combat.contact({},2,true,stock,upgraded,80,0,0)
+assert(hitSide.a == 30 and hitSide.b == 15 and hitSide.zoneB == "side")
+for _, bad in {{}, {front=2,rear=2,side=1}, {front=3,rear=4,side=3},
+    {front=2,rear=4,side=0}, {front=0/0,rear=4,side=1}, {front=2,rear=math.huge,side=1}} do
+    assert(not pcall(combat.car,bad))
 end
 
 local a, b, pair = combat.car(), combat.car(), {}
