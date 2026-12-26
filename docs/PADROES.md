@@ -43,3 +43,4 @@ Este guia pode ser levado para outro repositório. As preferências abaixo foram
 **Entrega ao usuário** — o que já está disponível, onde abrir, como validar, o que ainda não foi testado e commits realizados.
 
 Roblox, Rojo, regras de dano, nomes das pastas e metas de desempenho são escolhas deste projeto. Reavaliá-las ao usar o guia em outro contexto.
+- Preferência de 26/12/2026 · Encerrar sessões e janelas de teste do próprio projeto que perderam a utilidade. Manter apenas a versão em avaliação aberta, preservando edições e outras aplicações.

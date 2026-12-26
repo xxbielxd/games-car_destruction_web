@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P1-02 em validação. Próximo passo — colher a avaliação manual do freio de mão no arcade após o ensaio G aprovado e completar T02 antes de P2.
+**Última atualização em 26/12/2026.** Direção aprovada. Próximo passo — integrar o dano à pista em P2-02.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -14,12 +14,12 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P1 · Primeira entrega dirigível após P0-04
 
 - [x] P1-01 · Construir piso marcado, limites, cones, chassi e ponto de partida. Medir repouso e avanço real no servidor. T01.
-- [ ] P1-02 · Ligar WASD, freio, ré, espaço, câmera e recuperação. Testar entrada, foco e reinício. T01 e T02.
-- [ ] P1-03 · Entregar arquivo local e colher avaliação da volta no PC. Registrar valores de direção e corrigir falhas de controle antes do combate. T02.
+- [ ] P1-02 · Ligar WASD, freio, ré, espaço, câmera e recuperação. Testar entrada, foco e reinício. T01 e T02. Restam perda de foco e recuperação de capotamento no Studio.
+- [x] P1-03 · Entregar arquivo local e colher avaliação da volta no PC. Registrar valores de direção e corrigir falhas de controle antes do combate. T02.
 
 ## P2 · Primeiro impacto após P1
 
-- [ ] P2-01 · Implementar vida e cálculo puro de dano com limites e ângulos. T03.
+- [x] P2-01 · Implementar vida e cálculo puro de dano com limites e ângulos. T03.
 - [ ] P2-02 · Colocar alvo na pista, validar contatos no servidor e exibir vida e impacto. T03 e T04.
 - [ ] P2-03 · Resolver eliminações simultâneas e crédito único. Verificar contato prolongado e reinício. T04.
 

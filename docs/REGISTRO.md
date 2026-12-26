@@ -85,3 +85,7 @@ D12 · Reutilizar o chassi arcade e variar a aderência pela velocidade longitud
 - Em roblox/src/shared/Drive.luau e Simulate.luau, a perda de aderência cresce entre 12 e 84 studs/s para a frente. Espaço intensifica o deslizamento e o giro em curva. Em reta mantém o freio. Startup.client.luau e SkidMarks.luau mostram aviso e marcas temporárias conforme o movimento lateral medido.
 - Build e testes Luau passaram. tests/handling.test.luau agora informa velocidade ao calcular aderência. tests/drift.test.luau verifica curva normal, freio, simetria, ré e recuperação a 30/60/120 Hz. A 60 Hz, a manobra de meio segundo com freio atingiu picos laterais de 0,26 / 7,66 / 33,78 studs/s entrando a 20 / 50 / 85. Sem freio a 85, pico de 8,69.
 - Studio solo na cópia Arena-Drift.rbxlx do build principal. T01 registrou 0,00 de deriva e 181,8 studs de avanço. G passou com pico de 30,8 e recuperação para 0,6 studs/s, seguido de parada. Marcas e aviso visíveis na repetição. R restaura a largada. Pendente avaliação do jogador sobre a intensidade e os controles manuais de T02.
+
+### 2026-12-26 · P1-03 e P2-01 · Aceite da direção e regras de combate
+
+O jogador aprovou a versão com freio de mão e autorizou avançar. Restam casos manuais de T02, sem bloquear o combate. O módulo roblox/src/shared/Combat.luau calcula danos, vida e abates por par. roblox/tests/combat.test.luau cobre T03, contato prolongado, separação, intervalo, empate e sete impactos fortes. Todas as suítes e os dois builds passaram. Próximo passo em P2-02.
