@@ -31,3 +31,9 @@ O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1)
 ## Comparar a direção
 
 No Studio solo, confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
+
+## Qual carro testar
+
+O mesmo build gera duas opções no diretório roblox/build. Abra Arena.rbxlx para a direção aprovada ou Arena-Raycer.rbxlx para a suspensão Raycer. Use F5 em Test solo e confira PISTA 01 ou RAYCER no painel. A cópia antiga Arena-Direcao.rbxlx deste PC corresponde à direção aprovada e não é recriada pelo build.
+
+Para comparar, mantenha a câmera SUAVE, use R e faça a mesma sequência entre os cones. Compare um toque leve em A/D, uma curva sustentada e a correção após soltar a tecla. Restaure com R antes de U. Espaço no Raycer é freio comum, sem função de derrapagem. T no Raycer usa simulação local.

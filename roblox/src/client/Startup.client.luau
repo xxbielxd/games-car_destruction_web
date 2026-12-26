@@ -1,11 +1,18 @@
 local player = game:GetService("Players").LocalPlayer
 local input = game:GetService("UserInputService")
 local run = game:GetService("RunService")
-local remote = game:GetService("ReplicatedStorage"):WaitForChild("DriveInput")
+local storage = game:GetService("ReplicatedStorage")
 local car = workspace:WaitForChild("Car_" .. player.UserId)
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local drive = require(shared:WaitForChild("Drive"))
 local simulate = require(shared:WaitForChild("Simulate"))
+local rayStep, remote
+if car:IsA("Model") then
+    rayStep = require(storage:WaitForChild("Raycer")).bindSolo(car)
+    car = car:WaitForChild("DriveSeat")
+else
+    remote = storage:WaitForChild("DriveInput")
+end
 local camera = workspace.CurrentCamera
 local gui = Instance.new("ScreenGui")
 gui.Name = "Cockpit"
@@ -48,7 +55,15 @@ input.InputBegan:Connect(function(event, used)
     end
     if event.KeyCode == key.C then smooth = not smooth end
     if event.KeyCode == key.R then pending = true end
-    if event.KeyCode == key.T and run:IsStudio() then pending = "T01" end
+    if event.KeyCode == key.T and run:IsStudio() then
+        if rayStep then
+            pending = true
+            trial = {straight = true, elapsed = 0}
+            trialResult = "T01  /  RAYCER"
+        else
+            pending = "T01"
+        end
+    end
     if event.UserInputType == Enum.UserInputType.MouseButton2 then
         orbit = true
         input.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
@@ -80,10 +95,23 @@ run.PreSimulation:Connect(function(dt)
     table.clear(taps)
     timer += dt
     local localDrive = car:GetAttribute("LocalDrive")
-    if pending or not localDrive or gas ~= 0 or steer ~= 0 or brake then
+    if (pending and not (trial and trial.straight)) or not localDrive or gas ~= 0 or steer ~= 0 or brake then
         trial, trialResult = nil, nil
     end
-    if trial then
+    if trial and trial.straight then
+        trial.elapsed += dt
+        if trial.elapsed >= 2 and not trial.start then trial.start = car.Position end
+        gas = if trial.elapsed >= 2 and trial.elapsed < 5 then 1 else 0
+        brake = trial.elapsed >= 5
+        if brake and not trial.distance then trial.distance = trial.start.Z - car.Position.Z end
+        if trial.elapsed >= 6.2 then
+            local drift = (trial.start * Vector3.new(1,0,1) - Vector3.new(0,0,120)).Magnitude
+            local ok = drift < 1 and trial.distance > 10 and car.AssemblyLinearVelocity.Magnitude < 1
+            trialResult = string.format("T01  /  %s   %.2f + %.1f studs", if ok then "OK" else "FALHA", drift, trial.distance)
+            print(trialResult)
+            trial = nil
+        end
+    elseif trial then
         trial.elapsed += dt
         local t = trial.elapsed
         gas = if t < 1.8 then 1 else 0
@@ -99,7 +127,12 @@ run.PreSimulation:Connect(function(dt)
     end
     if pending then
         wheel, yaw, cameraAngle = 0, 0, nil
-    elseif localDrive then
+    end
+    if rayStep then
+        rayStep(gas, steer, brake, dt, pending == true)
+        pending = nil
+        return
+    elseif not pending and localDrive then
         wheel = simulate(car, wheel, gas, steer, brake, dt)
     else
         wheel = 0
@@ -129,6 +162,6 @@ run.RenderStepped:Connect(function(dt)
     camera.Focus = CFrame.new(center)
     speed.Text = string.format("%03d   STUDS/S", math.round(car.AssemblyLinearVelocity.Magnitude))
     local mode = if smooth then "SUAVE" else "FIXA"
-    status.Text = trialResult or car:GetAttribute("Test") or ("PISTA 01  /  " .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
+    status.Text = trialResult or car:GetAttribute("Test") or ((if rayStep then "RAYCER  /  " else "PISTA 01  /  ") .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
 end)
 print("[Arena] Cliente pronto")

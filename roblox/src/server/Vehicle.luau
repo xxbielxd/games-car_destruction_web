@@ -11,6 +11,18 @@ function Vehicle.create(name)
     body.CustomPhysicalProperties = PhysicalProperties.new(1, 0, 0, 100, 100)
     body.CFrame = CFrame.new(0, 1.24, 120)
 
+    Vehicle.panels(body.CFrame, function(p)
+        p.Parent = body
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0, weld.Part1 = body, p
+        weld.Parent = p
+    end)
+    body.Parent = workspace
+    body:SetNetworkOwner(nil)
+    return body
+end
+
+function Vehicle.panels(frame, attach)
     local function panel(size, x, y, z, color, shape, angle, lit)
         local p = Instance.new("Part")
         p.Size = size
@@ -19,11 +31,9 @@ function Vehicle.create(name)
         if shape then p.Shape = shape end
         p.CanCollide = false
         p.Massless = true
-        p.CFrame = body.CFrame * CFrame.new(x,y,z) * CFrame.Angles(angle or 0,0,0)
-        p.Parent = body
-        local weld = Instance.new("WeldConstraint")
-        weld.Part0, weld.Part1 = body, p
-        weld.Parent = p
+        p.CFrame = frame * CFrame.new(x,y,z) * CFrame.Angles(angle or 0,0,0)
+        local wheelName = if shape then (if z < 0 then "F" else "R") .. (if x < 0 then "L" else "R") else nil
+        attach(p, wheelName, size.X < 0.5)
     end
 
     panel(v(6,1.2,10.7),0,0.35,0,paint)
@@ -45,9 +55,6 @@ function Vehicle.create(name)
             panel(v(0.12,1.38,1.38),side*3.38,0,axle,rgb(133,149,159),Enum.PartType.Cylinder)
         end
     end
-    body.Parent = workspace
-    body:SetNetworkOwner(nil)
-    return body
 end
 
 return Vehicle

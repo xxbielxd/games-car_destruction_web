@@ -64,3 +64,12 @@ O jogador relatou atraso em A/D, giro excessivo, direção mecânica e câmera p
 - Em roblox/src/shared/Drive.luau, modelo de bicicleta com 7 studs entre eixos, ângulo máximo de 24 graus em baixa e redução com velocidade. Aderência progressiva em shared/Simulate.luau, chamada por server/Driver.server.luau ou client/Startup.client.luau. C alterna a câmera rígida e a câmera com amortecimento angular e visão adiante, padrão no início.
 - Testes em roblox/tests/handling.test.luau e drive.test.luau passaram. A 40 studs/s, toque ideal de 100 ms passou de 10,03 graus para 3,67–3,69 graus incluindo retorno a 30/60/120 Hz. Resultado de cálculo, não latência real.
 - Studio solo na cópia Arena-Direcao.rbxlx. U completou a curva local com 16,1 studs à direita, 71,4 à frente e parada. T registrou 0,00 de deriva, 146,1 de avanço e parada. R e C retornaram à largada e exibiram FIXA / LOCAL. Pendente comparar a sensação das duas câmeras, controle manual e demais casos T02.
+
+### 2026-12-26 · P1-03 · Experimento Raycer
+
+A direção local de d985450 foi aprovada pelo jogador. D10 · Preservar a física atual como padrão e oferecer uma comparação opcional em Studio solo antes de escolher um chassi para combate.
+
+- O build gera Arena.rbxlx e Arena-Raycer.rbxlx separadamente. O segundo usa roblox/raycer.project.json, experiment/Pilot.server.luau, experiment/Tune.luau e uma adaptação de [Raycer ce1d4ab](https://github.com/Ransomwave/Raycer/tree/ce1d4ab3f0e171da7cee6b2e288d6d93df5ed661) em experiment/Raycer, com licença MIT no módulo. Foram adaptados controle sem avatar, freio comum, reset e compatibilidade Luau, sem áudio. Os cálculos de mola e pneus são do Raycer.
+- A montagem dos painéis em src/server/Vehicle.luau e o controle de câmera em src/client/Startup.client.luau são compartilhados. O experimento usa quatro rodas com suspensão e simulação local. O driver original permanece exclusivo do lugar padrão.
+- Suítes Luau aprovadas, incluindo tests/raycer.test.luau. Ambos os lugares foram gerados. No Studio, T no Raycer mostrou 0,00 de deriva e 146,1 studs de avanço. U mostrou 28,3 à direita e 62,2 à frente, com parada. R retornou à largada. Referência anterior d985450 em U foi 16,1 à direita e 71,4 à frente. Uma execução por versão não mede preferência. T no Raycer é local, no padrão é medido pelo servidor.
+- Pendente ouvir a preferência entre as versões e completar a avaliação manual T02. Manter o experimento fora do multiplayer.

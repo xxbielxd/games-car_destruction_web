@@ -32,3 +32,7 @@ Para avaliar a direção, responder depois da volta de teste se foi possível mi
 ### T02 · Comparação de direção
 
 Na largada, pressione U em Studio solo com LOCAL no painel. A rotina acelera, vira à direita por meio segundo e freia. Aprova deslocamento local à direita acima de 3 studs, avanço acima de 20 e velocidade final abaixo de 1 stud/s. Repita manualmente com A/D a 40 e a 80 studs/s, alternando C. Observe correções pequenas e retorno após soltar a tecla. O ensaio U não cobre latência de teclado nem substitui a avaliação manual. O teste handling.test.luau verifica giro, aderência, retorno, amortecimento na passagem por 180 graus e consistência entre taxas de atualização.
+
+### T02 · Variante Raycer
+
+A suíte raycer.test.luau verifica se o ajuste usa chaves válidas, se os limites em linha reta coincidem com os do piloto e se o ângulo cai em alta. Executar T e U separadamente a partir da largada, conferir parada e pressionar R. Registrar o deslocamento lateral, o avanço e a sensação de controle na mesma câmera em cada versão. O Raycer é experimental e exclusivo para Studio solo.

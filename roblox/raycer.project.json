@@ -1,0 +1,30 @@
+{
+  "name": "Arena-Raycer",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Raycer": { "$path": "experiment/Raycer" },
+      "Tune": { "$path": "experiment/Tune.luau" }
+    },
+    "ServerScriptService": {
+      "Track": { "$path": "src/server/Track.server.luau" },
+      "Vehicle": { "$path": "src/server/Vehicle.luau" },
+      "Pilot": { "$path": "experiment/Pilot.server.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Arena": { "$path": "src/client" } }
+    },
+    "Workspace": {
+      "Pista": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [180, 2, 320],
+          "Position": [0, -1, 0],
+          "Color": [0.16, 0.18, 0.21]
+        }
+      }
+    }
+  }
+}
