@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Treino de impacto validado em Studio solo. Próximo passo — P3-01, criar dois bots e repetir T04 entre veículos móveis.
+**Última atualização em 26/12/2026.** P3-01 em andamento. Integrar as decisões dos bots à pista e validar os três pares de contato.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 

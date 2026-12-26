@@ -101,3 +101,7 @@ Em roblox/src/server, Training.luau mede a separação dos chassis e decide o da
 - T03 · Na primeira versão, impactos a 11 e 58 studs/s causaram respectivamente 1/4 e 7/22 pontos de dano. Após a correção 37a593d, a primeira investida a 96 descontou 10/30.
 - T04 · No Studio, B seguido de R e B até sete investidas. Vidas observadas após a primeira, quarta, sexta e sétima foram 190/170, 160/80, 140/20 e 130/0. Não houve cobrança extra no contato prolongado. O alvo desapareceu e o painel mostrou ALVO DESTRUÍDO. N restaurou a largada, o alvo, o painel e 200/200. Uma janela do Studio ficou aberta.
 - Suítes Luau e builds padrão e Raycer passaram. Crédito único e empate verificados em testes de lógica. A validação entre carros móveis depende dos bots de P3-01. Os efeitos de destruição estão previstos em P4.
+
+### 2026-12-26 · P3-01 · Decisões de direção dos bots
+
+D14 · Usar os controles contínuos de Simulate em vez de mover os bots diretamente. roblox/src/shared/BotBrain.luau calcula direção e aceleração, escolhe alvos e alterna ré e saída de bloqueios. roblox/tests/bots.test.luau passou a 30, 60 e 120 Hz e validou os três pares de contato. Todas as suítes e os dois builds passaram. Próximo passo — ligar os carros à pista.
