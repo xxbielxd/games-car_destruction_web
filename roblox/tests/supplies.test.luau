@@ -81,7 +81,8 @@ assert(a.car:GetAttribute("Shield")==20 and a.car:GetAttribute("ShieldLeft")==10
 assert(world:GetAttribute("PadLeste")==15)
 local hit = combat.contact({},1.5,true,a.stats,b.stats,40,0,1)
 assert(hit.a==0 and hit.blockA==15 and hit.b==5 and a.stats.life==200 and a.stats.shield==5)
-assert(combat.message(hit,"A","B"):find("BLIND."))
+local report = combat.message(hit,"A","B")
+assert(not report:find("−0") and report:find("BLINDAGEM −15"),report)
 a.car.Position.X = -62
 step(room,6)
 assert(a.stats.shield==20 and a.stats.shieldEnd==16 and a.car:GetAttribute("ShieldLeft")==100)
@@ -128,6 +129,7 @@ assert(not combat.contact(pair,2,true,first,second,80,1,1) and first.shield==10)
 first.life,first.charge = 4,true
 hit = combat.contact({},3,true,first,second,80,0,1)
 assert(hit.a==4 and hit.blockA==10 and not first.charge and second.kills==1 and second.life==200)
+assert(combat.message(hit,"A","B"):find("−4  BLINDAGEM −10"))
 assert(not combat.contact({},4,true,first,second,80,0,1) and second.kills==1)
 local upgraded = combat.car({front=4,rear=6,side=2})
 shield(upgraded,0)
@@ -165,4 +167,19 @@ for _,hz in {30,60,120} do
     assert(speed==96)
     assert(drive.step(70,1,true,1/hz,true)<70 and drive.step(70,-1,false,1/hz,true)<70)
 end
+local fx = require("../src/client/SupplyEffects")
+local guard,trails = {},{}
+for i,p in fx.corners do
+    assert(math.abs(p[1])>3.4 or math.abs(p[2])>5.5,"guard hidden in shell")
+    guard[i] = {}
+end
+for i=1,2 do
+    trails[i]={clears=0,Clear=function(self) self.clears+=1 end}
+end
+for _,status in {{20,20},{1,1},{0,0},{}} do
+    fx.apply(guard,trails,status[1],status[2])
+    for _,beam in guard do assert(beam.Enabled==((status[1] or 0)>0)) end
+    for _,trail in trails do assert(trail.Enabled==((status[2] or 0)>0)) end
+end
+assert(trails[1].clears==1 and trails[2].clears==1)
 print("T07: contention, charges, turbo, absorption, renewal, expiry, authority and reset OK")

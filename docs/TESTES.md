@@ -31,6 +31,8 @@ Para avaliar a direção, responder depois da volta de teste se foi possível mi
 
 ### T07 · Nitro e blindagem
 
+O rastro deve aparecer em azul, a faixa verde deve contornar também o para-choque traseiro e o painel deve mostrar somente a perda da blindagem quando ela absorver todo o dano. Não deve haver texto de dano negativo zero. O contador do item fica oculto de perto. Reiniciar ainda com proteção e conferir o sumiço da faixa.
+
 1. No Studio solo, antes de sair, T posiciona dois carros no raio da plataforma e inicia a contagem. O laranja está mais perto. Ao ver PRESSIONE SHIFT, toque Shift. O ensaio tenta gastar a mesma carga de novo, lê a velocidade e confere o fim do impulso em dois segundos. Verifique o rastro azul.
 2. O carro é reposicionado no ponto oeste. O azul atinge a traseira. O medidor verde deve perder pontos sem baixar a vida de 200. O ponto leste renova até 20 por mais 10 s. Ver T07 OK com velocidade acima de 100, dano absorvido e tempo. Aguardar os contadores. N deve limpar a carga, a blindagem, contadores e efeitos.
 3. Repetir a coleta livre com Shift+V, W pelo centro e Shift apenas com carga. Frear cancela o impulso. Usar R, confirmar que não duplica a carga, contornar a ilha até o lado externo. Testar N durante o bônus. Os itens reaparecem após 12 s no centro e 15 s em cada lateral. Para pegar novamente é preciso sair do raio e entrar após a reposição.

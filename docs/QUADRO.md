@@ -49,7 +49,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ## P4 · Fechamento do piloto após P3
 
-- [ ] P4-01 · Em andamento. Travessia central validada. Repetir Shift+G, V e M, testar B e Shift+B e validar T07 com T e Shift. Conferir rota normal e reinício.
+- [ ] P4-01 · Em andamento. Pátio, rampas, B, Shift+B, V, treino plano e T07 solo validados. Conferir pressão na ilha, coleta em percurso livre e replicação no duelo.
 - [ ] P4-02 · Adicionar poeira, aviso de vida baixa e conferir efeitos de P3.2 nos dois clientes. T04 e T08.
 - [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.

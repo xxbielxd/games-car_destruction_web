@@ -15,12 +15,15 @@ function Combat.damage(closing, facing, armor)
     return math.round(base * math.min(closing / 40, 2))
 end
 
+function Combat.lossText(damage,blocked)
+    local hp = if damage>0 then "−"..damage else ""
+    if not blocked or blocked<=0 then return hp end
+    return hp..(if damage>0 then "  " else "").."BLINDAGEM −"..blocked
+end
+
 function Combat.message(hit, first, second)
     local function side(name,zone,damage,blocked)
-        if blocked and blocked > 0 then
-            return string.format("%s  %s −%d  BLIND. −%d",name,names[zone],damage,blocked)
-        end
-        return string.format("%s  %s −%d",name,names[zone],damage)
+        return string.format("%s  %s %s",name,names[zone],Combat.lossText(damage,blocked))
     end
     return side(first,hit.zoneA,hit.a,hit.blockA).."    •    "..side(second,hit.zoneB,hit.b,hit.blockB)
 end

@@ -20,6 +20,7 @@
 | [Obstacles](../roblox/src/shared/Obstacles.luau) e [Roadblocks](../roblox/src/server/Roadblocks.luau) | Geometria das ilhas e caixas, desvio dos bots, quebra e restauração |
 | [Supplies](../roblox/src/shared/Supplies.luau), [SupplyRound](../roblox/src/server/SupplyRound.luau) e [SupplyView](../roblox/src/client/SupplyView.luau) | Regras dos itens, arbitragem da coleta, contadores, indicadores e efeitos |
 | [SupplyProbe](../roblox/src/server/SupplyProbe.luau) e [suíte T07](../roblox/tests/supplies.test.luau) | Ensaio com Shift no Studio e regressões isoladas |
+| [SupplyEffects](../roblox/src/client/SupplyEffects.luau) | Contorno por feixes no perímetro do carro e ativação ou limpeza dos rastros |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -243,3 +244,9 @@ Mantidos os limites do plano. O centro é mais disputado, com nitro a cada 12 s.
 Supplies centraliza a absorção depois da resistência permanente em Combat, Pressure e Rollover. A blindagem não impede a resposta física, não recupera vida e limita desgaste ao dano pago. SupplyView apresenta itens, rastro, realce e indicadores do carro observado. Startup preserva os atalhos Shift na largada. SupplyProbe dirige o ensaio T07 em solo.
 
 As 18 suítes, o iniciador e os três builds passaram. supplies.test.luau cobre distância, empate, espera, reentrada, vida baixa, renovação, absorção de três fontes, estado inválido, limpeza e controle de 30 a 120 Hz. A medição no Studio tem roteiro próprio em docs/TESTES.md. Próximo passo T07 no Studio, depois repetir os ensaios de piso e obstáculos. Referência Git por P4-01.
+
+### 2026-12-26 · P4-01 · D35 · Validação solo e leitura da proteção
+
+Rojo voltou a conectar em 34872. Uma janela do Studio, apenas F5. T e Shift deram T07 OK com pico 132, uma carga em disputa, escudo absorvendo 5 na traseira, 200/191/200 de vida, renovação para 20 e expiração em 10 s. B deu 3/4 em Z 7,0. N e Shift+B deram 4/4 em Z 76,5, sem dano. Shift+G confirmou T13 OK AUTO 164 no alto. V deu T12 OK com 16 de pressão. No treino M, U deu curva X 17,8 e Z 92,5. R e G deram derrapagem de 30,9 para 0,6. T deu T01 OK, deriva 0,00 e avanço 186,0. M e G retornaram às rampas com pico 7,2, inclinação 12°, erro 0,00 e parada em Z −110.
+
+A silhueta do chassi transparente não aparecia com Highlight. O texto de absorção exibia “−0”, reproduzido em supplies.test.luau antes da correção. SupplyEffects passou a usar oito feixes sem colisão. SupplyView usa dois rastros azuis e oculta o contador próximo do carro. Combat.lossText também compõe as mensagens de pressão e queda em Battle. T07 repetido até a segunda coleta mostrou o contorno verde nos para-choques e lados, BLINDAGEM −5 e vida 200. N durante a proteção removeu a faixa e recolocou os três itens. Enter iniciou combate normal, os dois bots passaram pelas ilhas e houve dano nos três e pressão no azul. 18 suítes e três builds passaram. Próximo passo, testar pressão interna e coleta fora da demonstração. Referência Git por P4-01.

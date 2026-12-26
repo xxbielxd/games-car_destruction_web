@@ -176,8 +176,7 @@ end
 local pressure = require(script.Parent.Pressure)
 
 local function damageNotice(kind,name,loss,blocked)
-    local detail = if blocked and blocked>0 then string.format("   BLIND. −%d",blocked) else ""
-    return string.format("%s   •   %s  −%d",kind,name,loss)..detail
+    return string.format("%s   •   %s  %s",kind,name,combat.lossText(loss,blocked))
 end
 
 local function constrain(source, victim, axis, load)

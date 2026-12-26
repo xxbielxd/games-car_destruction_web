@@ -1,6 +1,7 @@
 -- The server only replicates state. Markers, timers and exhaust are client visuals.
 local tags = game:GetService("CollectionService")
 local supplies = require(game.ReplicatedStorage.Shared.Supplies)
+local fx = require(script.Parent:WaitForChild("SupplyEffects"))
 local cf,v,rgb = CFrame.new,Vector3.new,Color3.fromRGB
 local ink,white,muted = rgb(18,22,29),rgb(238,246,255),rgb(150,163,178)
 local ice,mint = rgb(54,219,255),rgb(74,247,156)
@@ -65,7 +66,7 @@ local function marker(spec)
     local anchor = piece(ring,v(0.1,0.1,0.1),base*cf(0,8,0),ink)
     anchor.Transparency = 1
     local tag = Instance.new("BillboardGui")
-    tag.Size,tag.MaxDistance,tag.LightInfluence = UDim2.new(4,65,0.9,16),205,0
+    tag.MaxDistance,tag.LightInfluence = 205,0
     tag.Adornee,tag.Parent = anchor,anchor
     local label = text(tag,UDim2.fromScale(1,1),0,14,color)
     label.TextScaled,label.BackgroundColor3,label.BackgroundTransparency = true,ink,0.06
@@ -73,7 +74,7 @@ local function marker(spec)
     cap.MaxTextSize,cap.Parent = 16,label
     local token = emblem(nitro,color)
     local previous = false
-    return function(t,visible)
+    return function(t,visible,focus)
         local left = if visible then workspace:GetAttribute("Pad"..spec.id) else nil
         if left ~= previous then
             previous = left
@@ -81,8 +82,10 @@ local function marker(spec)
             token.Parent = if left==0 then ring else nil
             label.Text = if left==0 then name else tostring(left or "").." s"
             label.TextColor3 = if left==0 then color else muted
+            tag.Size = if left==0 then UDim2.new(3,85,0.75,18) else UDim2.fromOffset(48,19)
             for _,p in rim do p.Transparency = if left==0 then 0 else 0.79 end
         end
+        tag.Enabled = left==0 or (focus.Position-base.Position).Magnitude>14
         if left==0 then
             token:PivotTo(base*cf(0,3.8+math.sin(t*2.6)*0.38,0)*CFrame.Angles(0,t*1.65,if nitro then 0.26 else 0))
         end
@@ -111,12 +114,8 @@ local function meter(gui,x,color)
 end
 
 local function vehicleFX(car)
-    local glow = Instance.new("Highlight")
-    glow.DepthMode = Enum.HighlightDepthMode.Occluded
-    glow.FillColor,glow.OutlineColor = mint,mint
-    glow.FillTransparency,glow.OutlineTransparency = 0.86,0.12
-    glow.Enabled,glow.Adornee,glow.Parent = false,car,car
-    local trails,parts = {},{glow}
+    local trails,parts = {},{}
+    local guard = fx.guard(car,mint,parts)
     for _,s in {-1,1} do
         local function outlet(y)
             local a = Instance.new("Attachment")
@@ -126,18 +125,14 @@ local function vehicleFX(car)
         end
         local trail = Instance.new("Trail")
         trail.Attachment0,trail.Attachment1 = outlet(-0.82),outlet(-0.34)
-        trail.Color,trail.Transparency = ColorSequence.new(white,ice),NumberSequence.new(0,1)
+        trail.Color,trail.Transparency = ColorSequence.new(ice,rgb(25,121,255)),NumberSequence.new(0,1)
         trail.FaceCamera,trail.LightEmission,trail.Lifetime = true,1,0.145
         trail.Enabled,trail.Parent = false,car
         table.insert(trails,trail)
         table.insert(parts,trail)
     end
     local function update()
-        glow.Enabled = (car:GetAttribute("Shield") or 0)>0
-        for _,trail in trails do
-            trail.Enabled = car:GetAttribute("NitroLeft") ~= nil
-            if not trail.Enabled then trail:Clear() end
-        end
+        fx.apply(guard,trails,car:GetAttribute("Shield"),car:GetAttribute("NitroLeft"))
     end
     local shield = car:GetAttributeChangedSignal("Shield"):Connect(update)
     local boost = car:GetAttributeChangedSignal("NitroLeft"):Connect(update)
@@ -165,7 +160,7 @@ return function(gui,car)
         local phase = car:GetAttribute("Phase")
         local visible = car:GetAttribute("Bots") and (not car:GetAttribute("Test") or phase=="live") and phase~="result"
         local t = time()
-        for _,update in marks do update(t,visible) end
+        for _,update in marks do update(t,visible,focus) end
         local pulse = focus:GetAttribute("NitroLeft")
         local charge = focus:GetAttribute("NitroCharge")
         local points = focus:GetAttribute("Shield")

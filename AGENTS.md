@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P4-01 · D35 no [registro](docs/REGISTRO.md). O chassi é transparente. Manter a faixa da blindagem em SupplyEffects e repetir T07 em alterações visuais.
+
 - 2026-12-26 · P4-01 · D34 no [registro](docs/REGISTRO.md). SupplyRound controla coletas e timers. Usar T e Shift no pátio para T07 e consultar [testes](docs/TESTES.md). O treino M mantém T01.
 
 - 2026-12-26 · P4-01 · D33 no [registro](docs/REGISTRO.md). B e Shift+B testam caixa e ilha no pátio. Conferir Obstacles, Roadblocks, Pressure e Rollover se mudar o traçado.
