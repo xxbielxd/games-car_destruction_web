@@ -35,11 +35,11 @@ Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox S
 
 ## Abrir uma entrega
 
-Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final. Este protótipo é solo.
+Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final. F5 abre o modo solo.
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
 - Sem sincronização, para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
-- Somente após P3-03, escolha **Server & Clients**, selecione **2 clientes** e pressione **F7**. Aguarde o servidor e as duas janelas. Alterne o foco para controlar um carro de cada vez. Compare o placar e a vida. Encerre as sessões com **End Session**. Veja os [modos de teste oficiais](https://create.roblox.com/docs/studio/testing-modes).
+- Para o duelo na Arena padrão, escolha **Servidor e clientes** com **2 clientes** e pressione **F7**. Aguarde DUELO e ambos com 200 de vida. Clique na pista e use W ou Enter. Alterne o foco entre os pilotos. R só desvira e N e M ficam desativados. Quem entrar durante a disputa observa com A/D e, se houver bot vermelho, S. As janelas extras são temporárias. Use **End Session** no botão vermelho e volte a **Teste** para F5. Veja [T06](TESTES.md) e os [modos oficiais](https://create.roblox.com/docs/studio/testing-modes).
 
 ## Gerar no Windows x64
 
@@ -50,7 +50,7 @@ Na raiz do clone atualizado, use PowerShell. Na primeira vez, execute setup. Nas
 .\roblox\build.ps1
 ```
 
-O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1) e [Luau 0.751](https://github.com/luau-lang/luau/releases/tag/0.751) para roblox/.tools e verifica SHA256 antes de extrair. O build roda os testes, compila os scripts e gera roblox/build/Arena.rbxlx. Só abra se o build terminar com sucesso. As duas pastas geradas ficam fora do Git. O Studio não exige plugin para abrir o arquivo.
+O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1) e [Luau 0.751](https://github.com/luau-lang/luau/releases/tag/0.751) para roblox/.tools e verifica SHA256 antes de extrair. O build roda os testes, compila os scripts e gera Arena.rbxlx, Arena-Raycer.rbxlx e Arena-T06.rbxlx em roblox/build. Use a Arena padrão para jogar. O último arquivo é um diagnóstico automático de dois clientes. Não conecte o Rojo a ele. Só abra se o build terminar com sucesso. As duas pastas geradas ficam fora do Git. O Studio não exige plugin para abrir o arquivo.
 
 ## Comparar a direção
 

@@ -33,6 +33,7 @@ return function(gui, car)
         return label
     end
     local player = meter("VOCÊ","Life",-78,Color3.fromRGB(255,132,46))
+    local orange = meter("LARANJA","OrangeLife",-78,Color3.fromRGB(255,132,46))
     local target = meter("ALVO","TargetLife",78,Color3.fromRGB(35,165,255))
     local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
     local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
@@ -48,28 +49,35 @@ return function(gui, car)
         local seconds = car:GetAttribute("Seconds") or 0
         showRound(phase,seconds)
         local resultBoard = phase == "result"
+        local versus = car:GetAttribute("Versus")
+        local slot = car:GetAttribute("Slot")
         timer.Visible = phase == "live"
         timer.Text = round.time(seconds)
         timer.TextColor3 = if seconds <= 15 then Color3.fromRGB(255,112,63) else Color3.new(1,1,1)
         notice.Position = UDim2.new(0.5,if timer.Visible then 44 else 0,0,54)
-        notice.Visible,player.Visible = not resultBoard,not resultBoard
+        notice.Visible,player.Visible = not resultBoard,not resultBoard and slot == nil
+        orange.Visible = not resultBoard and slot ~= nil
+        orange.Position = UDim2.new(0.5,if versus then -78 else -156,0,12)
+        blue.Position = UDim2.new(0.5,if versus then 78 else 0,0,12)
         target.Visible = not bots
-        blue.Visible, red.Visible = bots == true and not resultBoard, bots == true and not resultBoard
+        blue.Visible, red.Visible = bots == true and not resultBoard, bots == true and not resultBoard and not versus
         player.Position = UDim2.new(0.5,if bots then -156 else -78,0,12)
         local result = car:GetAttribute("Result")
         local life = car:GetAttribute("Life") or combat.maxLife
         warning.Visible = not result and life > 0 and life <= combat.maxLife*0.3
         local action = if bots then "N   REVANCHE" else "N   NOVO TREINO"
         notice.Text = if result then result .. "   /   " .. action
+            elseif slot == 0 then "ESPECTADOR    /    A   LARANJA    /    D   AZUL" .. (if versus then "" else "    /    S   VERMELHO")
             elseif car:GetAttribute("Watching") then "ELIMINADO      /      A   AZUL      /      D   VERMELHO      /      N   REINICIAR"
             elseif phase == "countdown" then "PREPARE-SE    /    SEGURE W PARA LARGAR"
+            elseif versus and car:GetAttribute("Ready") then "DUELO    /    W OU ENTER PARA COMEÇAR"
             elseif car:GetAttribute("Ready") then "ACELERE OU PRESSIONE ENTER PARA COMEÇAR"
             elseif car:GetAttribute("Impact") then car:GetAttribute("Impact")
             elseif bots then "ÚLTIMO CARRO COM VIDA VENCE"
             else "ACERTE A LATERAL DO CARRO AZUL"
     end
     for _, attr in {"Bots","Ready","Result","Impact","Life","Phase","Seconds","Watching","Reason","Winner",
-        "BlueLife","RedLife","BlueKills","RedKills","Kills"} do
+        "BlueLife","RedLife","BlueKills","RedKills","Kills","Slot","Versus","OrangeLife","OrangeKills"} do
         car:GetAttributeChangedSignal(attr):Connect(message)
     end
     message()

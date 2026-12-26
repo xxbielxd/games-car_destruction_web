@@ -27,6 +27,14 @@ function Vehicle.repair(body)
     end
 end
 
+function Vehicle.color(body,blue)
+    local color = if blue then rgb(18,145,255) else paint
+    for _,part in body:GetDescendants() do
+        if part:GetAttribute("Paint") then part.Color = color end
+    end
+    body:SetAttribute("PaintColor",color)
+end
+
 function Vehicle.health(body,stats)
     if not body then return end
     body:SetAttribute("Life",stats.life)
@@ -48,7 +56,10 @@ function Vehicle.create(name, color)
     local axles = pivot(body,"Axles")
     local roots = {}
     Vehicle.panels(body.CFrame, function(p,wheel,_,code)
-        if color and p.Color == paint then p.Color = color end
+        if p.Color == paint then
+            p:SetAttribute("Paint",true)
+            if color then p.Color = color end
+        end
         if code and not roots[code] then
             roots[code] = p
             p.Name, p.Parent = code, body

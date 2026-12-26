@@ -55,6 +55,14 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 4. Shift+V mantém os dois rivais imóveis. Aguardar o relógio completo para conferir empate com 200 de vida e zero abates. Em round.test.luau conferir os desempates por vida e abates, a eliminação conjunta e o retorno a 30, 60 e 120 Hz.
 5. Conferir novamente Shift+H, X, F e Y fora da contagem, além de T e U no treino M. Os ensaios isolados não podem herdar o relógio nem o placar.
 
+## T06 · Duelo local
+
+1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Aguarde DUELO e dois carros com 200 de vida. Clique na pista e use W ou Enter. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
+2. Feche a janela do piloto laranja durante o duelo. Confira vitória azul, vencedor no topo, indicação SAIU e retorno ao solo com dois bots após 8 s. Encerre a sessão pelo botão vermelho.
+3. Repita com 1 cliente. Inicie com W e use o monitor com + para adicionar 1 jogador durante a rodada. O segundo observa até a próxima largada. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Verifique a transição para duelo com dois carros intactos.
+4. Para a regressão controlada, gere e abra apenas `roblox/build/Arena-T06.rbxlx` sem conectar o Rojo. F7 com 2 clientes. [StudioDuel](../roblox/tests/studio/StudioDuel/init.luau) atrasa o registro do segundo piloto, injeta comandos inválidos e mede contato, empate e revanche. Aguarde o aviso e feche apenas o cliente azul em até 40 s. Confira T06 OK no restante. Este ensaio complementa a entrada real do passo 3.
+5. Encerre a sessão, feche o diagnóstico e volte ao modo Teste da Arena padrão. F5 deve abrir o solo. Não publicar os arquivos de teste.
+
 ## Combate e destruição · Arena padrão
 
 Executar em solo com dois bots e repetir com dois clientes em P3-03. Registrar velocidade, posição atingida, reação, vida e recuperação. Repetir os cálculos isolados a 30, 60 e 120 Hz.

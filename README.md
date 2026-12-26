@@ -1,6 +1,8 @@
 # Car Destruction Arena · Roblox
 
-**Fase atual — partidas solo contra dois bots.** No Windows, dê dois cliques em **Abrir Arena.cmd** e conecte o Rojo ao projeto Arena. Veja o [guia de abertura e sincronização](docs/PC.md). Pressione F5, clique na pista e segure W ou aperte Enter para começar a contagem. Vence quem sobreviver ou chegar ao fim dos três minutos com mais vida. Após a eliminação, A acompanha o azul e D acompanha o vermelho. O placar fica por oito segundos. N volta à largada e M alterna o treino com alvo fixo.
+**Partidas solo ou duelo local.** No Windows, dê dois cliques em **Abrir Arena.cmd** e conecte o Rojo ao projeto Arena. Veja o [guia de abertura e sincronização](docs/PC.md). Em **Teste**, pressione F5, clique na pista e segure W ou aperte Enter para começar a contagem contra dois bots. Vence quem sobreviver ou chegar ao fim dos três minutos com mais vida. Após a eliminação, A acompanha o azul e D acompanha o vermelho. O placar fica por oito segundos. N volta à largada e M alterna o treino com alvo fixo.
+
+Para testar dois jogadores locais, escolha **Servidor e clientes** com **2** clientes e pressione F7. Espere aparecer DUELO. Use W ou Enter em uma janela. A outra controla o carro rival. Quem chegar no meio da partida assiste. Encerre a sessão e volte a **Teste** para jogar sozinho.
 
 Na largada, H permite empurrar um carro de lado e P demonstra o arrasto. V demonstra a prensagem. F capota seu carro e Shift+F capota o azul. R desvira durante o capotamento.
 

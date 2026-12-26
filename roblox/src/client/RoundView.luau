@@ -1,7 +1,6 @@
 local round = require(game:GetService("ReplicatedStorage").Shared.Round)
 local rgb = Color3.fromRGB
 local ink,white,muted = rgb(16,21,29),rgb(250,251,254),rgb(175,188,205)
-local names = {"VOCÊ","AZUL","VERMELHO"}
 local tints = {rgb(255,156,55),rgb(64,181,255),rgb(255,78,104)}
 local reasons = {
     none = "Os últimos carros caíram juntos",
@@ -9,6 +8,7 @@ local reasons = {
     life = "Fim do tempo  /  Mais vida",
     kills = "Fim do tempo  /  Mais abates",
     tie = "Fim do tempo  /  Vida e abates iguais",
+    left = "O adversário saiu da partida",
 }
 
 local function panel(gui,name,w,h,x,y)
@@ -65,18 +65,26 @@ return function(gui,car)
         board.Visible = phase == "result"
         if not board.Visible then return end
         local winner = car:GetAttribute("Winner") or 0
-        title.Text = if winner == 0 then "EMPATE" elseif winner == 1 then "VITÓRIA" else names[winner].." VENCEU"
+        local versus = car:GetAttribute("Versus")
+        local slot = car:GetAttribute("Slot")
+        local names = {if slot == nil then "VOCÊ" else "LARANJA","AZUL","VERMELHO"}
+        title.Text = if winner == 0 then "EMPATE" elseif winner == 1 and slot == nil then "VITÓRIA" else names[winner].." VENCEU"
         title.TextColor3 = tints[winner] or white
         reason.Text = reasons[car:GetAttribute("Reason")] or ""
         local entries = {}
-        for i,prefix in {"","Blue","Red"} do
+        for _,label in rows[3] do label.Visible = not versus end
+        for i,prefix in {if slot == nil then "" else "Orange","Blue","Red"} do
+            if versus and i == 3 then break end
             entries[i] = {life=car:GetAttribute(prefix.."Life") or 0,kills=car:GetAttribute(prefix.."Kills") or 0}
         end
-        for i,index in round.standings(entries) do
+        for i,index in round.standings(entries,winner) do
             local labels,stats = rows[i],entries[index]
             labels[1].Text,labels[1].TextColor3 = names[index],tints[index]
+            if car:GetAttribute("Reason") == "left" and index ~= winner then
+                labels[1].Text ..= "   /   SAIU"
+            end
             labels[2].Text,labels[3].Text = tostring(stats.life),tostring(stats.kills)
         end
-        back.Text = string.format("VOLTANDO EM %d s       /       N   VOLTAR AGORA",seconds)
+        back.Text = string.format("VOLTANDO EM %d s",seconds) .. (if slot == nil then "       /       N   VOLTAR AGORA" else "")
     end
 end

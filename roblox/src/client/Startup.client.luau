@@ -60,14 +60,19 @@ local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
 hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
 if not rayStep then
     local function refreshHint()
-        hint.Text = if car:GetAttribute("Bots")
+        hint.Text = if car:GetAttribute("Versus")
+            then "WASD   DIRIGIR    /    ESPAÇO   FREIO DE MÃO    /    R   DESVIRAR    /    C   CÂMERA"
+            elseif car:GetAttribute("Bots")
             then "WASD   DIRIGIR   /   ESPAÇO   FREIO DE MÃO   /   R   LARGADA   /   N   REINICIAR   /   M   TREINO"
             else "WASD   DIRIGIR   /   R   LARGADA   /   N   NOVO TREINO   /   B   BATIDA   /   M   BOTS"
     end
     car:GetAttributeChangedSignal("Bots"):Connect(refreshHint)
+    car:GetAttributeChangedSignal("Versus"):Connect(refreshHint)
     refreshHint()
 end
 local status = label(0.5,-116,300,32,15,orange)
+local observer = run:IsStudio() and storage:FindFirstChild("ArenaT06")
+local testInput = if observer then require(observer)(car,remote,gui) else nil
 local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
@@ -79,6 +84,7 @@ car:GetAttributeChangedSignal("LocalPush"):Connect(function()
 end)
 local key = Enum.KeyCode
 local watching = "AZUL"
+local viewSlot = 1
 local tests = {E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
 local roundTests = {E="fragilePlayer",Y="fragileBots",V="timer"}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
@@ -86,16 +92,23 @@ input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
-    if event.KeyCode == key.N and not rayStep then pending = "new" end
+    local slot = car:GetAttribute("Slot")
+    if slot == 0 then
+        if event.KeyCode == key.A then viewSlot = 1 end
+        if event.KeyCode == key.D then viewSlot = 2 end
+        if event.KeyCode == key.S and not car:GetAttribute("Versus") then viewSlot = 3 end
+        if event.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
+    end
+    if event.KeyCode == key.N and not rayStep and not slot then pending = "new" end
     if event.KeyCode == key.C then smooth = not smooth end
-    if event.KeyCode == key.M and not rayStep then pending = "mode" end
+    if event.KeyCode == key.M and not rayStep and not slot then pending = "mode" end
     if car:GetAttribute("Bots") then
         if car:GetAttribute("Watching") or car:GetAttribute("Result") then
             if event.KeyCode == key.A then watching = "AZUL" end
             if event.KeyCode == key.D then watching = "VERMELHO" end
             if event.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
         end
-        if run:IsStudio() and car:GetAttribute("Ready") and tests[event.KeyCode.Name] then
+        if run:IsStudio() and not slot and car:GetAttribute("Ready") and tests[event.KeyCode.Name] then
             pending = event.KeyCode.Name
             if held[key.LeftShift] or held[key.RightShift] then pending = roundTests[pending] or pending end
             if pending == "H" and (held[key.LeftShift] or held[key.RightShift]) then pending = "localH" end
@@ -108,7 +121,8 @@ input.InputBegan:Connect(function(event, used)
         if event.KeyCode == key.Return and car:GetAttribute("Ready") then
             remote:FireServer(0,0,false,"start",car:GetAttribute("SessionId"))
         end
-        if event.KeyCode == key.R and car:GetAttribute("Phase") ~= "countdown" then pending = true end
+        if event.KeyCode == key.R and car:GetAttribute("Phase") ~= "countdown"
+            and (not slot or car:GetAttribute("Rolling")) then pending = true end
         if event.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
     end
     if event.KeyCode == key.B and run:IsStudio() and not rayStep and car:GetAttribute("LocalDrive")
@@ -167,7 +181,7 @@ car:GetAttributeChangedSignal("SessionId"):Connect(function()
     pending,trial,trialResult,waitPush = nil,nil,nil,false
     wheel,yaw,cameraY,cameraAngle,transition,previousSubject = 0,0,nil,nil,nil,nil
     lastGas,lastSteer,lastBrake = nil,nil,nil
-    watching = "AZUL"
+    watching,viewSlot = "AZUL",1
     release()
     impact.clear(car)
     if clearFragments then clearFragments() end
@@ -176,9 +190,11 @@ car:GetAttributeChangedSignal("SessionId"):Connect(function()
     if resetMotion then resetMotion(car) end
 end)
 run.PreSimulation:Connect(function(dt)
+    if car:GetAttribute("Slot") == 0 then return end
     local gas = axis(key.W, key.S)
     local steer = axis(key.D, key.A)
     local brake = (held[key.Space] or taps[key.Space]) == true
+    if testInput then gas,steer,brake = testInput.gas,0,testInput.brake end
     table.clear(taps)
     timer += dt
     local localDrive = car:GetAttribute("LocalDrive")
@@ -275,8 +291,18 @@ run.PreSimulation:Connect(function(dt)
 end)
 
 local function subject()
-    if car:GetAttribute("Watching") then return workspace:FindFirstChild(watching) or car end
     local winner = car:GetAttribute("Winner")
+    if car:GetAttribute("Slot") == 0 or (winner and car:GetAttribute("Versus")) then
+        local names = {car:GetAttribute("OrangeCar"),car:GetAttribute("BlueCar"),"VERMELHO"}
+        local wanted = if winner and winner > 0 then winner else viewSlot
+        for n=0,2 do
+            local name = names[(wanted-1+n)%3+1]
+            local rival = name and workspace:FindFirstChild(name)
+            if rival and (rival:GetAttribute("Life") or 0) > 0 then return rival end
+        end
+        return workspace:FindFirstChild(names[1] or "") or car
+    end
+    if car:GetAttribute("Watching") then return workspace:FindFirstChild(watching) or car end
     if winner == 2 or winner == 3 then
         return workspace:FindFirstChild(if winner == 2 then "AZUL" else "VERMELHO") or car
     end
@@ -332,7 +358,9 @@ run.RenderStepped:Connect(function(dt)
     if feedback then camera.CFrame *= feedback.step(dt,sliding,velocity:Dot(car.CFrame.RightVector),focus) end
     if car:GetAttribute("Bots") then
         if focus ~= car then
-            status.Text = "ASSISTINDO    /    " .. focus.Name
+            local name = if focus.Name == car:GetAttribute("OrangeCar") then "LARANJA"
+                elseif focus.Name == car:GetAttribute("BlueCar") then "AZUL" else focus.Name
+            status.Text = "ASSISTINDO    /    " .. name
             return
         end
         local test = car:GetAttribute("Test")
@@ -343,7 +371,9 @@ run.RenderStepped:Connect(function(dt)
             if tilt then test ..= string.format("  /  rodas %d°",tilt) end
         end
         local duel = car:GetAttribute("Duel")
-        status.Text = duel or test or (if sliding then "DERRAPANDO" else string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0))
+        local slot = car:GetAttribute("Slot")
+        local driver = if slot == 1 then "VOCÊ  /  LARANJA" elseif slot == 2 then "VOCÊ  /  AZUL" else nil
+        status.Text = duel or test or (if sliding then "DERRAPANDO" else driver or string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0))
         return
     end
     local mode = if smooth then "SUAVE" else "FIXA"

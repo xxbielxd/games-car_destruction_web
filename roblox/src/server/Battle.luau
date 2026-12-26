@@ -280,11 +280,8 @@ local function chase(bot, rival, playerCar, elapsed, dt)
     bot.wheel = simulate(car,bot.wheel,gas,steer,brake,dt)
 end
 
-function Battle:step(now,dt,gas,steer,brake)
-    if self.finished or not self.started then return end
-    self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
-    if self.effectsTest then probe.effects(self,now) end
-    local drivers = {self.player,self.bots[1],self.bots[2]}
+-- Both solo and versus resolve every pair once, before deciding the outcome.
+function Battle:contacts(drivers,now,dt)
     for _, driver in drivers do
         driver.source, driver.pinLoad, driver.warning = nil, nil, nil
         driver.load, driver.pushing = 0, false
@@ -308,15 +305,22 @@ function Battle:step(now,dt,gas,steer,brake)
             end
         end
     end
-    for i, bot in self.bots do
-        self:collide(now,self.pairs[i],self.player,bot,dt)
+    self:collide(now,self.pairs[1],drivers[1],drivers[2],dt)
+    if drivers[3] then
+        self:collide(now,self.pairs[2],drivers[1],drivers[3],dt)
+        self:collide(now,self.rivalPair,drivers[2],drivers[3],dt)
     end
-    self:collide(now,self.rivalPair,self.bots[1],self.bots[2],dt)
     for _, driver in drivers do self:press(driver,now) end
-    publishPush(self.player)
-    for _, bot in self.bots do
-        if bot.car then publishPush(bot) end
+    for _,driver in drivers do
+        if driver.car then publishPush(driver) end
     end
+end
+
+function Battle:step(now,dt,gas,steer,brake)
+    if self.finished or not self.started then return end
+    self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
+    if self.effectsTest then probe.effects(self,now) end
+    self:contacts({self.player,self.bots[1],self.bots[2]},now,dt)
 
     if self.probe then
         local blue = self.bots[1]

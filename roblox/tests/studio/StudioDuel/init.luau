@@ -1,0 +1,128 @@
+-- Arena-T06 only. F7 with two simulated clients. Second driver joins after the solo start.
+-- Never accept a test selector from a player or install this in normal play.
+local storage = game:GetService("ReplicatedStorage")
+local tags = game:GetService("CollectionService")
+local impact = require(storage.Shared.Impact)
+
+return function(room,drivers)
+    local ready = {}
+    local observer = script.Observer:Clone()
+    observer.Name = "ArenaT06"
+    local request = Instance.new("RemoteFunction")
+    request.Name,request.Parent = "Request",observer
+    local loaded = Instance.new("RemoteEvent")
+    loaded.Name,loaded.Parent = "Ready",observer
+    loaded.OnServerEvent:Connect(function(p) ready[p] = true end)
+    observer.Parent = storage
+
+    local stage,done = "load",false
+    local function finish(result)
+        if done then return end
+        done = true
+        print(result)
+        observer:SetAttribute("Stage",result)
+    end
+    task.delay(100,function() finish("T06 TIMEOUT "..stage) end)
+    local function untilTrue(label,fn,limit)
+        stage = label
+        observer:SetAttribute("Stage",label)
+        local deadline = time()+(limit or 10)
+        repeat
+            task.wait(0.04)
+            if fn() then return end
+        until time() > deadline
+        error("timeout "..label)
+    end
+    local function pilot(index)
+        for p,d in drivers do
+            if room.roster[index] == d and ready[p] then return p end
+        end
+        return nil
+    end
+    local function run()
+        untilTrue("first client",function() return pilot(1) end,25)
+        local p = pilot(1)
+        local a = drivers[p]
+        assert(a.session and a.slot == nil)
+        request:InvokeClient(p,"start")
+        untilTrue("solo start",function() return a.session.started end)
+        untilTrue("late client",function() return pilot(2) end,24)
+        local q = pilot(2)
+        local b = drivers[q]
+        local late = request:InvokeClient(q,"start")
+        assert(late.Slot == 0 and late.Phase == "live" and b.car.Anchored and not b.car.CanCollide)
+        assert(late.hud:find("ESPECTADOR") and #tags:GetTagged("ArenaCar") == 3)
+        request:InvokeClient(p,"new")
+        untilTrue("duel grid",function() return room.duel end)
+        task.wait(0.5)
+        local duel = room.duel
+        assert(a.slot == 1 and b.slot == 2 and #tags:GetTagged("ArenaCar") == 2)
+        assert(not a.car:GetNetworkOwner() and not b.car:GetNetworkOwner())
+        stage = "invalid controls"
+        request:InvokeClient(q,"invalid")
+        task.wait(0.4)
+        assert(duel.phase == "grid" and b.gas == 0 and room.duel == duel)
+        request:InvokeClient(p,"go")
+        request:InvokeClient(q,"go")
+        untilTrue("two throttles",function() return a.gas == 1 and b.gas == 1 end,2)
+        assert(duel.phase == "countdown" and math.abs(a.car.Position.Z-120) < 0.5)
+        untilTrue("frontal",function() return a.stats.life < 200 end)
+        request:InvokeClient(p,"stop")
+        request:InvokeClient(q,"stop")
+        task.wait(0.5)
+        local left,right = request:InvokeClient(p,"read"),request:InvokeClient(q,"read")
+        for i,s in {left,right} do
+            assert(s.Slot == i and s.OrangeLife == 190 and s.BlueLife == 190,s.hud)
+            assert(s.hud:find("LARANJA") and s.hud:find("AZUL") and s.hud:find("190 / 200"),s.hud)
+        end
+        local function pose(d,frame)
+            d.car.CFrame = frame
+            d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity = Vector3.zero,Vector3.zero
+            impact.clear(d.car)
+        end
+        -- Reposition the shared pair for a real push, keeping the collision latch.
+        stage = "push"
+        pose(a,CFrame.new(0,1.24,120))
+        pose(b,CFrame.new(0,1.24,109.4)*CFrame.Angles(0,math.pi/2,0))
+        task.wait(0.55)
+        request:InvokeClient(p,"go")
+        task.wait(2.5)
+        request:InvokeClient(p,"stop")
+        local travel = math.round(109.4-b.car.Position.Z)
+        assert(travel > 25 and b.stats.life < 190 and b.stats.life >= 184,tostring(travel).." life "..b.stats.life)
+        task.wait(0.6)
+        stage = "last hit"
+        pose(a,CFrame.new(0,1.24,30))
+        pose(b,CFrame.new(0,1.24,-30)*CFrame.Angles(0,math.pi,0))
+        a.stats.life,b.stats.life = 1,1
+        duel:publish()
+        task.wait(0.6)
+        request:InvokeClient(p,"go")
+        request:InvokeClient(q,"go")
+        untilTrue("draw",function() return duel.phase == "result" end)
+        request:InvokeClient(p,"stop")
+        request:InvokeClient(q,"stop")
+        task.wait(0.45)
+        for _,client in {p,q} do
+            local result = request:InvokeClient(client,"read")
+            assert(result.Winner == 0 and result.Reason == "none" and result.hud:find("EMPATE"),result.hud)
+            assert(result.OrangeKills == 1 and result.BlueKills == 1)
+        end
+        untilTrue("rematch",function() return room.duel ~= duel end,11)
+        assert(a.stats.life == 200 and b.stats.life == 200 and a.stats.kills == 0 and b.stats.kills == 0)
+        task.wait(0.6)
+        request:InvokeClient(p,"start")
+        untilTrue("restart",function() return room.duel.phase == "live" end)
+        untilTrue("T06 - fechar apenas o cliente AZUL",function() return #room.roster == 1 end,40)
+        task.wait(0.5)
+        local result = request:InvokeClient(p,"read")
+        assert(result.Winner == 1 and result.Reason == "left" and result.hud:find("LARANJA VENCEU"),result.hud)
+        untilTrue("solo again",function() return a.session and a.session.bots end,11)
+        assert(#tags:GetTagged("ArenaCar") == 3 and a.car:GetAttribute("Life") == 200)
+        return "T06 OK | late + invalid | 190/190 | push "..travel.." | draw 1/1 | restart + leave | solo 3"
+    end
+    task.spawn(function()
+        local ok,result = pcall(run)
+        finish(if ok then result else "T06 FAIL "..stage.." "..tostring(result))
+    end)
+end

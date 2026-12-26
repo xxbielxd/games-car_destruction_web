@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Ciclo solo validado em T05. Próxima tarefa P3-03, alinhar partida, entrada e saída dos dois clientes.
+**Última atualização em 26/12/2026.** T05 e T06 validados no Studio local. Próxima tarefa P4-01, pátio com rampa, obstáculos, nitro e blindagem temporária.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -31,7 +31,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ### P3.1 · Física de combate após P3-01
 
 - [x] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 com porta, quinas, frente e traseira em duas velocidades.
-- [x] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. T11 com os eixos de W e S no cliente, servidor, disputa Q e bots ativos. Repetir com dois clientes em P3-03.
+- [x] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. T11 com os eixos de W e S no cliente, servidor, disputa Q e bots ativos. Empurrão repetido com dois clientes em T06.
 - [x] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
 - [x] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 - [x] P3.1-05 · Corrigir repulsão frontal e aplicar resistência por zona e veículo. T03 e T10.
@@ -45,7 +45,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ### Retomar a rodada após P3.2
 
 - [x] P3-02 · Implementar fases da rodada, empate, espectador, placar e revanche. T05 solo, com cenários de vitória, eliminação e empate em 180 s. Repetir ao volante em P4-04.
-- [ ] P3-03 · Testar dois clientes, autoridade do servidor, saída e entrada tardia. T06.
+- [x] P3-03 · Testar dois clientes, autoridade do servidor, saída e entrada tardia. T06 local em F7.
 
 ## P4 · Fechamento do piloto após P3
 

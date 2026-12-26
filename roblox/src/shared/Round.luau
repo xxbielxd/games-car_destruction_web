@@ -20,10 +20,11 @@ function Round.time(seconds)
 end
 
 -- The order is stable for the HUD. An index never decides a tied game.
-function Round.standings(entries)
+function Round.standings(entries,winner)
     local order = table.create(#entries)
     for i = 1,#entries do order[i] = i end
     table.sort(order,function(i,j)
+        if i == winner or j == winner then return i == winner and i ~= j end
         local a,b = entries[i],entries[j]
         if a.life ~= b.life then return a.life > b.life end
         if a.kills ~= b.kills then return a.kills > b.kills end

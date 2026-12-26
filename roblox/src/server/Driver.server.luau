@@ -21,6 +21,10 @@ local Training = require(script.Parent.Training)
 local Battle = require(script.Parent.Battle)
 local impact = require(storage.Shared.Impact)
 local drivers = {}
+local room = require(script.Parent.ArenaRoom).new()
+-- Only the T06 project maps the fixture into ServerScriptService.
+local fixture = run:IsStudio() and script.Parent:FindFirstChild("StudioDuel")
+if fixture then require(fixture)(room,drivers) end
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
 local function updateOwner(player, d)
@@ -44,17 +48,19 @@ end
 
 local function join(player)
     if drivers[player] then return end
+    if fixture and #room.roster == 1 then
+        local deadline = time()+20
+        while room.roster[1] and room.roster[1].session and not room.roster[1].session.started
+            and time() < deadline do task.wait(0.1) end
+        if not player.Parent then return end
+    end
     local car = vehicle.create("Car_" .. player.UserId)
-    car:SetAttribute("SessionId",1)
-    drivers[player] = {car = car, session = Battle.new(car), last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
+    drivers[player] = room:join(car)
 end
 players.PlayerAdded:Connect(join)
 for _, p in players:GetPlayers() do join(p) end
 players.PlayerRemoving:Connect(function(p)
-    if drivers[p] then
-        drivers[p].session:destroy()
-        drivers[p].car:Destroy()
-    end
+    if drivers[p] then room:leave(drivers[p],time()) end
     drivers[p] = nil
 end)
 
@@ -89,7 +95,12 @@ end
 input.OnServerEvent:Connect(function(player, gas, steer, brake, reset, sessionId)
     local d = drivers[player]
     local now = time()
-    if not d or sessionId ~= d.car:GetAttribute("SessionId") or (now - d.last < 0.01 and reset == nil)
+    if not d or d.slot == 0 then return end
+    if room.duel then
+        room.duel:input(d,now,sessionId,gas,steer,brake,reset)
+        return
+    end
+    if sessionId ~= d.car:GetAttribute("SessionId") or (now - d.last < 0.01 and reset == nil)
         or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
     d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
     if d.session.bots and d.car:GetAttribute("Ready") then
@@ -123,7 +134,9 @@ end)
 
 run.PreSimulation:Connect(function(dt)
     local now = time()
+    if room:step(now,dt) then return end
     for player, d in drivers do
+        if d.slot == 0 then continue end
         if d.session.round then
             local phase = d.session:clock(now)
             if phase == "reset" then restore(d,now,"new") end

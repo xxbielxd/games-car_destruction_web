@@ -46,6 +46,10 @@ expect(true,3,"kills")
 r.life = 180
 expect(true,1,"life")
 assert(table.concat(round.standings(all),",") == "1,2,3")
+-- A forfeit can leave the winner with less life or a higher slot number.
+assert(table.concat(round.standings({p,b},2),",") == "2,1")
+assert(table.concat(round.standings({p,p},2),",") == "2,1")
+assert(table.concat(round.standings({p,p},0),",") == "1,2")
 p.life = 0
 expect(false,nil,nil) -- spectator, bots still racing
 expect(true,2,"life")

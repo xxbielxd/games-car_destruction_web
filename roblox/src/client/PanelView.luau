@@ -32,14 +32,14 @@ end
 
 local function apply(joint, state, initial)
     local root = joint.Part1
-    if not root then return end
+    if not root or not joint.Parent then return end
     local stage = joint:GetAttribute("Stage") or 0
     local x,z,twist = panels.direction(root.Name)
     local normal = Vector3.new(x,0,z)
     local depth,angle,shade = panels.pose(stage)
     local offset = CFrame.new(-normal*depth + Vector3.yAxis*(depth*0.22))
         * CFrame.Angles(z*angle,twist*angle*0.65,-x*angle)
-    state.paint = state.paint or root.Color
+    state.paint = joint.Parent:GetAttribute("PaintColor") or state.paint or root.Color
     root.Color = state.paint:Lerp(dark,shade)
     local lamp = root:FindFirstChild("Lamp")
     if lamp then
