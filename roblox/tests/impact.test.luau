@@ -68,3 +68,19 @@ end
 assert(impact.tilt(20,0.15) == 0 and impact.tilt(40,0) == 0)
 assert(impact.tilt(32,0.15) < impact.tilt(41,0.15) and impact.tilt(41,0.15) > 0.2)
 assert(impact.tilt(42,1) == 0)
+
+for _, side in {-1,1} do
+    for _, hz in {30,60,120} do
+        for i=1,hz do
+            local tilt, lift = impact.axles(40,i/hz,side)
+            local struck = lift + 2.86*side*math.sin(tilt) + 1.18*(1-math.cos(tilt))
+            local opposite = struck - 5.72*side*math.sin(tilt)
+            if i/hz < 0.68 then
+                assert(struck > 0, "the wheels at the struck door must rise first")
+            else
+                assert(lift == 0 and struck == 0)
+            end
+            assert(math.abs(opposite) < 1e-6)
+        end
+    end
+end

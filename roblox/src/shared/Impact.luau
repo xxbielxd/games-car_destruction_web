@@ -43,6 +43,13 @@ function Impact.tilt(severity, age)
     return math.rad(21) * amount^2 * math.sin(phase)^2
 end
 
+function Impact.axles(severity, age, side)
+    -- The normal points to the striker. Lift that side and pivot on the far tyre.
+    local tilt = math.sign(side) * Impact.tilt(severity,age)
+    local rise = 2.86*math.abs(math.sin(tilt)) + 1.18*(math.cos(tilt)-1)
+    return tilt, rise
+end
+
 local active = setmetatable({}, {__mode = "k"})
 
 function Impact.clear(car)

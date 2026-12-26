@@ -262,6 +262,11 @@ run.RenderStepped:Connect(function(dt)
     if marks then marks(sliding, false) end
     if car:GetAttribute("Bots") then
         local test = car:GetAttribute("Test")
+        if run:IsStudio() and test and (test:match("^T10 K ") or test:match("^T10 slowK ")) then
+            local blue = workspace:FindFirstChild("AZUL")
+            local tilt = blue and blue:GetAttribute("PeakTilt")
+            if tilt then test ..= string.format("  /  rodas %d°",tilt) end
+        end
         local duel = car:GetAttribute("Duel")
         status.Text = duel or test or (if sliding then "DERRAPANDO" else string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0))
         return
