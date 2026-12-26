@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P0-03 e P0-04 em validação. Studio instalado e build local gerado. Próximo passo — validar o lugar no Studio e medir o movimento em P1-01.
+**Última atualização em 26/12/2026.** P1-02 em validação. Próximo passo — completar T02 com direção manual e registrar as impressões da volta antes de P2.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -8,12 +8,12 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P0-01 · Preservar os 56 arquivos versionados do protótipo sob `legacy/` com identidade de conteúdo verificada.
 - [x] P0-02 · Documentar jogo, ambiente, testes, decisões, preferências, commits e retomada.
-- [ ] P0-03 · Conferir instalação e login no Studio, validar Baseplate e registrar versões de ferramentas. T00, primeira parte.
-- [ ] P0-04 · Criar `roblox/`, mapeamento Rojo, pasta de build ignorada e executor de testes. Documentar comandos reais, comprovar falha e sucesso do executor e abrir Arena.rbxlx duas vezes. T00 completo.
+- [x] P0-03 · Conferir instalação e login no Studio, validar o ambiente diretamente na pista e registrar versões de ferramentas. T00, primeira parte.
+- [x] P0-04 · Criar `roblox/`, mapeamento Rojo, pasta de build ignorada e executor de testes. Documentar comandos reais, comprovar falha e sucesso do executor e abrir Arena.rbxlx duas vezes. T00 completo.
 
 ## P1 · Primeira entrega dirigível após P0-04
 
-- [ ] P1-01 · Construir piso marcado, limites, cones, chassi e ponto de partida. Medir repouso e avanço real no servidor. T01.
+- [x] P1-01 · Construir piso marcado, limites, cones, chassi e ponto de partida. Medir repouso e avanço real no servidor. T01.
 - [ ] P1-02 · Ligar WASD, freio, ré, espaço, câmera e recuperação. Testar entrada, foco e reinício. T01 e T02.
 - [ ] P1-03 · Entregar arquivo local e colher avaliação da volta no PC. Registrar valores de direção e corrigir falhas de controle antes do combate. T02.
 

@@ -6,4 +6,12 @@ function Drive.step(speed, throttle, brake, dt)
     return speed + math.clamp(target - speed, -rate * dt, rate * dt)
 end
 
+function Drive.turn(speed, steer)
+    return -steer * math.clamp(speed / 18, -1, 1) * (2.15 - math.min(math.abs(speed), 80) / 100)
+end
+
+function Drive.axis(value)
+    return value == 1 or value == 0 or value == -1
+end
+
 return Drive

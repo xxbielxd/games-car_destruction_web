@@ -2,7 +2,7 @@
 
 ## Preparar um novo PC
 
-Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox Studio**. O aplicativo Roblox Player sozinho não abre o projeto para desenvolvimento. Na inspeção de 26/12/2026, encontrei Git e Node, mas não localizei o Studio nos caminhos usuais nem o comando `rojo` no PATH. Nenhum programa foi instalado nesta etapa.
+Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox Studio**. O aplicativo Roblox Player sozinho não abre o projeto para desenvolvimento. Neste PC, o Studio já foi validado com a pista. O teste em Baseplate é opcional.
 
 1. Acesse a [instalação oficial do Studio](https://create.roblox.com/docs/studio/setup), clique em **Download Studio**, execute `RobloxStudio.exe` e entre na sua conta no próprio programa.
 2. Abra uma experiência nova com o modelo **Baseplate**. Abra os painéis **Explorer** e **Output** pelo menu de janelas do Studio.
@@ -11,7 +11,7 @@ Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox S
 
 ## Abrir uma entrega
 
-O arquivo previsto é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. A primeira entrega de ambiente terá uma base de teste. O carro chega em P1.
+Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. T inicia o teste automático de cinco segundos e freia ao final. Este protótipo é solo.
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
 - Para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.

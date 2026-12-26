@@ -47,3 +47,10 @@ Por preferência expressa, AGENTS.md e PADROES.md passam a exigir push verificad
 ### 2026-12-26 · P0-03 e P0-04 · Ambiente
 
 Studio 0.751.0.7511605 encontrado. D03 adotada com ferramentas locais e versões fixas, sem alterar PATH. Luau retornou código 1 na asserção inválida de controle. Sete verificações de velocidade passaram, a compilação e o build Rojo geraram Arena.rbxlx. Próxima validação no Studio.
+
+### 2026-12-26 · P1-01 e P1-02 · Primeira pista dirigível
+
+- D07 · A validação de ambiente usou a própria pista duas vezes em vez da Baseplate genérica. O teste solo desativa o avatar e cria o carro diretamente. A posição de largada é única até P3.
+- Em roblox/src, server/Vehicle.luau monta o chassi rígido e rodas visuais. server/Driver.server.luau controla velocidade, rotação, recuperação e teste de deslocamento no servidor. client/Startup.client.luau lê entradas, move a câmera e desenha o painel. shared/Drive.luau concentra as regras de direção. A velocidade é aplicada à montagem física a cada passo. Rever a resposta aos impulsos de colisão em P2.
+- Build passou com 18 verificações em roblox/tests/drive.test.luau, incluindo frenagem a 30, 60 e 120 Hz. T00 e T01 passaram em Test solo. O painel registrou deriva 0,00 e avanço de 148,9 studs. Após ajustar a frenagem automática e reabrir o arquivo, deriva 0,00 e avanço de 146,6 studs. Velocímetro voltou a zero.
+- Próximo passo em P1-02 — T02 ainda parcial. Confirmar manualmente curvas, ré, freio, órbita, perda de foco e recuperação. Registrar opinião do jogador em P1-03. Não há combate nesta entrega.

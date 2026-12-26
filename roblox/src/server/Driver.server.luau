@@ -1,0 +1,74 @@
+local players = game:GetService("Players")
+local storage = game:GetService("ReplicatedStorage")
+local run = game:GetService("RunService")
+players.CharacterAutoLoads = false
+local drive = require(storage.Shared.Drive)
+local vehicle = require(script.Parent.Vehicle)
+local input = Instance.new("RemoteEvent")
+input.Name = "DriveInput"
+input.Parent = storage
+local drivers = {}
+
+local function join(player)
+    if drivers[player] then return end
+    local car = vehicle.create("Car_" .. player.UserId)
+    drivers[player] = {car = car, last = -1, reset = -2, gas = 0, steer = 0, brake = false}
+end
+players.PlayerAdded:Connect(join)
+for _, p in players:GetPlayers() do join(p) end
+players.PlayerRemoving:Connect(function(p)
+    if drivers[p] then drivers[p].car:Destroy() end
+    drivers[p] = nil
+end)
+
+input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
+    local d = drivers[player]
+    local now = time()
+    if not d or now - d.last < 0.02 or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
+    d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
+    if (reset == true or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
+        d.reset, d.origin, d.stopping = now, nil, false
+        d.testStart = if reset == "T01" then now else nil
+        d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
+        d.car.CFrame = CFrame.new(0,1.24,120)
+        d.car.AssemblyLinearVelocity = Vector3.zero
+        d.car.AssemblyAngularVelocity = Vector3.zero
+    end
+end)
+
+run.PreSimulation:Connect(function(dt)
+    for _, d in drivers do
+        if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
+        local car = d.car
+        if d.testStart then
+            local t = time() - d.testStart
+            d.steer, d.brake, d.gas = 0, false, 0
+            if t >= 5 and d.origin then
+                local distance = d.origin.Z - car.Position.Z
+                local ok = d.drift < 1 and distance > 10
+                local result = string.format("T01  /  %s   %.2f + %.1f studs", if ok then "OK" else "FALHA", d.drift, distance)
+                car:SetAttribute("Test", result)
+                print(result)
+                d.testStart, d.stopping = nil, true
+            elseif t >= 2 then
+                if not d.origin then
+                    d.origin = car.Position
+                    d.drift = (d.origin * Vector3.new(1,0,1) - Vector3.new(0,0,120)).Magnitude
+                    car:SetAttribute("Test", "T01  /  ACELERANDO")
+                end
+                d.gas = 1
+            end
+        end
+        local velocity = car.AssemblyLinearVelocity
+        if d.stopping then
+            d.gas, d.steer, d.brake = 0, 0, true
+            d.stopping = velocity.Magnitude > 0.5
+        end
+        local forward = car.CFrame.LookVector * Vector3.new(1,0,1)
+        if forward.Magnitude < 0.1 then continue end
+        forward = forward.Unit
+        local speed = drive.step(velocity:Dot(forward), d.gas, d.brake, dt)
+        car.AssemblyLinearVelocity = forward * speed + Vector3.yAxis * velocity.Y
+        car.AssemblyAngularVelocity = Vector3.yAxis * drive.turn(speed, d.steer)
+    end
+end)

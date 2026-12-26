@@ -1,10 +1,10 @@
 # Validação do piloto
 
-Os casos abaixo são planejados. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
+Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio, pressione F5 e depois T para T01. O primeiro número no painel representa deriva e o segundo representa avanço. R volta à largada. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
 
 ## Camadas
 
-1. **Luau isolado** — executar funções puras de dano, vida, temporizadores e resultado com relógio e entradas controlados. Em P0-04 definir o executor, fixar versões, documentar o comando e demonstrar que uma asserção inválida falha.
+1. **Luau isolado** — executar funções puras de dano, vida, temporizadores e resultado com relógio e entradas controlados. O executor Luau 0.751 roda os arquivos *.test.luau em roblox/tests.
 2. **Integração no Studio** — usar lugar de teste, servidor real e telemetria de posição, velocidade, vida e rodada. Verificar criação e remoção de objetos, autoridade e replicação. Dublês de física são insuficientes para esta camada.
 3. **Jogar no PC** — observar controle, câmera, compreensão dos impactos e vontade de repetir a rodada. Registrar separadamente o que foi medido e a opinião de quem jogou.
 
@@ -12,7 +12,7 @@ Os casos abaixo são planejados. O resultado real de cada execução fica no [re
 
 | ID | Procedimento | Resultado esperado |
 |---|---|---|
-| T00 | Abrir Baseplate, F5, andar, parar. Gerar e reabrir o lugar do repositório em uma segunda execução. | Avatar controlável na base. No lugar gerado, marcador de inicialização no Output sem erro e sem objetos duplicados. |
+| T00 | Abrir o lugar gerado, F5, parar e reabrir. Baseplate é opcional. | Uma pista, um carro, painel visível e resposta ao teste T nas duas execuções. |
 | T01 | Em piso plano, aguardar 2 s sem entrada. Anotar posição no servidor, acelerar por 3 s e medir deslocamento horizontal. Repetir após reinício. | Deriva inicial menor que 1 stud e avanço superior a 10 studs nas duas tentativas. Rodas animadas sem deslocamento reprovam. |
 | T02 | Frear, dar ré, fazer um oito entre cones, usar espaço, orbitar e soltar a câmera, perder foco com W pressionado e recuperar um capotamento. | Direção previsível, freio reduz velocidade, câmera retorna, entrada solta ao perder foco, carro volta ao chão sem ganhar vida. |
 | T03 | Simular aproximação de 9, 10, 40 e 100 studs/s e afastamento. Comparar frente e lateral. Repetir colisão perpendicular na pista. | Pares de dano 0/0, 1/4, 5/15, 10/30 e 0/0 nas funções puras. Na pista, cálculo confere com a velocidade registrada. |
