@@ -1,3 +1,4 @@
+local probe = require(script.Parent.CombatProbe)
 local players = game:GetService("Players")
 local storage = game:GetService("ReplicatedStorage")
 local run = game:GetService("RunService")
@@ -15,7 +16,7 @@ local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
 local function updateOwner(player, d)
-    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping
+    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping and not d.session.probe
     if time() - d.reset < 0.15 then solo = false end
     if d.localDrive == solo then return end
     d.localDrive, d.wheel = solo, 0
@@ -47,6 +48,14 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         d.session:start(now)
         return
     end
+    if run:IsStudio() and #players:GetPlayers() == 1 and probe.allowed(reset)
+        and d.car:GetAttribute("Bots") and d.car:GetAttribute("Ready") and now - d.reset >= 1 then
+        d.wheel, d.reset = 0, now
+        probe.start(d.session, reset, now)
+        updateOwner(player,d)
+        d.car.AssemblyLinearVelocity = Vector3.new(0,0,-probe.speed(reset))
+        return
+    end
     local switch = reset == "mode"
     if (switch or reset == true or reset == "new" or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
         if switch then
@@ -54,7 +63,7 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
             d.session:destroy()
             d.session = nextMode.new(d.car)
             d.localDrive = nil
-        elseif reset == "new" or d.car:GetAttribute("Result") then
+        elseif reset == "new" or d.session.probe or d.session.practice or d.car:GetAttribute("Result") then
             d.session:reset()
             d.localDrive = nil
         else
@@ -70,6 +79,8 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         end
         d.wheel = 0
         d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
+        d.car:SetAttribute("PushLoad", nil)
+        d.car:SetAttribute("Duel", nil)
         impact.clear(d.car)
         d.car.CFrame = CFrame.new(0,1.24,120)
         d.car.AssemblyLinearVelocity = Vector3.zero
@@ -80,7 +91,12 @@ end)
 run.PreSimulation:Connect(function(dt)
     for player, d in drivers do
         if d.car.Anchored then continue end
-        d.session:step(time(),dt)
+        if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
+        if d.session.probe then
+            d.gas, d.brake = probe.controls(d.session.probe,time() - d.session.probe.start)
+            d.steer = 0
+        end
+        d.session:step(time(),dt,d.gas,d.steer,d.brake)
         if d.car.Anchored then
             d.car:SetAttribute("LocalDrive",false)
             d.localDrive = nil
@@ -88,7 +104,6 @@ run.PreSimulation:Connect(function(dt)
         end
         updateOwner(player, d)
         if d.localDrive then continue end
-        if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
         local car = d.car
         if d.testStart then
             local t = time() - d.testStart

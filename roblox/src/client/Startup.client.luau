@@ -77,6 +77,13 @@ input.InputBegan:Connect(function(event, used)
     if event.KeyCode == key.C then smooth = not smooth end
     if event.KeyCode == key.M and not rayStep then pending = "mode" end
     if car:GetAttribute("Bots") then
+        if run:IsStudio() and car:GetAttribute("Ready") and
+            (event.KeyCode == key.O or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
+            pending = event.KeyCode.Name
+            if pending ~= "P" and pending ~= "O" and (held[key.LeftShift] or held[key.RightShift]) then
+                pending = "slow" .. pending
+            end
+        end
         if event.KeyCode == key.Return and car:GetAttribute("Ready") then
             remote:FireServer(0,0,false,"start")
         end
@@ -208,7 +215,7 @@ run.PreSimulation:Connect(function(dt)
         wheel = 0
     end
     local changed = gas ~= lastGas or steer ~= lastSteer or brake ~= lastBrake
-    if pending or (not localDrive and (changed or timer >= 0.1)) then
+    if pending or ((not localDrive or car:GetAttribute("Bots")) and (changed or timer >= 0.1)) then
         remote:FireServer(gas, steer, brake, pending)
         lastGas, lastSteer, lastBrake = gas, steer, brake
         timer, pending = 0, nil
@@ -242,7 +249,9 @@ run.RenderStepped:Connect(function(dt)
         velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
     if marks then marks(sliding, false) end
     if car:GetAttribute("Bots") then
-        status.Text = if sliding then "DERRAPANDO" else string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0)
+        local test = car:GetAttribute("Test")
+        local duel = car:GetAttribute("Duel")
+        status.Text = duel or test or (if sliding then "DERRAPANDO" else string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0))
         return
     end
     local mode = if smooth then "SUAVE" else "FIXA"

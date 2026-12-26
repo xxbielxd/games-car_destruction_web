@@ -14,6 +14,7 @@ function Brain.target(state, playerDistance, rivalDistance, elapsed)
 end
 
 function Brain.backOut(state)
+    state.push = 0
     state.reverse = if state.index == 1 then 1.15 else 1.45
     state.align = 0
     state.circling = 0
@@ -21,7 +22,23 @@ function Brain.backOut(state)
     state.side = -state.side
 end
 
+function Brain.engage(state, facing, rivalFacing)
+    if facing > 0.72 and math.abs(rivalFacing) < 0.55 then
+        state.push = if state.index == 1 then 1.05 else 1.4
+        state.reverse, state.align, state.escape = 0, 0, 0
+    else
+        Brain.backOut(state)
+    end
+end
+
 function Brain.controls(state, dt, angle, speed, distance)
+    if (state.push or 0) > 0 then
+        state.push -= dt
+        if state.push > 0 and math.abs(angle) < 0.85 and distance < 22 then
+            return 1, math.clamp(angle, -0.35, 0.35), false
+        end
+        Brain.backOut(state)
+    end
     -- A nearby target can sit inside the minimum turning circle. Reverse
     -- while steering towards it, then straighten before accelerating.
     if (state.align or 0) > 0 then

@@ -1,3 +1,4 @@
+local probe = require(script.Parent.CombatProbe)
 local shared = game:GetService("ReplicatedStorage").Shared
 local combat = require(shared.Combat)
 local brain = require(shared.BotBrain)
@@ -40,6 +41,8 @@ function Battle:reset()
         spawnBot(1,Vector3.new(-42,1.24,16),"AZUL",Color3.fromRGB(18,145,255)),
         spawnBot(2,Vector3.new(48,1.24,-24),"VERMELHO",Color3.fromRGB(225,24,65)),
     }
+    self.practice = false
+    self.probe = nil
     self.started = nil
     self.finished = false
     self.rivalPair = {}
@@ -91,14 +94,48 @@ local function separateCars(a, b, normal, closing)
     respond(b, a, axis, closing, centre, fraction)
 end
 
-function Battle:collide(now, pair, a, b)
-    if a.stats.life == 0 or b.stats.life == 0 then return end
-    local hit, closing, normal = contact(pair,now,a.car,b.car,a.stats,b.stats)
-    if not hit then return end
-    separateCars(a.car, b.car, normal, closing)
-    for _, driver in {a,b} do
-        if driver.ai then brain.backOut(driver.ai) end
+local push = require(shared.Push)
+
+local function effort(driver, axis)
+    local body = driver.car
+    local front = body.CFrame.LookVector
+    return push.effort(driver.gas or 0, driver.steer or 0, driver.brake,
+        front:Dot(axis), body.CFrame.RightVector:Dot(axis),
+        body.AssemblyLinearVelocity:Dot(front), body.Position.Y < 1.7 and body.CFrame.UpVector.Y > 0.8)
+end
+
+local function publishPush(driver)
+    local load = math.round(driver.load * 10) / 10
+    local value = if load > 0 then load else nil
+    if driver.car:GetAttribute("PushLoad") ~= value then
+        driver.car:SetAttribute("PushLoad", value)
     end
+    if not driver.ai then
+        local label = if load > 0 then "SENDO EMPURRADO" elseif driver.pushing then "EMPURRANDO" else nil
+        if driver.car:GetAttribute("Duel") ~= label then driver.car:SetAttribute("Duel", label) end
+    end
+end
+
+function Battle:collide(now, pair, a, b, dt)
+    if a.stats.life == 0 or b.stats.life == 0 then return end
+    local hit, closing, normal, gap, actual = contact(pair,now,a.car,b.car,a.stats,b.stats)
+    if pair.touching then
+        local load = push.load(pair, dt, gap, actual, effort(a,normal), effort(b,-normal),
+            a.car.AssemblyMass, b.car.AssemblyMass)
+        if load > 0 then
+            b.load, a.pushing = math.max(b.load, load), true
+        elseif load < 0 then
+            a.load, b.pushing = math.max(a.load, -load), true
+        end
+    else
+        pair.load = 0
+    end
+    if not hit then return end
+    if self.probe then self.probe.hits += 1 end
+    separateCars(a.car, b.car, normal, closing)
+    local fa, fb = a.car.CFrame.LookVector:Dot(normal), b.car.CFrame.LookVector:Dot(-normal)
+    if a.ai then brain.engage(a.ai, fa, fb) end
+    if b.ai then brain.engage(b.ai, fb, fa) end
     self.car:SetAttribute("Impact",string.format("%s  −%d     •     %s  −%d",a.name,hit.a,b.name,hit.b))
     self.car:SetAttribute("HitTime",now)
     self:publish()
@@ -121,20 +158,34 @@ local function chase(bot, rival, playerCar, elapsed, dt)
     local angle = math.atan2(delta.X,-delta.Z)
     local speed = car.AssemblyLinearVelocity:Dot(car.CFrame.LookVector)
     local gas, steer, brake = brain.controls(bot.ai,dt,angle,speed,distance)
+    bot.gas, bot.steer, bot.brake = gas, steer, brake
     bot.wheel = simulate(car,bot.wheel,gas,steer,brake,dt)
 end
 
-function Battle:step(now,dt)
+function Battle:step(now,dt,gas,steer,brake)
     if self.finished then return end
     if not self.started then
         if (self.car.AssemblyLinearVelocity * Vector3.new(1,0,1)).Magnitude < 3 then return end
         self:start(now)
     end
+    self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
+    self.player.load, self.player.pushing = 0, false
     for i, bot in self.bots do
-        self:collide(now,self.pairs[i],self.player,bot)
+        bot.load, bot.pushing = 0, false
+        self:collide(now,self.pairs[i],self.player,bot,dt)
     end
-    self:collide(now,self.rivalPair,self.bots[1],self.bots[2])
+    self:collide(now,self.rivalPair,self.bots[1],self.bots[2],dt)
+    publishPush(self.player)
+    for _, bot in self.bots do
+        if bot.car then publishPush(bot) end
+    end
 
+    if self.probe then
+        local blue = self.bots[1]
+        blue.wheel = simulate(blue.car,blue.wheel,0,0,false,dt)
+        probe.measure(self,now,dt)
+        return
+    end
     local alive = 0
     for _, bot in self.bots do
         if bot.stats.life > 0 then
@@ -155,6 +206,12 @@ function Battle:step(now,dt)
             self.car.CanCollide = false
         end
         self.car:SetAttribute("Result", if not dead then "VITÓRIA" elseif alive == 0 then "EMPATE" else "DERROTA")
+        return
+    end
+    if self.practice then
+        for _, bot in self.bots do
+            if bot.car then bot.wheel = simulate(bot.car,bot.wheel,0,0,false,dt) end
+        end
         return
     end
     for i, bot in self.bots do

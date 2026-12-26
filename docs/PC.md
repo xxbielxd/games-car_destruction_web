@@ -61,3 +61,12 @@ Abra Arena.rbxlx no Studio em Test solo e pressione M. O alvo azul é fixo e fic
 ## Testar o peso da batida
 
 No modo com bots, aperte Enter sem acelerar. Observe o recuo em relação à faixa branca. Use N para repetir. Depois, com W e A/D, mire no centro de uma porta e em seguida na quina traseira. Compare o deslocamento e o giro. O alvo fixo de M continua reservado ao teste de dano.
+
+## Arrastar o adversário no Studio solo
+
+Na arena com bots, antes de acelerar, clique na pista e escolha uma tecla. Para sair de qualquer ensaio e voltar à partida normal, pressione N e aguarde um segundo.
+
+- **O** (letra) posiciona o azul de lado, com os dois bots sem pilotar. Segure W para empurrar a porta, vire com A/D e dê ré com S. Observe EMPURRANDO. Essa opção usa a direção local da partida.
+- **P** faz o mesmo teste automaticamente sob controle do servidor. Após cerca de quatro segundos, confira a distância, o tempo sob pressão e o número de impactos com dano.
+- **J, K, L** fazem testes automáticos de quina, centro e quina oposta. Segure Shift junto com a tecla para reduzir a velocidade inicial de 75 para 35 studs/s. O painel mostra deslocamento e giro do azul.
+- Para jogar com a IA ativa, use W ou Enter na largada. Durante uma disputa o painel indica EMPURRANDO ou SENDO EMPURRADO. M continua alternando o treino com alvo fixo.

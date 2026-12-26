@@ -63,3 +63,9 @@ Executar em solo com dois bots e repetir com dois clientes em P3-03. Registrar v
 | T15 | Raspar, bater forte e eliminar. Repetir cinco rodadas e observar objetos e tempo de quadro. | Efeitos proporcionais, uma explosão por eliminação, sem acúmulo de sons ou detritos. |
 
 Em T10, iniciar com Enter sem acelerar. Quando os bots empurrarem o carro até a barreira traseira, conferir se o carro permanece visível e se a parede volta a ficar opaca ao sair.
+
+### T10 e T11 · Medição no Studio solo
+
+Procedimento em [PC](PC.md). Entre ensaios, usar N e aguardar um segundo. O servidor mantém os dois bots sem pilotar durante as medidas. J/K/L com e sem Shift comparam deslocamento longitudinal e rotação do alvo após 1,4 s. Centro deve girar perto de zero e as quinas em sentidos opostos. Comparar velocidades iniciais iguais e repetir o centro em velocidade menor.
+
+P acelera por 2,5 s, dá ré até 3,65 s e freia. Aos 4,3 s, T11 OK exige mais de 1 s sob pressão, mais de 12 studs de deslocamento, um único impacto com dano e separação sem pressão residual. Repetir com O segurando W e depois S. Em combate livre conferir disputa lado a lado, freio e fuga dos bots. Este ensaio não inclui dano de prensagem.

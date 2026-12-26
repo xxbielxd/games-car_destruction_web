@@ -31,5 +31,5 @@ return function(pair,now,car,target,a,b)
 
     local hit = combat.contact(pair,now,touching,a,b,speed,
         car.CFrame.LookVector:Dot(normal), -target.CFrame.LookVector:Dot(normal))
-    return hit,speed,normal
+    return hit,speed,normal,gap,velocity:Dot(normal)
 end

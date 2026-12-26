@@ -1,3 +1,4 @@
+local push = require(script.Parent.Push)
 local impact = require(script.Parent.Impact)
 local drive = require(script.Parent.Drive)
 
@@ -18,6 +19,7 @@ return function(car, wheel, gas, steer, brake, dt)
         speed += (velocity:Dot(forward) - speed) * slip * 0.7
         yaw = yaw * (1 - 0.65 * slip) + spin
     end
+    lateral = push.lateral(velocity:Dot(right), lateral, car:GetAttribute("PushLoad") or 0, brake, dt)
     car.AssemblyLinearVelocity = forward * speed + right * lateral + Vector3.yAxis * velocity.Y
     car.AssemblyAngularVelocity = Vector3.yAxis * yaw
     return wheel

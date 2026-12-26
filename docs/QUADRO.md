@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P3.1-01 em teste no Studio. Validar o peso da batida antes do arrasto.
+**Última atualização em 26/12/2026.** P3.1-02 em teste. Validar disputa lado a lado e fuga em partida antes da prensagem.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -29,8 +29,8 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ### P3.1 · Física de combate após P3-01
 
-- [ ] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 em andamento. Comparar porta e quinas no Studio em diferentes velocidades.
-- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Adaptar bots. T11.
+- [ ] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 parcial. Porta e quinas medidas. Completar a comparação de traseira em velocidades diferentes.
+- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Bots adaptados. T11 em andamento. Ensaio automático passou, conferir disputa ativa e fuga.
 - [ ] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
 - [ ] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 

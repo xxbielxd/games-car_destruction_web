@@ -130,3 +130,11 @@ Suítes Luau, incluindo tests/impact.test.luau a 30, 60 e 120 Hz, e ambos os bui
 O recuo colocou a câmera atrás da barreira. Em roblox/src/client, Startup.client.luau consulta obstáculos na linha de visão e FadeWalls.luau altera somente a transparência local das barreiras que encobrem o carro. Preserva colisões e restaura a aparência após sair. roblox/tests/walls.test.luau cobre filtragem, repetição e restauração. Todas as suítes e os dois builds passaram.
 
 No Studio, Enter sem acelerar levou o carro à parede, visível através dela com vidas 181/172/171. M e U confirmaram T02 automático OK, X 17,8 e Z 94,6. M restaurou a arena com 200 por carro. T10 ainda requer comparar em movimento o centro da porta e as duas quinas a velocidades diferentes antes de ajustar o arrasto em P3.1-02.
+
+### 2026-12-26 · P3.1-01 e P3.1-02 · D19 · Arrasto durante contato
+
+Conservar o contato físico do Roblox. Em roblox/src/shared, Push.luau estima esforço na direção do contato com base nos comandos, orientação e massa. A altura e inclinação estimam apoio no piso plano. Simulate.luau reduz a correção lateral enquanto o carro cede. BotBrain.luau sustenta um ataque na porta por até 1,05 ou 1,4 s antes da ré. Em src/server, Contact.luau separa a velocidade atual da amostra de dano, Battle.luau combina as cargas sem somar a de vários atacantes e Driver.server.luau recebe comandos mesmo com direção local. src/client/Startup.client.luau mostra a disputa. A prensagem permanece em P3.1-03.
+
+CombatProbe.luau organiza ensaios isolados no Studio solo. tests/push.test.luau cobre força, freio, liberação, IA e contato prolongado a 30/60/120 Hz. Suítes Luau e dois builds passaram. No Studio, P marcou T11 OK com 49,1 studs, 2,2 s sob pressão e uma cobrança. Vidas 199/196, separação em ré. J/K/L a 75 studs/s iniciais mediram 16,2 / 13,3 / 15,9 studs e +31° / 0° / −31,9°. Shift+K a 35 iniciais mediu 2,3 studs e 0°. Os ensaios rápidos permitem novos impactos após separação. N e Enter retomaram a disputa com os dois rivais.
+
+O ensaio manual O usa a direção local com os dois bots sem acelerar. Durante a tentativa de completar as duas quinas lentas, a automação do Studio deixou de responder. Falta confirmar O com W e S, as duas quinas lentas e a disputa lado a lado contra IA. Se houver um resultado na tela, pressionar N e aguardar um segundo antes do próximo ensaio.
