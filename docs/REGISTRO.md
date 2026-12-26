@@ -11,7 +11,7 @@
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
-A pasta `roblox/` será criada na etapa P0-04. Atualizar o mapa com os caminhos reais a cada entrega.
+Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
 
 ## Decisões de 26/12/2026
 
@@ -43,3 +43,7 @@ A pasta `roblox/` será criada na etapa P0-04. Atualizar o mapa com os caminhos 
 ### 2026-12-26 · D06 · Sincronização entre computadores
 
 Por preferência expressa, AGENTS.md e PADROES.md passam a exigir push verificado após cada commit. Os cinco commits anteriores já estavam em origin/main até 782cca2. A próxima atividade continua sendo P0-03.
+
+### 2026-12-26 · P0-03 e P0-04 · Ambiente
+
+Studio 0.751.0.7511605 encontrado. D03 adotada com ferramentas locais e versões fixas, sem alterar PATH. Luau retornou código 1 na asserção inválida de controle. Sete verificações de velocidade passaram, a compilação e o build Rojo geraram Arena.rbxlx. Próxima validação no Studio.

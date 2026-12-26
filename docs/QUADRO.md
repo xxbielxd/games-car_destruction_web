@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Planejamento concluído. Nenhuma implementação Roblox iniciada. **Próxima tarefa — P0-03.** Confirmar Studio e Rojo neste PC conforme [guia](PC.md). Se a entrada na conta ficar pendente, avançar com a geração local de P0-04 e manter a validação do Studio aberta.
+**Última atualização em 26/12/2026.** P0-03 e P0-04 em validação. Studio instalado e build local gerado. Próximo passo — validar o lugar no Studio e medir o movimento em P1-01.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 

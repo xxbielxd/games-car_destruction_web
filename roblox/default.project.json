@@ -1,0 +1,22 @@
+{
+  "name": "Arena",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Arena": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Arena": { "$path": "src/client" } }
+    },
+    "Workspace": {
+      "Pista": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [180, 2, 320],
+          "Position": [0, -1, 0],
+          "Color": [0.16, 0.18, 0.21]
+        }
+      }
+    }
+  }
+}
