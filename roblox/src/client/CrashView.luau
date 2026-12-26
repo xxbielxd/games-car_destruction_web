@@ -45,7 +45,9 @@ local function watch(body)
     local state = {}
     outlets[body] = state
     local function refresh()
-        local low = feedback.smoking(body:GetAttribute("Life") or combat.maxLife,combat.maxLife)
+        local life = body:GetAttribute("Life") or combat.maxLife
+        feedback.hideWreck(body,state,life)
+        local low = feedback.smoking(life,combat.maxLife)
         if low and not state.outlet then
             local a = Instance.new("Attachment")
             a.Name,a.Position,a.Parent = "EngineSmoke", Vector3.new(0.7,1,-3.8), body
@@ -118,6 +120,7 @@ local function puff(part,blast)
 end
 
 return function(car)
+    local focus = car
     local active = {}
     local skid = sound(car,"scrub",-28,0,4)
     skid.Looped = true
@@ -133,7 +136,7 @@ return function(car)
     end
 
     storage:WaitForChild("CrashCue").OnClientEvent:Connect(function(kind,point,strength)
-        local distance = (car.Position-point).Magnitude
+        local distance = (focus.Position-point).Magnitude
         if distance > 150 then return end
         local count,amount,lifetime = feedback.burst(kind,strength,distance)
         local blast = kind == "wreck"
@@ -161,10 +164,11 @@ return function(car)
             end
         end)
     end
-    local function step(dt,sliding,side)
+    local function step(dt,sliding,side,subject)
+        focus = subject
         age += dt
         local amount = feedback.scrub(sliding,side,car:GetAttribute("PushLoad") or 0)
-        if car:GetAttribute("Result") or car:GetAttribute("Rolling") then amount = 0 end
+        if focus ~= car or car:GetAttribute("Result") or car:GetAttribute("Rolling") then amount = 0 end
         skid.Volume += (0.22*amount-skid.Volume)*(1-math.exp(-12*dt))
         if amount > 0 then
             skid.PlaybackSpeed = 1.2 + 0.85*amount

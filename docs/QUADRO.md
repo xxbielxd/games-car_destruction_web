@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** T15 validado em solo. Próxima tarefa P3-02, ciclo de partida.
+**Última atualização em 26/12/2026.** Ciclo solo validado em T05. Próxima tarefa P3-03, alinhar partida, entrada e saída dos dois clientes.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -44,7 +44,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ### Retomar a rodada após P3.2
 
-- [ ] P3-02 · Implementar fases da rodada, empate, espectador, placar e revanche. T05.
+- [x] P3-02 · Implementar fases da rodada, empate, espectador, placar e revanche. T05 solo, com cenários de vitória, eliminação e empate em 180 s. Repetir ao volante em P4-04.
 - [ ] P3-03 · Testar dois clientes, autoridade do servidor, saída e entrada tardia. T06.
 
 ## P4 · Fechamento do piloto após P3

@@ -14,11 +14,15 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 ## Combate solo com dois bots
 
-Abra Arena.rbxlx em Test solo (F5). Clique na pista e acelere com W ou pressione Enter. Enquanto você não iniciar, os carros esperam. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra vida e último impacto. A rodada de teste termina quando você é eliminado ou os dois rivais são destruídos.
+Abra Arena.rbxlx em Test solo (F5). Clique na pista e segure **W** para sair assim que aparecer VAI ou pressione **Enter** para começar parado. Os três pilotos aguardam a contagem de três segundos. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra tempo, vida e último impacto.
+
+O último carro vivo vence. Após três minutos, a maior vida decide. Se necessário, vence quem tiver mais abates. Igualdade nos dois critérios ou destruição conjunta dos últimos carros dá empate. Se seu carro for eliminado, **A** acompanha o azul e **D** acompanha o vermelho até a decisão. O placar permanece por oito segundos e volta à largada. Para começar outra partida use W ou Enter.
 
 - WASD dirige, espaço aciona o freio de mão e C alterna a câmera.
-- N reinicia a arena com três carros e 200 pontos de vida para cada um. R reposiciona o jogador e preserva a vida durante a disputa.
+- N cancela a partida inteira e volta à largada com três carros e 200 pontos de vida para cada um. R reposiciona o carro vivo preservando o dano. R não permite voltar depois da eliminação.
 - M alterna entre bots e treino fixo, reiniciando os carros. Use o treino para os ensaios B, T, U e G. Aguarde ao menos um segundo entre reinícios ou trocas.
+
+Para demonstrar o placar no Studio solo, antes da largada use **Shift+Y** para iniciar com os bots a 1 de vida ou **Shift+E** para iniciar com seu carro a 1. Com **Shift+V**, os bots ficam parados por três minutos para testar o limite de tempo. Solte as teclas e aguarde para ver o empate. As teclas sem Shift continuam com seus ensaios de combate.
 
 ## Preparar um novo PC
 

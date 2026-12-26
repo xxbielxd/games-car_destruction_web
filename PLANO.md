@@ -37,6 +37,7 @@ Valores iniciais para experimentar. Registrar cada ajuste com o cenário de test
 - Blindagem absorve até 20 pontos por 10 s. Nova coleta renova a proteção sem empilhar. Nitro dá um impulso de 2 s por carga, no máximo uma carga. O servidor decide quem pegou o item e quando ele reaparece.
 - A 30% de vida, o painel mostra um aviso e aparece fumaça. Ao zerar, desativar os controles, remover a colisão da carcaça e creditar o abate uma única vez ao adversário responsável pelo golpe final. Peças descartadas são efeitos locais temporários.
 - Fluxo da rodada — garagem → contagem de 3 s → disputa → resultado por 8 s → garagem. Sem renascimento na disputa. Entrada tardia leva ao espectador. Se o tempo acabar, vence quem tiver mais vida, depois mais abates. Igualdade completa ou destruição simultânea dos últimos carros resulta em empate. Se todos saírem, encerrar e limpar a arena.
+- Na versão solo, a linha de largada faz o papel da garagem até P4-03. W ou Enter inicia a contagem. O limite da disputa é 180 s. Após a eliminação, A e D alternam os rivais. N cancela o teste inteiro e volta à espera. O placar informa o critério da vitória, a vida restante e os abates de cada piloto.
 
 ## Como vamos construir
 

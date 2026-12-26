@@ -11,6 +11,23 @@ function Feedback.smoking(life,maximum)
     return life > 0 and life <= maximum*0.3
 end
 
+-- The player's root stays replicated for the HUD and the next round. Hide
+-- the shell under the explosion, preserving the panel-specific local trim.
+function Feedback.hideWreck(body,state,life)
+    if life == 0 and not state.hidden then
+        state.hidden = {}
+        for _,part in body:GetDescendants() do
+            if part:IsA("BasePart") and part.Transparency < 1 then
+                state.hidden[part] = part.Transparency
+                part.Transparency = 1
+            end
+        end
+    elseif life > 0 and state.hidden then
+        for part,original in state.hidden do part.Transparency = original end
+        state.hidden = nil
+    end
+end
+
 function Feedback.burst(kind, strength, distance)
     local power = math.clamp(strength,0,1)
     local blast = kind == "wreck"

@@ -2,6 +2,7 @@ local roll = require(script.Parent.Rollover)
 local probe = require(script.Parent.CombatProbe)
 local shared = game:GetService("ReplicatedStorage").Shared
 local combat = require(shared.Combat)
+local round = require(shared.Round)
 local brain = require(shared.BotBrain)
 local simulate = require(shared.Simulate)
 local contact = require(script.Parent.Contact)
@@ -26,6 +27,10 @@ function Battle:destroy()
         if bot.car then bot.car:Destroy() end
     end
     self.bots = nil
+    self.round = nil
+    for _,name in {"Phase","Seconds","Watching","Reason","Winner","BlueKills","RedKills"} do
+        self.car:SetAttribute(name,nil)
+    end
 end
 
 function Battle:publish()
@@ -34,6 +39,8 @@ function Battle:publish()
     self.car:SetAttribute("Kills",self.player.stats.kills)
     self.car:SetAttribute("BlueLife",self.bots[1].stats.life)
     self.car:SetAttribute("RedLife",self.bots[2].stats.life)
+    self.car:SetAttribute("BlueKills",self.bots[1].stats.kills)
+    self.car:SetAttribute("RedKills",self.bots[2].stats.kills)
 end
 
 function Battle:reset()
@@ -51,6 +58,7 @@ function Battle:reset()
     self.started = nil
     self.finished = false
     self.rivalPair = {}
+    self.entries = {self.player.stats,self.bots[1].stats,self.bots[2].stats}
     self:separate()
     self.car.Anchored = false
     self.car.CanCollide = true
@@ -70,6 +78,46 @@ function Battle:start(now)
     if self.started then return end
     self.started = now
     self.car:SetAttribute("Ready",false)
+end
+
+-- Only a regular match gets a clock. Contact probes use start() directly.
+function Battle:countdown(now,scenario)
+    if self.started or self.round then return end
+    self.round = round.new(now)
+    self.car:SetAttribute("Ready",false)
+    if scenario then
+        probe.round(self,scenario)
+        self:publish()
+    end
+    self:clock(now)
+end
+
+function Battle:clock(now)
+    local phase,seconds = round.clock(self.round,now)
+    if self.round.phase ~= phase then
+        self.round.phase = phase
+        self.car:SetAttribute("Phase",phase)
+        if phase == "live" then self:start(self.round.start) end
+    end
+    if self.round.seconds ~= seconds then
+        self.round.seconds = seconds
+        self.car:SetAttribute("Seconds",seconds)
+    end
+    return phase
+end
+
+function Battle:finish(now,winner,reason)
+    self.finished = true
+    self.round.returnAt = now + round.results
+    for _,bot in self.bots do
+        if bot.car then bot.car.Anchored = true end
+    end
+    self.car.Anchored = true
+    self.car:SetAttribute("Watching",nil)
+    self.car:SetAttribute("Winner",winner)
+    self.car:SetAttribute("Reason",reason)
+    self.car:SetAttribute("Result",if winner == 0 then "EMPATE" elseif winner == 1 then "VITÓRIA" else "DERROTA")
+    self:clock(now)
 end
 
 local impact = require(shared.Impact)
@@ -212,9 +260,11 @@ end
 local function chase(bot, rival, playerCar, elapsed, dt)
     local car = bot.car
     local position = car.Position
-    local playerDistance = (playerCar.Position-position).Magnitude
-    local rivalDistance = if rival.car then (rival.car.Position-position).Magnitude else nil
-    if not bot.nextChoice or elapsed >= bot.nextChoice or not rival.car then
+    if not playerCar then
+        bot.choice = 2
+    elseif not bot.nextChoice or elapsed >= bot.nextChoice or not rival.car then
+        local playerDistance = (playerCar.Position-position).Magnitude
+        local rivalDistance = if rival.car then (rival.car.Position-position).Magnitude else nil
         bot.choice = brain.target(bot.ai,playerDistance,rivalDistance,elapsed)
         bot.nextChoice = elapsed + 1.35
     end
@@ -231,11 +281,7 @@ local function chase(bot, rival, playerCar, elapsed, dt)
 end
 
 function Battle:step(now,dt,gas,steer,brake)
-    if self.finished then return end
-    if not self.started then
-        if (self.car.AssemblyLinearVelocity * Vector3.new(1,0,1)).Magnitude < 3 then return end
-        self:start(now)
-    end
+    if self.finished or not self.started then return end
     self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
     if self.effectsTest then probe.effects(self,now) end
     local drivers = {self.player,self.bots[1],self.bots[2]}
@@ -296,7 +342,17 @@ function Battle:step(now,dt,gas,steer,brake)
         end
     end
     local dead = self.player.stats.life == 0
-    if dead or alive == 0 then
+    if self.round then
+        local winner,reason = round.decide(self.entries,now >= self.round.deadline)
+        if winner then
+            self:finish(now,winner,reason)
+            return
+        end
+        if dead and not self.car.Anchored then
+            self.car.Anchored = true
+            self.car:SetAttribute("Watching",true)
+        end
+    elseif dead or alive == 0 then
         self.finished = true
         for _, bot in self.bots do
             if bot.car then bot.car.Anchored = true end
@@ -309,14 +365,16 @@ function Battle:step(now,dt,gas,steer,brake)
         return
     end
     if self.demo then probe.checkRoll(self, now) end
-    if self.practice then
+    if self.practice or (self.round and self.round.idleBots) then
         for _, bot in self.bots do
             if bot.car then bot.wheel = simulate(bot.car,bot.wheel,0,0,false,dt) end
         end
         return
     end
     for i, bot in self.bots do
-        if bot.car and not bot.roll then chase(bot,self.bots[3-i],self.car,now-self.started,dt) end
+        if bot.car and not bot.roll then
+            chase(bot,self.bots[3-i],if dead then nil else self.car,now-self.started,dt)
+        end
     end
 end
 

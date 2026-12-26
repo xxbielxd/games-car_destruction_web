@@ -8,6 +8,21 @@ function Probe.allowed(key)
     return offsets[key] ~= nil
 end
 
+function Probe.isRound(key)
+    return key == "fragileBots" or key == "fragilePlayer" or key == "timer"
+end
+
+-- Change the starting conditions only. Use the full clock and live damage rules.
+function Probe.round(session,key)
+    if key == "fragileBots" then
+        for _,bot in session.bots do bot.stats.life = 1 end
+    elseif key == "fragilePlayer" then
+        session.player.stats.life = 1
+    elseif key == "timer" then
+        session.round.idleBots = true
+    end
+end
+
 function Probe.speed(key)
     if key == "duel" then return 42 end
     if key == "F" or key == "E" or key == "Y" then return 0 end

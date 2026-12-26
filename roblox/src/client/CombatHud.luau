@@ -1,4 +1,5 @@
 local combat = require(game:GetService("ReplicatedStorage").Shared.Combat)
+local round = require(game:GetService("ReplicatedStorage").Shared.Round)
 
 return function(gui, car)
     local function text(x,y,width)
@@ -36,24 +37,39 @@ return function(gui, car)
     local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
     local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
     local notice = text(0,54,500)
+    local timer = text(-252,54,82)
+    timer.TextSize = 18
+    local showRound = require(script.Parent:WaitForChild("RoundView"))(gui,car)
     local warning = text(0,88,215)
     warning.Text,warning.BackgroundColor3 = "VIDA CRÍTICA",Color3.fromRGB(151,38,22)
     local function message()
         local bots = car:GetAttribute("Bots")
+        local phase = car:GetAttribute("Phase")
+        local seconds = car:GetAttribute("Seconds") or 0
+        showRound(phase,seconds)
+        local resultBoard = phase == "result"
+        timer.Visible = phase == "live"
+        timer.Text = round.time(seconds)
+        timer.TextColor3 = if seconds <= 15 then Color3.fromRGB(255,112,63) else Color3.new(1,1,1)
+        notice.Position = UDim2.new(0.5,if timer.Visible then 44 else 0,0,54)
+        notice.Visible,player.Visible = not resultBoard,not resultBoard
         target.Visible = not bots
-        blue.Visible, red.Visible = bots == true, bots == true
+        blue.Visible, red.Visible = bots == true and not resultBoard, bots == true and not resultBoard
         player.Position = UDim2.new(0.5,if bots then -156 else -78,0,12)
         local result = car:GetAttribute("Result")
         local life = car:GetAttribute("Life") or combat.maxLife
         warning.Visible = not result and life > 0 and life <= combat.maxLife*0.3
         local action = if bots then "N   REVANCHE" else "N   NOVO TREINO"
         notice.Text = if result then result .. "   /   " .. action
+            elseif car:GetAttribute("Watching") then "ELIMINADO      /      A   AZUL      /      D   VERMELHO      /      N   REINICIAR"
+            elseif phase == "countdown" then "PREPARE-SE    /    SEGURE W PARA LARGAR"
             elseif car:GetAttribute("Ready") then "ACELERE OU PRESSIONE ENTER PARA COMEÇAR"
             elseif car:GetAttribute("Impact") then car:GetAttribute("Impact")
             elseif bots then "ÚLTIMO CARRO COM VIDA VENCE"
             else "ACERTE A LATERAL DO CARRO AZUL"
     end
-    for _, attr in {"Bots","Ready","Result","Impact","Life"} do
+    for _, attr in {"Bots","Ready","Result","Impact","Life","Phase","Seconds","Watching","Reason","Winner",
+        "BlueLife","RedLife","BlueKills","RedKills","Kills"} do
         car:GetAttributeChangedSignal(attr):Connect(message)
     end
     message()

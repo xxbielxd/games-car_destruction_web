@@ -41,4 +41,5 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P3.1-02 · D27 no [registro](docs/REGISTRO.md) atualiza D08 para contatos próximos. Comparar P e Shift+H e repetir Q antes de mudar Push.near ou Driver.updateOwner.
 - 2026-12-26 · P3.2-01 · D28 no [registro](docs/REGISTRO.md). E executa T14. Preservar o chassi ao alterar PanelDamage, Vehicle ou PanelView. A aparência de Vehicle.panels também é usada no Raycer.
 - 2026-12-26 · P3.2-02 · D29 no [registro](docs/REGISTRO.md). Y mede T15. Vehicle.health envia a eliminação uma vez. CrashView controla efeitos temporários locais.
+- 2026-12-26 · P3-02 · D30 no [registro](docs/REGISTRO.md). W ou Enter abre a contagem. A e D trocam de rival ao assistir. Shift+Y, Shift+E e Shift+V ensaiam T05. Preservar o relógio do servidor e o SessionId ao editar Driver, Battle e Startup.
 - 2026-12-26 · P0-05 · D23 no [registro](docs/REGISTRO.md). Usar Abrir Arena.cmd e Rojo local. Com o plugin conectado, parar só o teste com Shift+F5 e usar F5 após sincronizar. Conferir [guia do PC](docs/PC.md).

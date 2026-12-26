@@ -47,7 +47,13 @@ Abra Arena.rbxlx em Test solo. Pressione M, aguarde um segundo e use N e aguarde
 
 ### T04 e T05 · Combate solo
 
-Na abertura, verificar três vidas em 200 e ausência de ataques até a largada. Pressionar Enter e observar os bots sem mover o jogador. Conferir aproximação, separação após cada batida, nova investida e mensagem de dano entre AZUL e VERMELHO. Alternar M para o treino e voltar após um segundo. Confirmar remoção dos carros anteriores. Reiniciar com N durante a disputa e verificar vidas, posições, contador e espera. No teste manual, mover-se entre os cones e encurralar um adversário para avaliar sua saída em ré. Cronômetro e espectador ficam em P3-02.
+Na abertura, verificar três vidas em 200 e ausência de ataques até a largada. Pressionar Enter e observar os bots sem mover o jogador. Conferir a contagem 3, 2, 1 e VAI, o relógio em 03:00, aproximação, separação, nova investida e mensagem de dano entre AZUL e VERMELHO. Alternar M para o treino e voltar após um segundo. Confirmar remoção dos carros anteriores. Reiniciar com N durante a disputa e verificar vidas, posições, contador e espera. No teste manual, mover-se entre os cones e encurralar um adversário para avaliar sua saída em ré.
+
+1. Segurar W na largada. Conferir repouso durante a contagem, aceleração em VAI e N durante a disputa. Repetir N durante a contagem e verificar que nenhuma largada atrasada acontece.
+2. Em solo, Shift+Y dá 1 de vida a cada bot. Sem mexer o carro, observar o placar, os dois abates quando ambos acertam o jogador, os oito segundos de resultado e o retorno automático à espera. Conferir três vidas de 200, zero abates e ausência de efeitos restantes.
+3. Shift+E dá 1 de vida ao jogador. Conferir VIDA CRÍTICA, fumaça, eliminação, remoção visual da carroceria e a perseguição entre os dois bots. Alternar D e A. R não pode reviver o jogador. N deve restaurar a carroceria e a câmera. Repetir até um bot vencer.
+4. Shift+V mantém os dois rivais imóveis. Aguardar o relógio completo para conferir empate com 200 de vida e zero abates. Em round.test.luau conferir os desempates por vida e abates, a eliminação conjunta e o retorno a 30, 60 e 120 Hz.
+5. Conferir novamente Shift+H, X, F e Y fora da contagem, além de T e U no treino M. Os ensaios isolados não podem herdar o relógio nem o placar.
 
 ## Combate e destruição · Arena padrão
 
