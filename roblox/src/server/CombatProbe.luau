@@ -1,6 +1,6 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65,
+local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -10,7 +10,7 @@ end
 
 function Probe.speed(key)
     if key == "duel" then return 42 end
-    if key == "F" then return 0 end
+    if key == "F" or key == "E" then return 0 end
     if key == "botF" then return 96 end
     if key == "V" or key == "P" or key == "H" or key == "localH" then return 0 end
     return if key:sub(1,4) == "slow" then 35 else 75
@@ -52,6 +52,13 @@ function Probe.start(session, key, now)
         return
     end
     session.probe = {key = key, z = z, start = now, pushed = 0, hits = 0}
+    if key == "E" then
+        session.probe.mass = session.car.AssemblyMass
+        session.probe.launchAt = now + 0.35
+        blue.CFrame = CFrame.new(0,1.24,150)
+        session.car:SetAttribute("Test","T14  /  TRASEIRA ESQUERDA")
+        return
+    end
     if key == "duel" then
         blue.CFrame = CFrame.new(offsets.duel,1.24,120)
         blue.AssemblyLinearVelocity = Vector3.new(0,0,-Probe.speed(key))
@@ -112,10 +119,59 @@ function Probe.checkRoll(session, now)
     end
 end
 
+-- Six physical strikes from behind. Park the striker out of view between
+-- shots, keeping both health pools and the original collision latches.
+local function park(player,blue)
+    player.CFrame = CFrame.new(0,1.24,120)
+    blue.CFrame = CFrame.new(0,1.24,150)
+    for _, car in {player,blue} do
+        car.AssemblyLinearVelocity,car.AssemblyAngularVelocity = Vector3.zero,Vector3.zero
+    end
+end
+
+function Probe.panelStep(session,now)
+    local test = session.probe
+    local player, blue = session.car, session.bots[1].car
+    -- Allow the solver to finish the hit before restoring the two poses.
+    if test.parkAt and now >= test.parkAt then
+        park(player,blue)
+        test.parkAt = nil
+    end
+    if test.launchAt and now >= test.launchAt then
+        park(player,blue)
+        local x = if test.hits == 5 then 3.6 else -3.6
+        blue.CFrame = CFrame.new(x,1.24,140)
+        blue.AssemblyLinearVelocity = Vector3.new(0,0,-96)
+        test.launchAt, test.deadline = nil,now+0.7
+    end
+    if test.hits > (test.checked or 0) then
+        test.checked = test.hits
+        local left = player.Panel_BL:GetAttribute("Stage")
+        local right = player.Panel_BR:GetAttribute("Stage")
+        local expected = ({1,2,2,2,3,3})[test.hits]
+        if left ~= expected or right ~= (if test.hits == 6 then 1 else 0) then test.invalid = true end
+        if math.abs(player.AssemblyMass-test.mass) > 0.001 then test.invalid = true end
+        test.parkAt = now+0.08
+        player:SetAttribute("Test",string.format("T14  /  ESQ %d   DIR %d   ·   %d/6",left,right,test.hits))
+        test.deadline = nil
+        if test.hits < 6 then test.launchAt = now+1.05 else test.finishAt = now+0.45 end
+    end
+    if (test.deadline and now > test.deadline) or (test.finishAt and now >= test.finishAt) then
+        local ok = test.hits == 6 and not test.invalid and session.player.stats.life == 164
+            and session.bots[1].stats.life == 140
+        player:SetAttribute("Test",if ok then "T14 OK   /   ESQ 3   DIR 1" else "T14 FALHA   /   "..test.hits)
+        session.finished = true
+    end
+end
+
 function Probe.measure(session, now, dt)
     local test = session.probe
     local t = now - test.start
     local blue = session.bots[1]
+    if test.key == "E" then
+        Probe.panelStep(session,now)
+        return
+    end
     if test.key == "duel" then
         if blue.load > 0 then test.pushed += dt end
         if t < 2.2 then return end

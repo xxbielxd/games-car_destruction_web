@@ -89,6 +89,10 @@ Comparar Shift+K e K com Shift+F. Em K, observar balanço e inclinação tempor�
 
 O ensaio F exige passagem pela lateral nos dois sentidos, inversão de teto, giro entre 0,8 e 1,5 s e retorno entre 0,8 e 1,4 s. Consultar a saída T13 para tempos e orientação. Repetir F pedindo R durante a subida e verificar se o comando aguarda a queda. Em Luau, rollover.test.luau rejeita um retorno instantâneo mesmo quando a vida e a posição final conferem.
 
+### T14 · Danos localizados
+
+E dispara seis colisões reais na Arena solo. Os carros voltam à posição de ensaio entre investidas e mantêm a vida. Conferir os estágios 1, 2, 2, 2 e 3 na traseira esquerda com a direita em zero. A última investida deixa direita em 1 e esquerda em 3. O teste exige 164 no jogador, 140 no azul e massa do jogador estável. Observar a peça se desprender na quinta batida e sumir em até 1,65 s. N deve restaurar lanternas, painéis e vidas. Repetir Shift+H, Shift+F e M seguido de B para conferir arrasto, giro e dano no alvo. As dez posições, limite por golpe e influência da armadura têm cobertura em panels.test.luau.
+
 ### T00 · Sincronização ao vivo
 
 Executar roblox/tests/dev.test.ps1 para simular abertura, reuso e conflito com outro projeto. O build inclui esse teste. Com a Arena conectada, executar roblox/dev.ps1 -Check. Abrir o atalho de novo deve manter uma única janela da Arena e um único servidor. Em edição, alterar temporariamente o texto de largada em roblox/src/client/CombatHud.luau, pressionar F5, conferir o novo texto, parar com Shift+F5 e restaurar o original. O segundo F5 deve mostrar o original sem gerar outro lugar nem fechar o editor. Conferir o diff do arquivo.

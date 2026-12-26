@@ -44,6 +44,19 @@ O estudo [Homogenization of Vehicle Fleet Frontal Crash Pulses](https://pmc.ncbi
 
 Em [BodyMotion](../roblox/src/client/BodyMotion.luau), a carroceria abaixa e inclina na direção atingida. O primeiro pico chega perto de 76 ms, seguido por uma oscilação menor. Em 0,85 s o deslocamento visual volta a zero. [Vehicle](../roblox/src/server/Vehicle.luau) separa rodas e carroceria em duas articulações sem massa. O servidor envia o evento BodyPulse quando confirma uma batida ou queda. Cada cliente anima as articulações na etapa PreSimulation, conforme a documentação de [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D). Os volumes de colisão ficam no chassi.
 
+## O que amassa
+
+O servidor projeta o centro da faixa de contato no carro atingido. A frente tem três setores FL, FC e FR. A traseira usa BL, BC e BR. As portas esquerdas usam LF e LB e as direitas RF e RB. As letras referem-se ao ponto de vista do motorista. [PanelDamage](../roblox/src/shared/PanelDamage.luau) acumula em cada região o dano da pancada após a armadura, limitado a 12 por impacto. Pressão na parede e queda de teto descontam vida separadamente.
+
+| Desgaste local | Estado | Efeito |
+|---|---|---|
+| 0–1 | Intacto | Forma e pintura originais |
+| 2–11 | Marcado | Escurecimento e vinco leve |
+| 12–25 | Amassado | Painel recua e a luz atingida apaga |
+| 26 | Quebrado | Dobra mais profunda e desprendimento do acabamento |
+
+O estágio replicado em cada articulação dirige [PanelView](../roblox/src/client/PanelView.luau). O acabamento solto é uma cópia visual local com gravidade, quique, duração de até 1,65 s e limite de 12 pedaços simultâneos. As peças não colidem nem participam de consultas de física. O chassi, o teto físico, a massa e a direção permanecem iguais. O piloto usa painéis rígidos articulados. Vidros quebráveis e deformação livre ficam para outra etapa.
+
 ## Quando duas rodas levantam e quando o carro vira
 
 A [NHTSA, relatório sobre resistência ao capotamento, p. 48](https://www.nhtsa.gov/sites/nhtsa.gov/files/fmvss/RolloverResistance.pdf#page=48) descreve como uma guia ou o solo macio pode frear a deriva lateral com mais força que a aderência normal dos pneus. O [estudo SAE 2000-01-1649](https://saemobilus.sae.org/papers/friction-induced-rollover-lift-off-launch-2000-01-1649) distingue perda de controle, levantamento, transição e rolagem até o repouso. O tempo até perder o apoio depende da superfície e pode exceder várias vezes o contato da batida.

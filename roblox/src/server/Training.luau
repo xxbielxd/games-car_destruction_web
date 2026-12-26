@@ -17,6 +17,7 @@ end
 
 function Training:reset()
     if self.target then self.target:Destroy() end
+    vehicle.repair(self.car)
     self.car:SetAttribute("Bots",false)
     self.car:SetAttribute("Ready",false)
     self.a, self.b = combat.car(), combat.car()

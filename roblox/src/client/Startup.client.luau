@@ -8,12 +8,13 @@ local drive = require(shared:WaitForChild("Drive"))
 local simulate = require(shared:WaitForChild("Simulate"))
 local impact = require(shared:WaitForChild("Impact"))
 local trialInput = require(shared:WaitForChild("TrialInput"))
-local rayStep, remote, resetMotion
+local rayStep, remote, resetMotion, clearFragments
 if car:IsA("Model") then
     rayStep = require(storage:WaitForChild("Raycer")).bindSolo(car)
     car = car:WaitForChild("DriveSeat")
 else
     resetMotion = require(script.Parent:WaitForChild("BodyMotion"))
+    clearFragments = require(script.Parent:WaitForChild("PanelView"))
     remote = storage:WaitForChild("DriveInput")
     remote.OnClientEvent:Connect(function(outward, target, spin, strength)
         if car:GetAttribute("LocalDrive") and car:GetAttribute("Bots") then
@@ -76,7 +77,7 @@ car:GetAttributeChangedSignal("LocalPush"):Connect(function()
     if not waitPush and trial and trial.push then trial = nil end
 end)
 local key = Enum.KeyCode
-local tests = {F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Z=true}
+local tests = {E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Z=true}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
     if used then return end
@@ -222,6 +223,7 @@ run.PreSimulation:Connect(function(dt)
         end
     end
     if pending then
+        if clearFragments and (pending == "new" or pending == "mode") then clearFragments() end
         impact.clear(car)
         if resetMotion and not car:GetAttribute("Rolling") then resetMotion(car) end
         wheel, yaw = 0, 0

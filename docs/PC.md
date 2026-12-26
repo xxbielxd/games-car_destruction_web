@@ -96,3 +96,7 @@ Na arena com bots, acerte o centro da porta de frente, em alta velocidade. A for
 Durante o giro ou ao aparecer CAPOTOU, pressione **R** para desvirar perto do local da queda. O comando aguarda a aterrissagem. Sem intervenção, a volta começa após cerca de 3,5 s. A animação de retorno dura quase um segundo e preserva a vida restante. Fora do capotamento, R mantém sua função de reposicionar.
 
 Na largada solo, pressione **F** para receber a pancada ou **Shift+F** para atingir o azul. Após a demonstração, N restaura a partida. Aguarde um segundo entre reinícios e ensaios. Para combate com bots ativos, use Enter ou W na largada.
+
+## Ver os amassados
+
+Na largada, pressione **E** e aguarde cerca de sete segundos. O azul acerta a traseira esquerda cinco vezes e a direita uma vez. Observe a lanterna apagar, o painel afundar e o pedaço do para-choque cair na pista. T14 OK confirma os estágios da esquerda e da direita e verifica a massa. **N** repara os carros e reinicia. Na partida normal, **R** preserva o desgaste junto com a vida.

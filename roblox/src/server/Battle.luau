@@ -37,6 +37,7 @@ end
 
 function Battle:reset()
     self:destroy()
+    vehicle.repair(self.car)
     self.player = {car = self.car, stats = combat.car(), name = "VOCÊ"}
     self.bots = {
         spawnBot(1,Vector3.new(-42,1.24,16),"AZUL",Color3.fromRGB(18,145,255)),
@@ -268,7 +269,12 @@ function Battle:step(now,dt,gas,steer,brake)
         blue.gas = if duel and now - self.probe.start < 1.45 then 0.55 else 0
         blue.brake = duel and blue.gas == 0
         blue.wheel = simulate(blue.car,blue.wheel,blue.gas,0,blue.brake,dt)
+        local parking = self.probe.parkAt and now >= self.probe.parkAt
         probe.measure(self,now,dt)
+        if parking then
+            impact.clear(self.car)
+            impact.clear(blue.car)
+        end
         return
     end
     local alive = 0

@@ -1,4 +1,7 @@
-local combat = require(game:GetService("ReplicatedStorage").Shared.Combat)
+local shared = game:GetService("ReplicatedStorage").Shared
+local combat = require(shared.Combat)
+local panels = require(shared.PanelDamage)
+local impact = require(shared.Impact)
 
 -- The largest signed gap on the four rectangle axes gives the contact normal.
 local function radius(part, axis)
@@ -20,6 +23,17 @@ local function gapAndNormal(a,b)
     return gap,normal
 end
 
+-- Use the centre of the overlapped surface in the victim's local frame.
+local function dent(car, other, stats, normal, zone, loss)
+    local right = car.CFrame.RightVector
+    local tangent = if zone == "side" then car.CFrame.LookVector else right
+    local distance = (other.Position-car.Position):Dot(tangent)
+    local offset = impact.offset(distance,radius(car,tangent),radius(other,tangent))
+    local code = panels.locate(zone,right:Dot(normal),offset)
+    local stage = panels.add(stats,code,loss)
+    if stage then car["Panel_"..code]:SetAttribute("Stage",stage) end
+end
+
 return function(pair,now,car,target,a,b)
     local velocity = car.AssemblyLinearVelocity - target.AssemblyLinearVelocity
     local gap, normal = gapAndNormal(car,target)
@@ -31,5 +45,9 @@ return function(pair,now,car,target,a,b)
 
     local hit = combat.contact(pair,now,touching,a,b,speed,
         car.CFrame.LookVector:Dot(normal), -target.CFrame.LookVector:Dot(normal))
+    if hit then
+        dent(car,target,a,normal,hit.zoneA,hit.a)
+        dent(target,car,b,-normal,hit.zoneB,hit.b)
+    end
     return hit,speed,normal,gap,velocity:Dot(normal)
 end

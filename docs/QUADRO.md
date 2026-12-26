@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P3.1 validada em solo. Próxima tarefa P3.2-01, danos locais na carroceria e peças soltas.
+**Última atualização em 26/12/2026.** T14 validado na Arena solo. Próxima tarefa P3.2-02, som e efeitos de combate.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -39,7 +39,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ### P3.2 · Destruição após P3.1
 
-- [ ] P3.2-01 · Acumular amassados por zona e soltar peças sem alterar o chassi. T14.
+- [x] P3.2-01 · Acumular amassados em dez zonas e soltar peças sem alterar o chassi. T14 em E, reinício com N.
 - [ ] P3.2-02 · Som, tremor, faíscas, fumaça e destruição única com limpeza. T08 e T15.
 
 ### Retomar a rodada após P3.2
