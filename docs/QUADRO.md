@@ -1,8 +1,8 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Pátio 07 validado em solo e duelo local. P4-02 aguarda avaliação de áudio no PC. Próxima implementação P4-03.
+**Última atualização em 26/12/2026.** P4-05 em andamento antes de P4-03 por solicitação do jogador. P4-02 aguarda avaliação de áudio no PC.
 
-Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
+Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T17 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
 ## P0 · Preparar o ambiente
 
@@ -51,7 +51,9 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
-- [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
+- [ ] P4-05 · Em andamento. Cais 07, avatar a pé, café, oficina, carro de teste e transição para o combate. T16.
+- [ ] P4-06 · Fila 1×1, duelos por convite, espectadores e retorno ao cais. T17.
+- [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 
 ## Depois do piloto · propostas sem data

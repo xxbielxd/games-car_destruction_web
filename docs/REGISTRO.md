@@ -6,6 +6,7 @@
 |---|---|
 | [README](../README.md) e [AGENTS](../AGENTS.md) | Entrada do projeto e instruções para a próxima conversa |
 | [Plano](../PLANO.md) | Experiência do jogador, regras, escopo e caminhos futuros |
+| [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
@@ -277,3 +278,7 @@ Ampliei o diagnóstico isolado StudioDuel após T07. Observer mede os efeitos lo
 No Studio F7, Arena-T06 passou com T07 Blue, 190/190, empurrão de 49 studs e picos T08 + T15 de 635/634. Cada cliente registrou duas explosões com áudio carregado. Empate 1/1, revanche sem resíduos, saída do azul e retorno aos três carros. Ainda no cliente laranja, em modo solo, cinco execuções de Y com N entre elas deram T15 OK, uma explosão por vez, zero efeitos pendentes, 17 ms médios por quadro e picos 638, 637, 637, 637 e 637. São ensaios de eliminação, não as cinco partidas de P4-04.
 
 O iniciador, 20 suítes e três builds passaram. Janelas temporárias encerradas e modo Teste restaurado. A sessão principal em uso pelo jogador foi preservada. A audição da mixagem no PC continua aberta com roteiro em T15. Próxima implementação P4-03, garagem com cores e estatísticas da sessão. Referência Git por P4-02.
+
+### 2026-12-26 · P4-05 e P4-06 · D39 · Prioridade do lobby
+
+O jogador pediu uma área social a pé e formação de partidas antes de concluir a personalização. PLANO.md e docs/LOBBY.md definem a praça, o circuito externo e o alcance por servidor. A arquitetura mantém a arena física já validada, sem duplicar simulações nem depender de teleporte durante o desenvolvimento. T16 e T17 em docs/TESTES.md orientam o trabalho. A pesquisa e os links foram registrados. Ainda sem alteração jogável nesta decisão. Próximo passo, implementar a seleção voluntária e a praça. Referência Git por P4-05.

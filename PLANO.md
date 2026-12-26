@@ -6,6 +6,8 @@ A ideia é vencer pelo jeito de dirigir. Um carro leve o suficiente para fazer u
 
 ## Como seria uma partida
 
+O ponto de encontro é o [Cais 07](docs/LOBBY.md). Você começa a pé, pode conversar no café, pegar um carro para treinar no circuito externo ou entrar no Pátio 07. O piloto compartilha uma arena de combate por servidor e mantém uma fila para quem quiser disputar um duelo.
+
 Você escolhe a cor do carro e entra em uma arena de sucata. Na contagem regressiva, enxerga duas rotas. Pelo centro, uma rampa dá acesso ao nitro. Por fora, uma curva larga permite ganhar velocidade para atingir de lado quem disputou o centro. Você acerta um rival, vê o para-choque se soltar e perde parte da própria blindagem. Quando começa a sair fumaça do capô, precisa decidir se busca proteção ou tenta terminar a luta.
 
 Vence o último carro com vida. Se for eliminado, você acompanha os sobreviventes e pode jogar a rodada seguinte sem reabrir a experiência.
@@ -24,6 +26,7 @@ Vence o último carro com vida. Se for eliminado, você acompanha os sobrevivent
 | Acabamento | Poeira ao derrapar, ajuste dos efeitos em dois clientes e aviso de vida baixa. | P4 |
 | Recursos | Shift usa nitro com carga limitada. Um coletável recupera carga e outro concede blindagem temporária. Indicadores de carga e duração. | P4 |
 | Garagem e progresso | Três cores, prévia do carro, estatísticas da sessão e conquista Primeiro Abate. | P4 |
+| Lobby | Praça social, oficina com acesso ao carro, volta livre, fila pública e duelo por convite. | P4 |
 
 **Critério de saída do piloto** — jogar uma partida completa sozinho e outra com dois clientes, reconhecer o motivo do dano, ver o mesmo resultado em todas as telas e iniciar a próxima partida sem resíduos. Os testes de estabilidade e a avaliação de dirigibilidade estão em [Testes](docs/TESTES.md).
 

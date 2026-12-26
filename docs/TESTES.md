@@ -22,6 +22,8 @@ Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio,
 | T07 | Disputar o mesmo item, renovar blindagem, aguardar 10 s, usar nitro duas vezes com uma carga e reiniciar. | Um vencedor por coleta, bônus limitado a 20, expiração correta, um impulso e limpeza de efeitos e temporizadores. |
 | T08 | Escolher cor, cair até 30% de vida, destruir dois rivais, voltar à garagem. | Cor preservada na sessão, aviso legível, som e fumaça coerentes, peças removidas e Primeiro Abate concedido uma vez. |
 | T09 | Completar cinco rodadas seguidas, incluindo solo e dois clientes. Comparar contagem de carros, conexões monitoradas e efeitos após limpeza. | Sem erros novos no Output, duplicações ou crescimento acumulado. Anotar FPS, máquina e modo, sem extrapolar para 20 jogadores. |
+| T16 | F5 no cais. Caminhar, sentar, levantar, entrar no carro, virar, frear, retornar à oficina e sair. Jogar solo e voltar. | Câmera e teclas acompanham o modo. Sem atropelar pedestres, efeitos de combate na praça ou avatares presos. |
+| T17 | F7 com dois clientes. Aguardar na fila, cancelar, recusar e aceitar convite, sair da partida e disputar uma pública. | A seleção é voluntária. Só a dupla escolhida entra. A arena e os avatares são liberados no fim. |
 
 ## Evidência e falhas
 
