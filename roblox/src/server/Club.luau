@@ -47,7 +47,7 @@ local function onFoot(d,position)
     d.car:SetAttribute("Hub",d.mode)
 end
 
-local function stow(d)
+local function leaveSeat(d)
     local hum=d.hum
     d.cafe=nil
     if hum.SeatPart then
@@ -55,6 +55,10 @@ local function stow(d)
         if joint and joint.Part1 and joint.Part1:IsDescendantOf(d.root.Parent) then joint:Destroy() end
     end
     hum.Sit=false
+end
+
+local function stow(d)
+    leaveSeat(d)
     d.root.Anchored=true
     d.root.CFrame=CFrame.new(h.origin,-37,0)
 end
@@ -140,6 +144,11 @@ function Club:join(player)
         if self.people[player.UserId]~=d or player.Character~=character then return end
         if not hum or not root then task.delay(3,load) return end
         d.root,d.hum=root,hum
+        local function seated()
+            if d.hum==hum then player:SetAttribute("CafeSeat",hum.SeatPart~=nil) end
+        end
+        hum:GetPropertyChangedSignal("SeatPart"):Connect(seated)
+        seated()
         hum.Died:Once(function()
             if self.people[player.UserId]~=d or d.root~=root then return end
             self:withdraw(d)
@@ -209,8 +218,20 @@ function Club:action(p,key,arg)
     elseif key=="Lap" and d.mode=="Drive" and studio then
         self.pool:lap(d,now)
     elseif d.mode~="Walk" then return
+    elseif key=="Stand" then
+        local seat=d.hum.SeatPart
+        if not seat or seat.Occupant~=d.hum or not seat:IsDescendantOf(workspace.Cais07) then return end
+        local p,f=seat.Position,seat.CFrame.LookVector
+        local x,z=h.stand(p.X-h.origin,p.Z,f.X,f.Z)
+        if not x then return end
+        leaveSeat(d)
+        local pos=Vector3.new(h.origin+x,3.2,z)
+        d.root.CFrame=CFrame.lookAt(pos,pos+f)
+        d.root.AssemblyLinearVelocity=Vector3.zero
+        d.hum:MoveTo(pos)
+        return
     elseif key=="Cafe" then
-        if d.hum.Sit then tell("Use Espaço para levantar") return end
+        if d.hum.Sit then tell("Use 6 para levantar") return end
         local best,dist=nil,math.huge
         for _,seat in game:GetService("CollectionService"):GetTagged("CafeSeat") do
             local distance=(seat.Position-d.root.Position).Magnitude
@@ -239,7 +260,7 @@ function Club:action(p,key,arg)
     elseif self.line.entries[id] then
         tell("Saia da fila ou da sala primeiro") return
     elseif key=="Drive" then
-        if d.hum.SeatPart then tell("Levante com Espaço para dirigir") return end
+        if d.hum.SeatPart then tell("Levante com 6 para dirigir") return end
         d.cafe=nil
         if not self.pool:enter(d,arg) then tell("Box ocupado. Experimente outra vaga.") end
     elseif key=="Watch" then

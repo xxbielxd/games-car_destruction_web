@@ -16,6 +16,18 @@ for _,s in {-1,1} do
     assert(h.onTrack(132*s,0) and h.onTrack(0,102*s))
 end
 assert(not h.near(0,100,0,0,0) and not h.near(0,2,13,0,0))
+for _,x in {44,65} do
+    for _,z in {-16,10,32} do
+        for _,dir in {{1,0},{-1,0},{0,1},{0,-1}} do
+            local dx,dz=dir[1],dir[2]
+            local sx,sz=x-5.35*dx,z-5.35*dz
+            local px,pz=h.stand(sx,sz,dx,dz)
+            assert(h.inside(px,pz) and (px-sx)*dx+(pz-sz)*dz < -4)
+            assert((px-x)^2+(pz-z)^2>9^2)
+        end
+    end
+end
+assert(not h.stand(96,1,-1,0))
 assert(h.controls(0,1,-1,false)==1 and not h.controls(0,2,1,false))
 assert(not h.controls(0,1,0/0,true) and not h.controls(0,1,0,1))
 local gas,steer,brake=h.controls(0.36,1,1,false)

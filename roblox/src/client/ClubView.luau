@@ -127,6 +127,13 @@ return function(car,cockpit)
             table.insert(actions,{title,fn,color})
         end
         local function cancel(label) button(key.Backspace,label or "CANCELAR","Cancel",offer) end
+        local function cafe()
+            if player:GetAttribute("CafeSeat") then
+                button(key.Six,"6   LEVANTAR","Stand",nil,aqua)
+            else
+                button(key.Six,"6     CAFÉ","Cafe")
+            end
+        end
         if mode=="Drive" then
             hint.Text="WASD   DIRIGIR     /     ESPAÇO   FREIO DE MÃO     /     R   REPOSICIONAR"
             button(key.E,"E     DEVOLVER CARRO","Back",nil,aqua)
@@ -139,7 +146,7 @@ return function(car,cockpit)
                 button(key.Three,"3     AMIGOS","Host")
                 button(key.Four,"4     DIRIGIR","Drive")
                 if remote:GetAttribute("Watch") then button(key.Five,"5     ASSISTIR","Watch") end
-                button(key.Six,"6     CAFÉ","Cafe")
+                cafe()
             elseif state=="Host" then
                 candidates()
                 hint.Text="Sala por convite    /    escolha alguém no cais"
@@ -156,7 +163,7 @@ return function(car,cockpit)
                     elseif state=="Solo" then "Treino reservado. Aguarde o fim da partida."
                     else "Duelo reservado. Aguarde a liberação do Pátio."
                 cancel("SAIR DA FILA")
-                button(key.Six,"6     CAFÉ","Cafe")
+                cafe()
             end
         else
             hint.Text="OFICINA    /    CAIS 07"
@@ -170,13 +177,17 @@ return function(car,cockpit)
             end
         end
     end
-    for _,attr in {"Queue","Partner","Offer"} do player:GetAttributeChangedSignal(attr):Connect(update) end
+    for _,attr in {"Queue","Partner","Offer","CafeSeat"} do player:GetAttributeChangedSignal(attr):Connect(update) end
     remote.AttributeChanged:Connect(update)
     local prev
     car:GetAttributeChangedSignal("Hub"):Connect(update)
     update()
     local function command(code)
         local mode=car:GetAttribute("Hub")
+        if mode=="Walk" and (code==key.Space or code==key.Six) and player:GetAttribute("CafeSeat") then
+            send("Stand")
+            return true
+        end
         if mode=="Match" and code==key.N and car:GetAttribute("Phase")=="result" then
             send("Back")
             return true

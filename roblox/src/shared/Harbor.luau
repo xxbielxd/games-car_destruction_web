@@ -25,6 +25,12 @@ function H.near(x,y,z,tx,tz)
     return y>-2 and y<10 and (tx-x)^2+(tz-z)^2<=12^2
 end
 
+-- Move behind the chair, clear of both the backrest and automatic reseating.
+function H.stand(x,z,frontX,frontZ)
+    local px,pz=x-frontX*4.15,z-frontZ*4.15
+    if H.inside(px,pz) then return px,pz end
+end
+
 function H.lap(t)
     return if t<1.6 then 1 else 0,0,t>=1.6
 end
