@@ -1,5 +1,17 @@
 # Como acompanhar o jogo no Windows
 
+## Abrir com sincronização ao vivo
+
+1. No Explorador de Arquivos, abra a pasta do projeto e dê dois cliques em **[Abrir Arena.cmd](../Abrir%20Arena.cmd)**. Neste PC ela fica em C:\git\pessoal\games-car_destruction_web. O inicializador usa o Windows PowerShell, prepara ferramentas ausentes, instala o plugin local se necessário e gera Arena.rbxlx se faltar.
+2. Deixe a janela do Rojo aberta enquanto desenvolve. Se já existir um servidor desta Arena, o atalho o reutiliza. O servidor escuta apenas neste computador, em 127.0.0.1 na porta 34872.
+3. No Studio, confira o título **Arena.rbxlx**. Clique em **Connect** quando aparecer o aviso do projeto **Arena**. Sem aviso, abra **Plugins → Rojo**, confira **localhost** e **34872** e clique em **Connect**. Se aparecer **Confirm sync**, confira as diferenças e use **Accept** para o projeto correto. Em caso de alterações manuais que queira preservar, cancele e salve uma cópia separada antes de sincronizar.
+4. **F5** inicia o teste. Clique na pista e pressione W ou Enter. **Shift+F5** volta ao editor. O piso sozinho é normal no editor. Para receber mudanças, mantenha o Studio no editor com Rojo conectado. Depois de salvar os scripts no disco, pressione F5 novamente para executar a nova versão.
+5. Para encerrar, pare o teste, desconecte no plugin e feche a janela do servidor iniciada pelo atalho. Na próxima sessão, repita a partir do primeiro passo.
+
+O fluxo vai do código em roblox/src para o Studio. Edições no Studio não voltam automaticamente ao Git. O arquivo em build é uma cópia gerada e pode estar desatualizado até conectar. Para jogar sem sincronização, gere uma entrega pelo procedimento abaixo. O atalho usa a Arena padrão. Não conecte o projeto Arena à variante Raycer.
+
+Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma vez. Se a porta estiver ocupada por outro projeto, encerre o servidor desse projeto antes de tentar novamente. Para verificar a instalação com o servidor ativo, execute .\roblox\dev.ps1 -Check na raiz. Consulte o [guia de sincronização do Rojo](https://rojo.space/docs/v7/getting-started/new-game/).
+
 ## Combate solo com dois bots
 
 Abra Arena.rbxlx em Test solo (F5). Clique na pista e acelere com W ou pressione Enter. Enquanto você não iniciar, os carros esperam. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra vida e último impacto. A rodada de teste termina quando você é eliminado ou os dois rivais são destruídos.
@@ -22,7 +34,7 @@ Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox S
 Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final. Este protótipo é solo.
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
-- Para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
+- Sem sincronização, para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
 - Somente após P3-03, escolha **Server & Clients**, selecione **2 clientes** e pressione **F7**. Aguarde o servidor e as duas janelas. Alterne o foco para controlar um carro de cada vez. Compare o placar e a vida. Encerre as sessões com **End Session**. Veja os [modos de teste oficiais](https://create.roblox.com/docs/studio/testing-modes).
 
 ## Gerar no Windows x64
@@ -38,7 +50,7 @@ O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1)
 
 ## Comparar a direção
 
-No Studio solo, pressione M para entrar no treino e confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
+No Studio solo, pressione M para entrar no treino e confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Sem o Rojo conectado, se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
 
 ## Qual carro testar
 

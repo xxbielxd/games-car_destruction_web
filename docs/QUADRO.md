@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Prensagem e capotamento disponíveis. Retomar T10 e T11 e avaliar a frequência de capotamentos em combate livre antes de P3.2.
+**Última atualização em 26/12/2026.** Rojo ao vivo configurado. Prensagem e capotamento disponíveis. Retomar T10 e T11 e avaliar a frequência de capotamentos em combate livre antes de P3.2.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -10,6 +10,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P0-02 · Documentar jogo, ambiente, testes, decisões, preferências, commits e retomada.
 - [x] P0-03 · Conferir instalação e login no Studio, validar o ambiente diretamente na pista e registrar versões de ferramentas. T00, primeira parte.
 - [x] P0-04 · Criar `roblox/`, mapeamento Rojo, pasta de build ignorada e executor de testes. Documentar comandos reais, comprovar falha e sucesso do executor e abrir Arena.rbxlx duas vezes. T00 completo.
+- [x] P0-05 · Abrir Arena pelo atalho e sincronizar scripts via Rojo local. T00 com dois testes na mesma janela.
 
 ## P1 · Primeira entrega dirigível após P0-04
 

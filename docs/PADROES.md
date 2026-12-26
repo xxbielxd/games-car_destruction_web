@@ -44,3 +44,4 @@ Este guia pode ser levado para outro repositório. As preferências abaixo foram
 
 Roblox, Rojo, regras de dano, nomes das pastas e metas de desempenho são escolhas deste projeto. Reavaliá-las ao usar o guia em outro contexto.
 - Preferência de 26/12/2026 · Encerrar sessões e janelas de teste do próprio projeto que perderam a utilidade. Manter apenas a versão em avaliação aberta, preservando edições e outras aplicações.
+- Preferência de 26/12/2026 · Durante o desenvolvimento da Arena, manter o Studio aberto e sincronizar o código via Rojo. Documentar uma forma de o jogador abrir e testar sozinho.

@@ -36,3 +36,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P3.1-02 · D19 em docs/REGISTRO.md. Ensaios antes da largada no Studio solo com H, P, J/K/L e N para sair. Consultar docs/PC.md.
 - 2026-12-26 · P3.1-03 · D21. V mede pressão na largada. Ao alterar paredes, conferir limites de Pressure.luau e repetir T12.
 - 2026-12-26 · P3.1-04 · D22. F e Shift+F na largada testam capotamento e R desvira. Rever Rollover.luau ao trocar o piso plano por rampas.
+- 2026-12-26 · P0-05 · D23 no [registro](docs/REGISTRO.md). Usar Abrir Arena.cmd e Rojo local. Com o plugin conectado, parar só o teste com Shift+F5 e usar F5 após sincronizar. Conferir [guia do PC](docs/PC.md).

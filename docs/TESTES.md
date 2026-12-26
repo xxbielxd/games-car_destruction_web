@@ -80,3 +80,7 @@ Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e 
 2. N, aguardar um segundo e repetir F. Pressionar R enquanto estiver de teto. Confirmar T13 OK / MANUAL 164, sem retorno à largada.
 3. N e Shift+F após um segundo. Azul deve voltar às rodas com 164 e o jogador permanecer com 190. O ensaio usa controle do servidor e deixa a IA parada. Usar N e Enter para voltar ao combate e avaliar perseguição após recuperação.
 4. Repetir V para detectar regressões de prensagem. Em partida livre avaliar raspões, colisões de três carros, barreiras e frequência de capotamento com direção local.
+
+### T00 · Sincronização ao vivo
+
+Executar roblox/tests/dev.test.ps1 para simular abertura, reuso e conflito com outro projeto. O build inclui esse teste. Com a Arena conectada, executar roblox/dev.ps1 -Check. Abrir o atalho de novo deve manter uma única janela da Arena e um único servidor. Em edição, alterar temporariamente o texto de largada em roblox/src/client/CombatHud.luau, pressionar F5, conferir o novo texto, parar com Shift+F5 e restaurar o original. O segundo F5 deve mostrar o original sem gerar outro lugar nem fechar o editor. Conferir o diff do arquivo.

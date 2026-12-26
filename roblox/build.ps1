@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot -StackName ArenaBuild
 try {
     New-Item -ItemType Directory -Path build -Force | Out-Null
+    & .\tests\dev.test.ps1
     $tests = @(Get-ChildItem .\tests\*.test.luau)
     if (!$tests.Count) { throw 'No tests found' }
     foreach ($test in $tests) {
