@@ -1,0 +1,38 @@
+-- Inner faces of the rectangular pilot track, shared with its builder.
+local Pressure = {x = 88, z = 158}
+
+function Pressure.against(position, radius, limit, direction)
+    local gap = limit - math.abs(position) - radius
+    return gap >= -0.6 and gap <= 0.18 and direction * math.sign(position) > 0.65
+end
+
+function Pressure.pinned(body, direction)
+    if body.Position.Y > 1.8 or body.CFrame.UpVector.Y < 0.9 then return false end
+    local right, front = body.CFrame.RightVector, body.CFrame.LookVector
+    local function radius(r, f)
+        return (math.abs(r)*body.Size.X + math.abs(f)*body.Size.Z) / 2
+    end
+    return Pressure.against(body.Position.X,radius(right.X,front.X),Pressure.x,direction.X)
+        or Pressure.against(body.Position.Z,radius(right.Z,front.Z),Pressure.z,direction.Z)
+end
+
+-- One clock per victim, even if both opponents push into a corner.
+function Pressure.step(victim, source, now)
+    if victim.stats.life <= 0 or not source or source.stats.life <= 0 then
+        victim.pinnedBy = nil
+        victim.nextDamage = nil
+        return 0
+    end
+    if victim.pinnedBy ~= source then
+        victim.pinnedBy = source
+        victim.nextDamage = now + 0.75
+    end
+    if now < victim.nextDamage then return 0 end
+    victim.nextDamage = now + 0.5
+    local loss = math.min(4,victim.stats.life)
+    victim.stats.life -= loss
+    if victim.stats.life == 0 then source.stats.kills += 1 end
+    return loss
+end
+
+return Pressure

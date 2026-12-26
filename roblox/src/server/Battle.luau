@@ -104,6 +104,29 @@ local function effort(driver, axis)
         body.AssemblyLinearVelocity:Dot(front), body.Position.Y < 1.7 and body.CFrame.UpVector.Y > 0.8)
 end
 
+local pressure = require(script.Parent.Pressure)
+
+local function constrain(source, victim, axis, load)
+    if load >= 0.45 and load > (victim.pinLoad or 0) and pressure.pinned(victim.car,axis) then
+        victim.pinLoad, victim.source = load, source
+    end
+end
+
+function Battle:press(driver, now)
+    local source = driver.source
+    local loss = pressure.step(driver,source,now)
+    if driver.pinnedBy then
+        driver.warning = "PRENSADO  /  TENTE SAIR"
+        if not source.warning then source.warning = "PRENSANDO  /  " .. driver.name end
+    end
+    if loss > 0 then
+        self.car:SetAttribute("Impact",string.format("PRESSÃO   •   %s  −%d",driver.name,loss))
+        self.car:SetAttribute("HitTime",now)
+        self:publish()
+        if self.probe then self.probe.damage = (self.probe.damage or 0) + loss end
+    end
+end
+
 local function publishPush(driver)
     local load = math.round(driver.load * 10) / 10
     local value = if load > 0 then load else nil
@@ -111,7 +134,7 @@ local function publishPush(driver)
         driver.car:SetAttribute("PushLoad", value)
     end
     if not driver.ai then
-        local label = if load > 0 then "SENDO EMPURRADO" elseif driver.pushing then "EMPURRANDO" else nil
+        local label = if driver.warning then driver.warning elseif load > 0 then "SENDO EMPURRADO" elseif driver.pushing then "EMPURRANDO" else nil
         if driver.car:GetAttribute("Duel") ~= label then driver.car:SetAttribute("Duel", label) end
     end
 end
@@ -123,8 +146,10 @@ function Battle:collide(now, pair, a, b, dt)
         local load = push.load(pair, dt, gap, actual, effort(a,normal), effort(b,-normal),
             a.car.AssemblyMass, b.car.AssemblyMass)
         if load > 0 then
+            constrain(a,b,normal,load)
             b.load, a.pushing = math.max(b.load, load), true
         elseif load < 0 then
+            constrain(b,a,-normal,-load)
             a.load, b.pushing = math.max(a.load, -load), true
         end
     else
@@ -169,12 +194,16 @@ function Battle:step(now,dt,gas,steer,brake)
         self:start(now)
     end
     self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
-    self.player.load, self.player.pushing = 0, false
+    local drivers = {self.player,self.bots[1],self.bots[2]}
+    for _, driver in drivers do
+        driver.source, driver.pinLoad, driver.warning = nil, nil, nil
+        driver.load, driver.pushing = 0, false
+    end
     for i, bot in self.bots do
-        bot.load, bot.pushing = 0, false
         self:collide(now,self.pairs[i],self.player,bot,dt)
     end
     self:collide(now,self.rivalPair,self.bots[1],self.bots[2],dt)
+    for _, driver in drivers do self:press(driver,now) end
     publishPush(self.player)
     for _, bot in self.bots do
         if bot.car then publishPush(bot) end

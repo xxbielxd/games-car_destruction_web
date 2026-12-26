@@ -1,3 +1,4 @@
+local limits = require(script.Parent.Pressure)
 local floor = workspace:WaitForChild("Pista")
 floor.CFrame = CFrame.new(0, -1, 0)
 floor.Material = Enum.Material.Asphalt
@@ -21,10 +22,10 @@ local gold = Color3.fromRGB(255, 163, 28)
 local white = Color3.fromRGB(230, 235, 231)
 local dark = Color3.fromRGB(31, 38, 48)
 for _, side in {-1, 1} do
-    block(Vector3.new(180, 5, 2), 0, 2.5, side*159, gold, true)
+    block(Vector3.new(180, 5, 2), 0, 2.5, side*(limits.z+1), gold, true)
     block(Vector3.new(0.35, 0.06, 316), side*82, 0, 0, white, false)
     for i = 0, 31 do
-        block(Vector3.new(2, 5, 10), side*89, 2.5, -155 + i*10, if i%2 == 0 then gold else dark, true)
+        block(Vector3.new(2, 5, 10), side*(limits.x+1), 2.5, -155 + i*10, if i%2 == 0 then gold else dark, true)
     end
     for z = -120, 120, 20 do
         block(Vector3.new(6, 0.05, 0.45), side*9, 0, z, white, false)

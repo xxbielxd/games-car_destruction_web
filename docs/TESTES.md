@@ -69,3 +69,7 @@ Em T10, iniciar com Enter sem acelerar. Quando os bots empurrarem o carro até a
 Procedimento em [PC](PC.md). Entre ensaios, usar N e aguardar um segundo. O servidor mantém os dois bots sem pilotar durante as medidas. J/K/L com e sem Shift comparam deslocamento longitudinal e rotação do alvo após 1,4 s. Centro deve girar perto de zero e as quinas em sentidos opostos. Comparar velocidades iniciais iguais e repetir o centro em velocidade menor.
 
 P acelera por 2,5 s, dá ré até 3,65 s e freia. Aos 4,3 s, T11 OK exige mais de 1 s sob pressão, mais de 12 studs de deslocamento, um único impacto com dano e separação sem pressão residual. Repetir com H segurando W e depois S. Em combate livre conferir disputa lado a lado, freio e fuga dos bots. Este ensaio não inclui dano de prensagem.
+
+### T12 · Prensagem
+
+Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e ré até 4,6 s. Aos 5,2 s esperar T12 OK, sem dano de aproximação, perda de 12 a 20 pontos apenas por pressão e vida constante após a ré. N restaura a partida.

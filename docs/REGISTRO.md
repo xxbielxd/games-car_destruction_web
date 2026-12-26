@@ -142,3 +142,7 @@ O ensaio manual O usa a direção local com os dois bots sem acelerar. Durante a
 ### 2026-12-26 · P3.1-02 · D20 · Atalho do treino livre
 
 Após recuperar o controle do Studio, Shift+J e Shift+L mostraram 2,4 studs e respectivamente +5,6° e −5,6°. O atalho O não abriu o treino em duas tentativas. Substituído por H em Startup.client.luau, CombatProbe.luau, push.test.luau e guias. Repetidos testes Luau e os dois builds com sucesso. No Studio, H posicionou o azul de lado, com TREINO LIVRE e três vidas em 200. O ensaio automático P confirmou o arrasto no servidor. Resta avaliar a sensação segurando W com direção local, a fuga em S e a disputa com IA em movimento.
+
+### 2026-12-26 · P3.1-03 · D21 · Pressão na parede
+
+Prioridade do jogador para prensagem e capotamento. T10 e T11 seguem com pendências. Em roblox/src/server, Pressure.luau compartilha os limites com Track.server.luau. Battle.luau escolhe uma fonte por vítima e exige esforço para dentro da barreira. Carros parados sem esforço não cobram dano. Atraso de 0,75 s, 4 pontos por cobrança com intervalo mínimo de 0,5 s. A troca de atacante reinicia a espera. Driver.server.luau, CombatProbe.luau e client/Startup.client.luau ligam o ensaio V. No Studio o azul caiu de 200 para 192 e depois 184. T12 OK com −16 e interrupção em ré. pressure.test.luau a 30/60/120 Hz, demais testes e ambos os builds passaram.

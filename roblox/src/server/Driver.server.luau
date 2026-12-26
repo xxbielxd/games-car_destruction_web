@@ -51,8 +51,8 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
     if run:IsStudio() and #players:GetPlayers() == 1 and probe.allowed(reset)
         and d.car:GetAttribute("Bots") and d.car:GetAttribute("Ready") and now - d.reset >= 1 then
         d.wheel, d.reset = 0, now
-        probe.start(d.session, reset, now)
         updateOwner(player,d)
+        probe.start(d.session, reset, now)
         d.car.AssemblyLinearVelocity = Vector3.new(0,0,-probe.speed(reset))
         return
     end

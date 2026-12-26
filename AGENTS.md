@@ -34,3 +34,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P3.1-01 · D17 no registro. Impact.luau e Simulate.luau controlam o recuo e giro na arena. Usar o modo com bots para T10.
 - 2026-12-26 · P3.1-01 · D18 no registro. FadeWalls.luau mantém o carro visível após recuo contra a barreira.
 - 2026-12-26 · P3.1-02 · D19 em docs/REGISTRO.md. Ensaios antes da largada no Studio solo com H, P, J/K/L e N para sair. Consultar docs/PC.md.
+- 2026-12-26 · P3.1-03 · D21. V mede pressão na largada. Ao alterar paredes, conferir limites de Pressure.luau e repetir T12.

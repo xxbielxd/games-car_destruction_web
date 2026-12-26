@@ -78,9 +78,9 @@ input.InputBegan:Connect(function(event, used)
     if event.KeyCode == key.M and not rayStep then pending = "mode" end
     if car:GetAttribute("Bots") then
         if run:IsStudio() and car:GetAttribute("Ready") and
-            (event.KeyCode == key.H or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
+            (event.KeyCode == key.V or event.KeyCode == key.H or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
             pending = event.KeyCode.Name
-            if pending ~= "P" and pending ~= "H" and (held[key.LeftShift] or held[key.RightShift]) then
+            if (pending == "J" or pending == "K" or pending == "L") and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
             end
         end
