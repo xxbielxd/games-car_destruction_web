@@ -12,6 +12,10 @@ Você escolhe a cor do carro e entra em uma arena de sucata. Na contagem regress
 
 Vence o último carro com vida. Se for eliminado, você acompanha os sobreviventes e pode jogar a rodada seguinte sem reabrir a experiência.
 
+## Evolução proposta para o cais
+
+Na [proposta de cidade](docs/CIDADE.md), cada pessoa pode colecionar veículos, chamar um deles em uma vaga livre, dirigir pelas ruas e descer perto dos destinos. Café, cinema e edifícios de partida compartilham um bairro. Os atalhos preservam a entrada rápida no combate. P5 descreve a hipótese e os testes previstos. A versão jogável ainda usa o circuito externo.
+
 ## O que entra no piloto
 
 | Sistema | Comportamento proposto | Entrega |

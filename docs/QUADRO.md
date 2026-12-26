@@ -2,7 +2,7 @@
 
 **Última atualização em 26/12/2026.** Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
 
-Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T17 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
+Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T21 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
 ## P0 · Preparar o ambiente
 
@@ -55,6 +55,14 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [ ] P4-06 · Em andamento. Fila, convites, espectadores e retorno integrados. Validar T17 e a nova entrada de T06 via F7 com dois clientes na Arena padrão.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
+
+## P5 · Estudo e proposta de cidade
+
+- [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [proposta](CIDADE.md) e D43. Somente o planejamento foi concluído.
+- [ ] P5-02 · Após P4-05 e P5-01, prototipar coleção por sessão, retirada segura e estacionamento em dois clientes. T18.
+- [ ] P5-03 · Após P5-02, abrir o primeiro bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19.
+- [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
+- [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 
 ## Depois do piloto · propostas sem data
 

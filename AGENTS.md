@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P5-01 · D43 no [registro](docs/REGISTRO.md). Ler a [proposta de cidade](docs/CIDADE.md) antes de alterar garagem, circulação ou fila. T18 a T21 são planos de teste para a expansão. D41 e D42 ainda descrevem a versão jogável.
+
 - 2026-12-26 · P4-05 · D42 no [registro](docs/REGISTRO.md). 6 leva à mesa e também levanta. Ao alterar o café, conferir a saída nas quatro orientações em T16.
 
 - 2026-12-26 · P4-05 e P4-06 · D41 no [registro](docs/REGISTRO.md). Arena padrão começa no [Cais 07](docs/LOBBY.md). F5 e 1 antes dos ensaios solo. Em F7 usar 2 nos dois clientes ou 3 e convite. Rever T16 e T17 ao mudar os fluxos. Arena-T06 e Raycer continuam isolados.

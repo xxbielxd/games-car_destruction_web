@@ -6,6 +6,7 @@
 |---|---|
 | [README](../README.md) e [AGENTS](../AGENTS.md) | Entrada do projeto e instruções para a próxima conversa |
 | [Plano](../PLANO.md) | Experiência do jogador, regras, escopo e caminhos futuros |
+| [Cidade](CIDADE.md) | Proposta de bairro, regras de estacionamento, viabilidade, hipótese de público e negócio |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
 | [Promenade](../roblox/src/server/Promenade.luau) e [MotorPool](../roblox/src/server/MotorPool.luau) | Praça, café, oficina, reserva dos carros, portas e volta livre |
@@ -304,3 +305,11 @@ T16 em F5 na Arena sincronizada mostrou caminhada e pose sentada com 6, fila em 
 O toque curto de Espaço não tirou o piloto da cadeira em duas tentativas no Studio. ClubView agora substitui Café por Levantar enquanto há assento. Club aceita 6, o botão ou o atalho Espaço, valida o ocupante, solta a junta e coloca o piloto atrás do encosto sem alterar a fila. Harbor calcula a saída e harbor.test cobre as quatro orientações das seis mesas e o limite do passeio. A rotina não lê uma posição enviada pelo jogador.
 
 O iniciador, as 23 suítes e os três builds passaram em D41 e D42. Conferidos 141 links locais, 34 IDs do quadro, T00 a T17 e a árvore de legacy. A validação visual de D41 foi interrompida pelo Esc. Retomar com F5, 2, 6, aguardar o assento, usar Levantar, conferir a fila e cancelar. Depois testar 4, curva e E e executar T17 com dois clientes conforme [Testes](TESTES.md). Referência Git por P4-05.
+
+### 2026-12-26 · P5-01 · D43 · Cidade e garagem pessoal
+
+O jogador quer circular por ruas, ter vários carros, retirar um em uma vaga livre e encontrar café, cinema e prédios separados de partida. Pediu opinião sobre a experiência e o potencial de negócio. A [proposta](CIDADE.md) distingue essa direção de escolhas a testar, como nove quadras, 24 vagas, uma unidade urbana por dono, dois caminhos até o cinema e confirmação da dupla antes de sair da rua. Começar por uma região com destinos próximos permite observar encontros mesmo em servidores pouco povoados. Preservar os atalhos reduz o risco de atrasar o combate.
+
+Conferi Harbor, MotorPool, Vehicle, Club, Lineup e Startup. Hoje os limites físicos, os três pontos fixos de retirada, a devolução no box e a exigência de estar a pé para entrar na partida precisam mudar em conjunto. A reserva de vaga e a consulta de ocupação física tratam falhas diferentes. PLANO.md e docs/LOBBY.md apontam para o estudo. O quadro separa P5-01 do desenvolvimento futuro. T18 a T21 em docs/TESTES.md descrevem verificações futuras, sem resultados de audiência ou receita.
+
+Sem alteração em Luau ou na experiência publicada. O teste do iniciador, 23 suítes Luau e três builds da versão atual passaram. Conferidos os vínculos locais, IDs, roteiro T00 a T21 e integridade de legacy. O próximo passo no piloto atual continua sendo levantar do café com 6 na fila, testar a curva e depois executar F7 em dois clientes. Para começar a cidade, P5-02 usa T18 como primeiro critério de aceite. Referência Git por P5-01.

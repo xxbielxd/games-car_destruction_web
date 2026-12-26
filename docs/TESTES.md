@@ -76,6 +76,30 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 4. Shift+V mantém os dois rivais imóveis. Aguardar o relógio completo para conferir empate com 200 de vida e zero abates. Em round.test.luau conferir os desempates por vida e abates, a eliminação conjunta e o retorno a 30, 60 e 120 Hz.
 5. Conferir novamente Shift+H, X, F e Y fora da contagem, além de T e U no treino M. Os ensaios isolados não podem herdar o relógio nem o placar.
 
+## Cidade · ensaios propostos para P5
+
+Estes roteiros se aplicam à [expansão proposta](CIDADE.md). Os comandos do piloto atual continuam em T16 e T17.
+
+### T18 · Coleção e vagas
+
+1. Em Luau, controlar relógio e ordem de chegada. Simular dois pedidos para a última vaga, repetição do mesmo pedido, tentativa de chamar carro alheio, falha ao montar o veículo, prazo vencido e resposta atrasada. Exigir no máximo uma reserva válida por vaga, um veículo urbano por dono e nenhuma remoção da reserva seguinte.
+2. No Studio com F7 e dois clientes, deixar uma única vaga disponível e confirmar quase ao mesmo tempo. Só um recebe a vaga. Repetir com um pedestre, um veículo atravessado sobre a faixa e outro entrando entre a reserva e a colocação. Nenhum carro pode surgir sobre um ocupante. Repetir com R e na troca de modelo.
+3. Com o estacionamento cheio, manter o veículo existente e exibir o aviso. Sair parcialmente da vaga e depois por inteiro. Só no segundo caso ela volta a ficar disponível. Verificar no servidor e nos dois clientes a limpeza após desconexão e falha de criação.
+
+### T19 · Cidade e segurança dos pedestres
+
+Em F5, dirigir da garagem ao cinema por dois caminhos e seguir a pé do estacionamento à praça. Parar no café e descer, testar uma porta bloqueada e depois as duas, entrar de novo no mesmo carro e verificar sua localização. Em F7, tentar bloquear um cruzamento e alcançar a varanda com um carro. Esperado nenhum dano ou arremesso de pedestre. Medir tempo de quadro, memória e falhas de piso na velocidade máxima e nas mudanças de câmera. Repetir T02 e T16 nos fluxos equivalentes.
+
+### T20 · Entrada em partida durante o passeio
+
+Com dois clientes, um na fila dirigindo e outro no prédio de duelo, testar recusa, fim do prazo e aceite dos dois. Repetir com convite entre amigos. Antes do aceite duplo, não remover carros nem perder a prioridade de quem aceitou. Após confirmar, verificar um único combate, ausência de carros duplicados e retorno com a coleção intacta. Conferir atalhos, espectador e sala ocupada. Repetir T06 e T17.
+
+### T21 · Interesse pelo bairro
+
+Comparar a versão de D42 com a proposta, alternando qual aparece primeiro para cada participante. Separar os testes de quem quer combate imediato e de quem explora com amigos. Primeiro deixar jogar sem orientar. Depois pedir uma partida e uma visita ao café. Medir tempo até a primeira disputa separando espera por rival, desistências, pedidos de ajuda, retiradas bem-sucedidas e reencontros espontâneos. Registrar tamanho da amostra e observações, sem armazenar conversas.
+
+Se o grupo de combate demorar mais por causa da navegação, rever atalhos e sinalização. Se os visitantes só entrarem no café ou cinema após instrução, testar outro motivo para voltar antes de acrescentar ruas. Interesse por itens gratuitos não comprova intenção de compra.
+
 ## T16 · A pé e ao volante
 
 Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, conferir a separação do passeio. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.

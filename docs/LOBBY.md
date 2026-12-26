@@ -2,6 +2,8 @@
 
 A primeira cena deve mostrar o avatar, o letreiro do clube, a oficina e o caminho até a partida. Um amigo pode ficar sentado no café conversando, outro fazer uma volta de teste e um terceiro procurar adversário. Assistir e jogar são escolhas. O ponto de encontro continua disponível durante o combate.
 
+A [proposta de cidade](CIDADE.md) descreve como abrir as ruas, retirar veículos pessoais no estacionamento e levar os modos de partida a edifícios distintos. Os comandos e dimensões desta página descrevem o piloto atual.
+
 ## Referências e escolhas
 
 - [Onboarding](https://create.roblox.com/docs/production/game-design/onboarding) orienta chegar rapidamente à parte divertida. No cais, os mesmos destinos aparecem no cenário e nos atalhos. A volta de teste não é um tutorial obrigatório.
