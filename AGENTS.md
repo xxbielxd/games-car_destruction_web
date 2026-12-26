@@ -1,0 +1,24 @@
+# Guia de continuidade · Car Destruction Arena
+
+O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da versão web na raiz. O guia antigo em `legacy/` descreve apenas o protótipo arquivado.
+
+## Ao iniciar qualquer conversa
+
+1. Leia [padrões e preferências](docs/PADROES.md), [README](README.md), [quadro](docs/QUADRO.md) e a última sessão do [registro](docs/REGISTRO.md). Confira `git status --short --branch` e o diff, inclusive o índice. Preserve alterações locais.
+2. Consulte a seção correspondente do [plano](PLANO.md), os [testes](docs/TESTES.md) e, se necessário, o [ambiente](docs/PC.md).
+3. Siga o pedido atual. Ao receber apenas “continuar”, retome o ID em andamento ou a próxima tarefa indicada no quadro. Confira suas dependências e informe o resultado jogável esperado.
+4. `legacy/` é somente consulta. Nunca editar, formatar, instalar dependências, executar builds ou migrar código ali. Não executar ferramentas recursivas que escrevam nessa pasta. Novos arquivos do jogo ficam em `roblox/`.
+
+## Hardness · rotina de trabalho
+
+- Mantenha um único quadro de tarefas. Identifique a tarefa ativa, o que falta e qualquer bloqueio. Não replique listas de status em outros arquivos.
+- Toda funcionalidade exige novos testes. Em correções, reproduza a falha e inclua regressão. Execute os testes existentes do projeto ativo, ajuste os testes quando o comportamento aprovado mudar e registre o motivo. Não enfraqueça as verificações para obter aprovação.
+- Para alterações jogáveis, valide no Studio conforme o roteiro. Build ou teste com simulação isolada não comprova movimento real. Se faltar acesso ou evidência, deixe o item aberto e indique o passo exato para validar.
+- Antes de encerrar, mesmo em trabalho parcial, atualize o quadro e acrescente uma sessão ao registro com caminhos, resultados, pendências e próximo passo. Registre decisões com motivo e impacto. Atualize o mapa de arquivos e os documentos afetados. Atualize este guia ao implementar algo relevante, com ID e referência ao registro.
+- Documentação exige checagem dos links locais, IDs, consistência e integridade do arquivo histórico. Não publique experiências nem faça compras para testar localmente.
+
+- Faça um commit local por alteração coerente, com testes e documentação relacionados. Siga a seção Git dos padrões, confira o índice e o estado final e informe os hashes. Não misture alterações de terceiros nem faça push automático.
+
+## Marcos
+
+- 2026-12-26 · P0-01 e P0-02 · Arquivo web e planejamento inicial. [Registro](docs/REGISTRO.md).

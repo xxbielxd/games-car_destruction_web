@@ -1,0 +1,41 @@
+# Registro de decisões e entregas
+
+## Mapa atual
+
+| Caminho | Conteúdo |
+|---|---|
+| [README](../README.md) e [AGENTS](../AGENTS.md) | Entrada do projeto e instruções para a próxima conversa |
+| [Plano](../PLANO.md) | Experiência do jogador, regras, escopo e caminhos futuros |
+| [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
+| [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
+| [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
+| [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
+
+A pasta `roblox/` será criada na etapa P0-04. Atualizar o mapa com os caminhos reais a cada entrega.
+
+## Decisões de 26/12/2026
+
+| ID e estado | Decisão e motivo | Impacto e revisão |
+|---|---|---|
+| D01 · adotada | Congelar o projeto web em `legacy/` por solicitação do responsável. | Preservar o histórico e consultar ideias sem manter duas implementações ativas. Só reabrir com pedido explícito. |
+| D02 · adotada para planejamento | Desenvolver no Roblox, em Luau, com validação local no Windows. | Reaproveitar regras e cenários de teste. Recriar física e controles no Studio. |
+| D03 · proposta | Usar Rojo para reproduzir o lugar a partir do Git e entregar um arquivo local. | Validar ferramentas em P0. Rever se a entrega exigir plugin só para jogar. |
+| D04 · proposta | Começar pela direção e testar solo e com dois clientes antes de escalar. | Os limites de participantes e o balanceamento dependem de evidências. Rever após P4. |
+| D05 · adotada | Manter preferências, quadro, decisões, testes e commits no repositório para retomar sem chat. | A rotina chamada Hardness está em [Padrões](PADROES.md). Rever quando o responsável atualizar o padrão. |
+
+## Referências do protótipo
+
+- `legacy/src/index.ts` concentra menu, duas IAs, cores, partículas, colisão do jogador, câmera e reinício. O novo jogo precisa considerar também impactos entre adversários e vitória quando o último rival sai.
+- `legacy/src/Car.ts` e `legacy/src/Damage.ts` inspiram os 200 pontos de vida e a proteção frontal. `legacy/src/PowerUp.ts` e `legacy/src/Upgrade.ts` servem de referência para bônus.
+- `legacy/src/Physics.ts` e `legacy/src/index.ts` importam `legacy/src/stubs/cannon-es.ts`. Nessa implementação, `Body.applyForce`, `Body.addEventListener` e `World.step` têm corpos vazios. Isso explica por que testes isolados podiam passar sem simular o deslocamento. T01 exige medição no servidor.
+- `legacy/AGENTS.md` preserva a cronologia original. As entradas históricas descrevem intenções e mudanças da época, sem garantia de funcionamento na versão arquivada.
+
+## Sessões
+
+### 2026-12-26 · P0-01 e P0-02 · Arquivamento e plano
+
+- Base limpa em `ca9134cfc319e4f2c2e9ee148460a208a667c25c`. Antes do arquivamento, `npm.cmd test` passou em 40 de 40 testes e `npm.cmd run build` terminou com aviso de pacote acima de 500 kB. Não houve teste visual da versão web.
+- `35da032` moveu 56 arquivos versionados sem alterações. Árvore Git original e de `legacy/` iguais a `ae0c17de02b131b52c23f52b28c060a00866d386`. As pastas locais ignoradas `node_modules` e `dist` também foram movidas, sem entrar no Git.
+- `2dbe741` registrou o plano. `22f0d1a` documentou PC e testes. `5c5ae3e` registrou preferências. O commit com P0-02 no assunto reúne a navegação, o quadro, este histórico e as instruções de continuidade.
+- Verificação concluída com 36 links locais válidos, 22 IDs de tarefas distintos e 10 cenários referenciados. Conferência por `git diff --check` e comparação de árvores com `git rev-parse 'ca9134c^{tree}'` e `git rev-parse HEAD:legacy`.
+- Studio e Rojo não confirmados neste PC. Nenhum teste Roblox executado. Retomar em P0-03 pelo [guia do PC](PC.md).
