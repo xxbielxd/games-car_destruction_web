@@ -1,0 +1,30 @@
+# Validação do piloto
+
+Os casos abaixo são planejados. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
+
+## Camadas
+
+1. **Luau isolado** — executar funções puras de dano, vida, temporizadores e resultado com relógio e entradas controlados. Em P0-04 definir o executor, fixar versões, documentar o comando e demonstrar que uma asserção inválida falha.
+2. **Integração no Studio** — usar lugar de teste, servidor real e telemetria de posição, velocidade, vida e rodada. Verificar criação e remoção de objetos, autoridade e replicação. Dublês de física são insuficientes para esta camada.
+3. **Jogar no PC** — observar controle, câmera, compreensão dos impactos e vontade de repetir a rodada. Registrar separadamente o que foi medido e a opinião de quem jogou.
+
+## Casos reproduzíveis
+
+| ID | Procedimento | Resultado esperado |
+|---|---|---|
+| T00 | Abrir Baseplate, F5, andar, parar. Gerar e reabrir o lugar do repositório em uma segunda execução. | Avatar controlável na base. No lugar gerado, marcador de inicialização no Output sem erro e sem objetos duplicados. |
+| T01 | Em piso plano, aguardar 2 s sem entrada. Anotar posição no servidor, acelerar por 3 s e medir deslocamento horizontal. Repetir após reinício. | Deriva inicial menor que 1 stud e avanço superior a 10 studs nas duas tentativas. Rodas animadas sem deslocamento reprovam. |
+| T02 | Frear, dar ré, fazer um oito entre cones, usar espaço, orbitar e soltar a câmera, perder foco com W pressionado e recuperar um capotamento. | Direção previsível, freio reduz velocidade, câmera retorna, entrada solta ao perder foco, carro volta ao chão sem ganhar vida. |
+| T03 | Simular aproximação de 9, 10, 40 e 100 studs/s e afastamento. Comparar frente e lateral. Repetir colisão perpendicular na pista. | Pares de dano 0/0, 1/4, 5/15, 10/30 e 0/0 nas funções puras. Na pista, cálculo confere com a velocidade registrada. |
+| T04 | Encostar por 2 s, separar e bater novamente antes e depois do intervalo. Testar dois bots e destruição simultânea. | Uma cobrança por impacto válido e por vítima. Vida mínima zero, uma eliminação e um efeito por carro. Empate se os últimos caírem juntos. |
+| T05 | Jogar sozinho contra dois bots, bloquear um deles em canto, vencer, perder e esperar o tempo acabar. | Bots avançam e saem do canto. Vitória, espectador, desempate e reinício funcionam. Não sobra carro da rodada anterior. |
+| T06 | Abrir dois clientes. Colidir, sair durante a rodada, entrar tarde e enviar ação inválida em teste controlado. | Ambos veem os mesmos valores e resultado. Entrada tardia observa. Saída atualiza sobreviventes. Ação inválida não altera o estado. |
+| T07 | Disputar o mesmo item, renovar blindagem, aguardar 10 s, usar nitro duas vezes com uma carga e reiniciar. | Um vencedor por coleta, bônus limitado a 20, expiração correta, um impulso e limpeza de efeitos e temporizadores. |
+| T08 | Escolher cor, cair até 30% de vida, destruir dois rivais, voltar à garagem. | Cor preservada na sessão, aviso legível, som e fumaça coerentes, peças removidas e Primeiro Abate concedido uma vez. |
+| T09 | Completar cinco rodadas seguidas, incluindo solo e dois clientes. Comparar contagem de carros, conexões monitoradas e efeitos após limpeza. | Sem erros novos no Output, duplicações ou crescimento acumulado. Anotar FPS, máquina e modo, sem extrapolar para 20 jogadores. |
+
+## Evidência e falhas
+
+Em cada execução registrar data, ID, revisão ou arquivos testados, modo, passos, esperado, observado, resultado e link da captura ou trecho do Output quando útil. Usar **passou**, **falhou**, **bloqueado** ou **não executado**. Em falha, criar item no quadro, registrar reprodução mínima, escrever o teste de regressão, corrigir e repetir o cenário e a suíte. Em mudanças apenas de documentação, validar links, IDs, diff e preservação do arquivo web.
+
+Para avaliar a direção, responder depois da volta de teste se foi possível mirar em uma lateral, corrigir uma curva sem perder o carro e entender por que perdeu vida. Registrar o problema mais incômodo antes de escolher o próximo ajuste.
