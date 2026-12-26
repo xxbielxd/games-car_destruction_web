@@ -75,7 +75,7 @@ tags:GetInstanceRemovedSignal("ArenaCar"):Connect(function(body)
 end)
 for _,body in tags:GetTagged("ArenaCar") do watch(body) end
 
-local function spray(part,count)
+local function spray(part,count,wood)
     local sparks = {}
     for i=1,count do
         local x,y,z,life = feedback.spark(i)
@@ -84,7 +84,11 @@ local function spray(part,count)
         ember.CanCollide,ember.CanQuery,ember.CanTouch = false,false,false
         ember.Size,ember.Material = Vector3.new(0.055,0.055,0.32+i%4*0.1),Enum.Material.Neon
         ember.Color,ember.Position,ember.Parent = rgb(255,225,127),part.Position,part
-        sparks[i] = {part=ember,v=Vector3.new(x,y,z),life=life}
+        if wood then
+            ember.Size,ember.Material = Vector3.new(0.25,0.52,1.2+i%4*0.6),Enum.Material.Wood
+            ember.Color = rgb(200,146,82)
+        end
+        sparks[i] = {part=ember,v=Vector3.new(x,y,z),life=life,wood=wood}
     end
     return sparks
 end
@@ -101,7 +105,11 @@ local function moveSparks(item)
         else
             spark.part.CFrame = CFrame.lookAt(p,p+spark.v-Vector3.yAxis*(96*t))
             spark.part.Transparency = (t/spark.life)^2
-            spark.part.Color = rgb(255,225-130*t/spark.life,100-80*t/spark.life)
+            if spark.wood then
+                spark.part.CFrame *= CFrame.Angles(i+9*t,0,i*5*t)
+            else
+                spark.part.Color = rgb(255,225-130*t/spark.life,100-80*t/spark.life)
+            end
         end
     end
 end
@@ -148,7 +156,7 @@ return function(car)
         part.CanCollide,part.CanQuery,part.CanTouch = false,false,false
         part.Size,part.Position,part.Parent = Vector3.one*0.2,point,workspace
         local light = puff(part,blast)
-        local sparks = spray(part,count)
+        local sparks = spray(part,if kind=="crate" then 9 else count,kind=="crate")
         local hit = sound(part,if blast or strength > 0.48 then "metal" else "knock",
             if blast then 1 else -5,2,if blast then -3 else 4)
         hit.Volume = if blast then 0.32 else 0.08+strength*0.2

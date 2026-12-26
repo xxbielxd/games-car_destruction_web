@@ -16,6 +16,8 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 Na largada do Pátio 07, G testa a travessia das rampas. Shift+G provoca uma capotagem na plataforma. N volta à largada. Com M você volta à pista plana e G continua testando a derrapagem.
 
+B testa uma caixa de madeira e Shift+B uma ilha de concreto. Fora dos ensaios, acerte a caixa a partir de 22 studs/s de aproximação para abrir passagem. As caixas reaparecem na próxima rodada. No treino plano B continua sendo a batida no alvo.
+
 Abra Arena.rbxlx em Test solo (F5). Clique na pista e segure **W** para sair assim que aparecer VAI ou pressione **Enter** para começar parado. Os três pilotos aguardam a contagem de três segundos. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra tempo, vida e último impacto.
 
 O último carro vivo vence. Após três minutos, a maior vida decide. Se necessário, vence quem tiver mais abates. Igualdade nos dois critérios ou destruição conjunta dos últimos carros dá empate. Se seu carro for eliminado, **A** acompanha o azul e **D** acompanha o vermelho até a decisão. O placar permanece por oito segundos e volta à largada. Para começar outra partida use W ou Enter.

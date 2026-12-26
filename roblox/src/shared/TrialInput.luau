@@ -1,5 +1,9 @@
 -- Studio test axes. Both owners run the same push and release sequence.
 return function(key, elapsed)
+    if key == "B" or key == "island" then
+        if elapsed < 1.95 then return 1, false end
+        return 0, true
+    end
     if key == "G" then
         if elapsed < 3.05 then return 1, false end
         return 0, true

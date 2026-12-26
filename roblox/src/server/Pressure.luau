@@ -1,5 +1,6 @@
 -- Inner faces of the rectangular pilot track, shared with its builder.
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
+local obstacles = if script then require(game.ReplicatedStorage.Shared.Obstacles) else require("../shared/Obstacles")
 local Pressure = {x = yard.x, z = yard.z}
 
 function Pressure.against(position, radius, limit, direction)
@@ -13,8 +14,14 @@ function Pressure.pinned(body, direction)
     local function radius(r, f)
         return (math.abs(r)*body.Size.X + math.abs(f)*body.Size.Z) / 2
     end
-    return Pressure.against(body.Position.X,radius(right.X,front.X),Pressure.x,direction.X)
-        or Pressure.against(body.Position.Z,radius(right.Z,front.Z),Pressure.z,direction.Z)
+    local p = body.Position
+    if Pressure.against(p.X,radius(right.X,front.X),Pressure.x,direction.X)
+        or Pressure.against(p.Z,radius(right.Z,front.Z),Pressure.z,direction.Z) then return true end
+    for _,box in obstacles.islands do
+        local gap,nx,nz = obstacles.gap(box,p.X,p.Z,front.X,front.Z)
+        if gap >= -0.6 and gap <= 0.18 and nx*direction.X+nz*direction.Z > 0.65 then return true end
+    end
+    return false
 end
 
 -- One clock per victim, even if both opponents push into a corner.

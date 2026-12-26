@@ -1,6 +1,7 @@
 -- Pátio 07. Everything is built from local parts, including the scenery outside
--- the playing field. Only the perimeter and the nine deck pieces are solid.
+-- the playing field. Only the perimeter, deck and roadblocks are solid.
 local yard = require(game.ReplicatedStorage.Shared.Yard)
+local obstacles = require(game.ReplicatedStorage.Shared.Obstacles)
 local v,cf,ang,rgb = Vector3.new,CFrame.new,CFrame.Angles,Color3.fromRGB
 local yaw = function(a) return ang(0,a,0) end
 local pi = math.pi
@@ -208,9 +209,40 @@ local function surroundings(root)
     end
 end
 
+local function roadblocks(root)
+    for _,box in obstacles.islands do
+        local pose = cf(box.x,0,box.z)
+        part(root,"Ilha",v(2*box.hx,5,2*box.hz),pose*cf(0,2.5,0),cement,mat.Concrete,true)
+        for _,s in {-1,1} do
+            local face = pose*cf(0,2.6,s*(box.hz+0.05))
+            part(root,"Alerta",v(7.9,3.2,0.1),face,ink)
+            for j=-1,1 do
+                part(root,"Alerta",v(1.15,3.3,0.15),face*cf(j*2.4,0,s*0.08)*ang(0,0,-0.4),yellow)
+            end
+            stripe(root,pose*cf(s*(box.hx+0.7),0.02,0),0.5,2*box.hz+2,yellow)
+            part(root,"Baliza",v(0.9,0.52,0.9),pose*cf(0,5.3,s*(box.hz-1)),amber,mat.Neon)
+        end
+        stripe(root,pose*cf(0,5.04,0),7,17,ink)
+        stripe(root,pose*cf(0,5.1,0),0.5,16,yellow)
+    end
+    for i,box in obstacles.crates do
+        local frame = cf(box.x,2.75,box.z)
+        local wood = rgb(173,105,49)
+        local crate = part(root,"Caixa"..i,v(box.hx*2,5.5,box.hz*2),frame,wood,mat.WoodPlanks,true)
+        for j=0,3 do
+            local pose = frame*yaw(j*pi/2)*cf(0,0,3.53)
+            part(crate,"Sarrafo",v(0.62,7.65,0.18),pose*ang(0,0,0.86),cream,mat.Wood)
+            for _,s in {-1,1} do
+                part(crate,"Aro",v(7.12,0.42,0.22),pose*cf(0,2.45*s,0),ink,mat.Metal)
+            end
+        end
+    end
+end
+
 return function(root)
     surroundings(root)
     paintedGrid(root,CFrame.identity)
     paintedGrid(root,yaw(pi))
     platform(root)
+    roadblocks(root)
 end

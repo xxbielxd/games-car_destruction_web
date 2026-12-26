@@ -5,6 +5,8 @@ local combat = require(shared.Combat)
 local round = require(shared.Round)
 local brain = require(shared.BotBrain)
 local yard = require(shared.Yard)
+local obstacles = require(shared.Obstacles)
+local roadblocks = require(script.Parent.Roadblocks)
 local simulate = require(shared.Simulate)
 local contact = require(script.Parent.Contact)
 local vehicle = require(script.Parent.Vehicle)
@@ -46,6 +48,7 @@ end
 
 function Battle:reset()
     self:destroy()
+    roadblocks.reset()
     vehicle.repair(self.car)
     self.player = {car = self.car, stats = combat.car(), name = "VOCÊ"}
     self.bots = {
@@ -273,6 +276,8 @@ local function chase(bot, rival, playerCar, elapsed, dt)
     local distance = (target.Position-position).Magnitude
     local lead = math.min(distance/95, if bot.ai.index == 1 then 0.12 else 0.55)
     local aim = target.Position + target.AssemblyLinearVelocity*lead
+    local x,z = obstacles.detour(position.X,position.Z,aim.X,aim.Z)
+    aim = Vector3.new(x,aim.Y,z)
     local delta = car.CFrame:PointToObjectSpace(aim)
     local angle = math.atan2(delta.X,-delta.Z)
     local speed = car.AssemblyLinearVelocity:Dot(car.CFrame.LookVector)
@@ -283,6 +288,7 @@ end
 
 -- Both solo and versus resolve every pair once, before deciding the outcome.
 function Battle:contacts(drivers,now,dt)
+    roadblocks.step(self,drivers,now,dt)
     for _, driver in drivers do
         driver.source, driver.pinLoad, driver.warning = nil, nil, nil
         driver.load, driver.pushing = 0, false

@@ -17,6 +17,7 @@
 | [ArenaRoom](../roblox/src/server/ArenaRoom.luau), [Duel](../roblox/src/server/Duel.luau) e [MatchRules](../roblox/src/shared/MatchRules.luau) | Sala, lugares dos pilotos, observadores e comandos aceitos pelo servidor |
 | [T06](../roblox/tests/studio/StudioDuel/init.luau), [Observer](../roblox/tests/studio/StudioDuel/Observer.luau) e [projeto de teste](../roblox/tests/t06.project.json) | Ensaio isolado de dois clientes com leitura dos painéis |
 | [Depot](../roblox/src/server/Depot.luau), [Yard](../roblox/src/shared/Yard.luau) e [Track](../roblox/src/server/Track.server.luau) | Pátio industrial, geometria das rampas, troca para pista plana |
+| [Obstacles](../roblox/src/shared/Obstacles.luau) e [Roadblocks](../roblox/src/server/Roadblocks.luau) | Geometria das ilhas e caixas, desvio dos bots, quebra e restauração |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -226,3 +227,9 @@ Os testes do iniciador, as 15 suítes Luau e os três builds passaram. Em F5 ap�
 Quatro acessos físicos de 24 studs sobem 5,25 até o platô. Depot cria o cenário industrial. Track mantém a pista plana para M e Raycer. Este último não mapeava Pressure e agora usa Yard compartilhado. Simulate inclina o chassi e suspende tração em voo. Rollover calcula o apoio no piso local. Battle usa esse apoio ao empurrar. Startup estabiliza o horizonte e FadeWalls trata a pintura do muro.
 
 As 16 suítes e os três builds passaram. No Studio, G em CombatProbe e TrialInput deu T02 OK, pico 7,2, 12°, erro máximo exibido 0,00 e parada em Z −104. Shift+G mostrou capotamento sobre a plataforma com 164/190/200 e queda de 6. A sessão foi interrompida antes de confirmar o retorno. O Windows registrou reinício inesperado sem causa determinada. Repetir Shift+G, V e M no próximo teste. Referência Git por P4-01.
+
+### 2026-12-26 · P4-01 · D33 · Rotas externas
+
+Quatro ilhas de concreto separam o corredor central das laterais. Quatro caixas de madeira abrem caminho com aproximação normal de pelo menos 22 studs/s. Obstacles projeta o chassi e calcula desvios para os bots. Roadblocks resolve a quebra uma vez na sala e restaura em Battle.reset e Duel.new. R não reconstrói as caixas. Pressure reconhece a face pressionada da ilha e Rollover mantém a área de retorno livre. CrashView usa nove lascas locais e FadeWalls inclui as travessas. O último impacto controlado de StudioDuel mudou de Z ±30 para 121 e 61 para preservar a separação de 60 sobre piso plano.
+
+As 17 suítes, incluindo obstacles.test.luau e walls.test.luau, e os três builds passaram. Conferidos aproximação, raspão, saída, limiar, quina diagonal, desvio, pressão e recuperação em geometria isolada. Novo reinício inesperado registrado às 19h16. Causa não confirmada. Ensaios B e Shift+B pendentes no Studio. Próximo passo T07. Referência Git por P4-01.

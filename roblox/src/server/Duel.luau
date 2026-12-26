@@ -7,12 +7,14 @@ local combat = require(shared.Combat)
 local drive = require(shared.Drive)
 local simulate = require(shared.Simulate)
 local battle = require(script.Parent.Battle)
+local roadblocks = require(script.Parent.Roadblocks)
 local vehicle = require(script.Parent.Vehicle)
 
 local Duel = {collide=battle.collide,press=battle.press}
 Duel.__index = Duel
 
 function Duel.new(first,second)
+    roadblocks.reset()
     first.name,second.name = "LARANJA","AZUL"
     first.stats,second.stats = combat.car(),combat.car()
     local self = setmetatable({drivers={first,second},entries={first.stats,second.stats},

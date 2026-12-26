@@ -2,6 +2,7 @@
 local Probe = {}
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
 local offsets = {G = 0, deckF = 0, F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0, Y = 0,
+    B = 0, island = 0,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -25,6 +26,7 @@ function Probe.round(session,key)
 end
 
 function Probe.speed(key)
+    if key == "B" or key == "island" then return 0 end
     if key == "G" or key == "deckF" then return 0 end
     if key == "duel" then return 42 end
     if key == "F" or key == "E" or key == "Y" then return 0 end
@@ -52,6 +54,13 @@ end
 
 function Probe.start(session, key, now)
     local blue = session.bots[1].car
+    if key == "B" or key == "island" then
+        session:start(now)
+        session.car.CFrame = CFrame.new(if key=="B" then 57 else 32,1.24,120)
+        session.probe = {start=now,key=key,hits=0}
+        session.car:SetAttribute("Test",if key=="B" then "T02  /  CAIXA" else "T02  /  ILHA")
+        return
+    end
     if key == "G" then
         session:start(now)
         session.probe = {start=now,key=key,hits=0,peak=0,pitch=0,lowest=1,mesh=sampleDeck()}
@@ -238,6 +247,20 @@ function Probe.measure(session, now, dt)
     local test = session.probe
     local t = now - test.start
     local blue = session.bots[1]
+    if test.key == "B" or test.key == "island" then
+        if t < 3.3 then return end
+        local car = session.car
+        local crates = 0
+        for i=1,4 do
+            if workspace.Circuito["Caixa"..i].CanCollide then crates += 1 end
+        end
+        local z = car.Position.Z
+        local ok = if test.key=="B" then crates==3 and z < 37 else crates==4 and z >= 76 and z < 78
+        ok = ok and session.player.stats.life==200 and car.AssemblyLinearVelocity.Magnitude < 1
+        car:SetAttribute("Test",string.format("T02 %s   %d/4   Z%.1f",if ok then "OK" else "FALHA",crates,z))
+        session.finished = true
+        return
+    end
     if test.key == "G" then
         local car = session.car
         test.peak = math.max(test.peak,car.Position.Y)

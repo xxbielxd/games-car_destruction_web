@@ -49,7 +49,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ## P4 · Fechamento do piloto após P3
 
-- [ ] P4-01 · Em andamento. Pátio e travessia central validados. Repetir Shift+G e V após reinício do PC. Faltam obstáculos, nitro e blindagem com T07.
+- [ ] P4-01 · Em andamento. Travessia central validada. Repetir Shift+G, V e M e validar B e Shift+B. Faltam nitro e blindagem com T07.
 - [ ] P4-02 · Adicionar poeira, aviso de vida baixa e conferir efeitos de P3.2 nos dois clientes. T04 e T08.
 - [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.

@@ -86,7 +86,7 @@ end)
 local key = Enum.KeyCode
 local watching = "AZUL"
 local viewSlot = 1
-local tests = {G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
+local tests = {B=true, G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
 local roundTests = {E="fragilePlayer",Y="fragileBots",V="timer"}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
@@ -116,6 +116,7 @@ input.InputBegan:Connect(function(event, used)
             if pending == "Q" then pending = "duel" end
             if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
             if pending == "G" and (held[key.LeftShift] or held[key.RightShift]) then pending = "deckF" end
+            if pending == "B" and (held[key.LeftShift] or held[key.RightShift]) then pending = "island" end
             if slowTests[pending] and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
             end

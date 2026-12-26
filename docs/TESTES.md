@@ -31,6 +31,8 @@ Para avaliar a direção, responder depois da volta de teste se foi possível mi
 
 ### T02 · Pátio 07
 
+Em F5, na largada, B deve atravessar uma caixa e mostrar T02 OK, 3/4 e Z abaixo de 37. N, aguardar um segundo e Shift+B deve parar na ilha, mostrar 4/4 e Z entre 76 e 78. Ambos preservam os 200 de vida. Passar devagar e raspar paralelamente sem quebrar. Tentar prensar contra uma ilha, soltar o acelerador e verificar que a pressão cessa. Conferir a rota dos bots em ambos os sentidos.
+
 Em F5 na largada, G mede 121 pontos reais do piso e cruza a plataforma acelerando. Conferir OK, inclinação acima de 6°, erro de altura até 0,06 e parada após Z −60. Após N, esperar um segundo e usar Shift+G. Exigir T13 OK com 164 de vida e recuperação acima da plataforma. Repetir V para a pressão no muro norte. Em M verificar T, U e G sem a plataforma. Retornar com M.
 
 ### T02 · Comparação de direção

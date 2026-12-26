@@ -1,5 +1,6 @@
 local Roll = {threshold = 43, returnTime = 0.94}
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
+local obstacles = if script then require(game.ReplicatedStorage.Shared.Obstacles) else require("../shared/Obstacles")
 
 local function flat(v)
     return v * Vector3.new(1,0,1)
@@ -110,7 +111,13 @@ local function startReturn(state,car,now,limits)
         return math.clamp(x, -bound+6.6, bound-6.6)
     end
     local p = state.origin + state.to.RightVector * (state.sign or 0) * 2.5
-    state.goal = Vector3.new(inside(p.X,limits.x),0,inside(p.Z,limits.z))
+    local x,z = inside(p.X,limits.x),inside(p.Z,limits.z)
+    for _,box in obstacles.islands do x,z = obstacles.clear(x,z,box) end
+    for i,box in obstacles.crates do
+        local crate = workspace.Circuito:FindFirstChild("Caixa"..i)
+        if crate and crate.CanCollide then x,z = obstacles.clear(x,z,box) end
+    end
+    state.goal = Vector3.new(x,0,z)
     state.to = restingFrame(state.heading,state.goal)
 end
 

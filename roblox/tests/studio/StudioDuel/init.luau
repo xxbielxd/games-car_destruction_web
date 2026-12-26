@@ -92,8 +92,9 @@ return function(room,drivers)
         assert(travel > 25 and b.stats.life < 190 and b.stats.life >= 184,tostring(travel).." life "..b.stats.life)
         task.wait(0.6)
         stage = "last hit"
-        pose(a,CFrame.new(0,1.24,30))
-        pose(b,CFrame.new(0,1.24,-30)*CFrame.Angles(0,math.pi,0))
+        -- Keep the 60-stud closing test on flat asphalt, clear of the deck.
+        pose(a,CFrame.new(0,1.24,121))
+        pose(b,CFrame.new(0,1.24,61)*CFrame.Angles(0,math.pi,0))
         a.stats.life,b.stats.life = 1,1
         duel:publish()
         task.wait(0.6)
