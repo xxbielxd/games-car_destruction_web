@@ -8,6 +8,7 @@ local input = Instance.new("RemoteEvent")
 input.Name = "DriveInput"
 input.Parent = storage
 local simulate = require(storage.Shared.Simulate)
+local Training = require(script.Parent.Training)
 local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
@@ -23,12 +24,15 @@ end
 local function join(player)
     if drivers[player] then return end
     local car = vehicle.create("Car_" .. player.UserId)
-    drivers[player] = {car = car, last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
+    drivers[player] = {car = car, training = Training.new(car), last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
 end
 players.PlayerAdded:Connect(join)
 for _, p in players:GetPlayers() do join(p) end
 players.PlayerRemoving:Connect(function(p)
-    if drivers[p] then drivers[p].car:Destroy() end
+    if drivers[p] then
+        drivers[p].training:destroy()
+        drivers[p].car:Destroy()
+    end
     drivers[p] = nil
 end)
 
@@ -37,7 +41,14 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
     local now = time()
     if not d or (now - d.last < 0.01 and reset == nil) or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
     d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
-    if (reset == true or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
+    if (reset == true or reset == "new" or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
+        if reset == "new" or d.car:GetAttribute("Result") then
+            d.training:reset()
+            d.localDrive = nil
+        else
+            d.training:separate()
+            d.car:SetAttribute("Impact", nil)
+        end
         d.reset, d.origin, d.stopping = now, nil, false
         d.testStart = if reset == "T01" then now else nil
         if d.localDrive then
@@ -55,6 +66,13 @@ end)
 
 run.PreSimulation:Connect(function(dt)
     for player, d in drivers do
+        if d.car.Anchored then continue end
+        d.training:step(time())
+        if d.car.Anchored then
+            d.car:SetAttribute("LocalDrive",false)
+            d.localDrive = nil
+            continue
+        end
         updateOwner(player, d)
         if d.localDrive then continue end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end

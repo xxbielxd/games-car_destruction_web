@@ -40,3 +40,7 @@ A suíte raycer.test.luau verifica se o ajuste usa chaves válidas, se os limite
 ### T02 · Derrapagem no arcade
 
 Em Test solo na largada, use G com o carro parado. O teste acelera por 1,95 s, vira com freio de mão por 0,5 s, solta a direção e o freio por 0,55 s e então freia em reta. Exigir pico lateral acima de 15 studs/s, recuperação abaixo de 5 e parada abaixo de 1. Conferir marcas e aviso na curva. Repetir manualmente a 20, 50 e 85 studs/s, dos dois lados e com e sem espaço. Conferir que a derrapagem aumenta com a velocidade e que o carro volta a responder ao soltar o freio.
+
+### T03 e T04 · Alvo fixo no Studio
+
+Abra Arena.rbxlx em Test solo. Use N e aguarde LOCAL. Pressione B sem tocar nas teclas de direção. A 96 studs/s, conferir 190 de vida no jogador, 170 no alvo e uma cobrança mesmo permanecendo encostado. Repita R e B. Esperar 180 e 140. No sétimo impacto, o alvo deve desaparecer com zero de vida, deixando o jogador com 130. N deve restaurar dois carros com 200, a largada e a mensagem inicial. Conferir também que uma aproximação lenta causa menos dano. Empate e crédito único são cobertos por combat.test.luau. O caso entre bots depende de P3.

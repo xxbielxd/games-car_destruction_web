@@ -28,3 +28,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P1-03 · D10 mantém Arena.rbxlx como padrão aprovado. Arena-Raycer.rbxlx é uma alternativa para comparação no Studio solo. Não substituir o padrão sem registrar a escolha.
 - 2026-12-26 · P1-02 · D11 e D12 no registro. Arcade com máxima de 96 studs/s e freio de mão progressivo. G demonstra a derrapagem no Studio solo.
 - 2026-12-26 · P2-01 · Combat.luau contém as regras de vida e dano. Manter uma janela do Studio para o teste atual, fechar sessões de teste anteriores ao trocar de versão e preservar edições.
+- 2026-12-26 · P2-02 e P2-03 · Treino solo validado. B executa investida, R reposiciona e N renova o treino. Repetir T04 em P3 com bots.

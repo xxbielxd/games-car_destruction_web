@@ -93,3 +93,11 @@ O jogador aprovou a versão com freio de mão e autorizou avançar. Restam casos
 ### 2026-12-26 · P2-02 · Regressão na velocidade de impacto
 
 Na primeira série de seis investidas em Studio solo, sobraram 148/44 pontos em vez de 140/20. A diferença é compatível com uma leitura de velocidade após a desaceleração. D13 · Em roblox/src/shared/Combat.luau, guardar a aproximação plausível por até 120 ms perto do contato, descartar quando os veículos se afastam e consumir no contato. roblox/tests/combat.test.luau cobre queda abrupta antes do toque, validade, frenagem e afastamento. Suíte Luau aprovada. A janela é uma estimativa para o treino, a reavaliar em rede.
+
+### 2026-12-26 · P2-02 e P2-03 · Treino validado
+
+Em roblox/src/server, Training.luau mede a separação dos chassis e decide o dano no servidor. Driver.server.luau liga o treino ao jogador e Vehicle.luau permite mudar a pintura. Em roblox/src/client, CombatHud.luau exibe as vidas e o impacto. Startup.client.luau trata B, R e N. O alvo é fixo neste treino solo.
+
+- T03 · Na primeira versão, impactos a 11 e 58 studs/s causaram respectivamente 1/4 e 7/22 pontos de dano. Após a correção 37a593d, a primeira investida a 96 descontou 10/30.
+- T04 · No Studio, B seguido de R e B até sete investidas. Vidas observadas após a primeira, quarta, sexta e sétima foram 190/170, 160/80, 140/20 e 130/0. Não houve cobrança extra no contato prolongado. O alvo desapareceu e o painel mostrou ALVO DESTRUÍDO. N restaurou a largada, o alvo, o painel e 200/200. Uma janela do Studio ficou aberta.
+- Suítes Luau e builds padrão e Raycer passaram. Crédito único e empate verificados em testes de lógica. A validação entre carros móveis depende dos bots de P3-01. Os efeitos de destruição estão previstos em P4.

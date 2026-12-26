@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Direção aprovada. Próximo passo — integrar o dano à pista em P2-02.
+**Última atualização em 26/12/2026.** Treino de impacto validado em Studio solo. Próximo passo — P3-01, criar dois bots e repetir T04 entre veículos móveis.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -20,8 +20,8 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P2 · Primeiro impacto após P1
 
 - [x] P2-01 · Implementar vida e cálculo puro de dano com limites e ângulos. T03.
-- [ ] P2-02 · Colocar alvo na pista, validar contatos no servidor e exibir vida e impacto. T03 e T04.
-- [ ] P2-03 · Resolver eliminações simultâneas e crédito único. Verificar contato prolongado e reinício. T04.
+- [x] P2-02 · Colocar alvo na pista, validar contatos no servidor e exibir vida e impacto. T03 e T04.
+- [x] P2-03 · Resolver eliminações simultâneas e crédito único. Verificar contato prolongado e reinício. T04 no alvo fixo, empate e crédito cobertos em Luau. Repetir com bots em P3-01.
 
 ## P3 · Partida completa após P2
 

@@ -19,6 +19,9 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "Cockpit"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
+if not rayStep then
+    require(script.Parent:WaitForChild("CombatHud"))(gui,car)
+end
 
 local function label(x, y, w, h, size, color)
     local text = Instance.new("TextLabel")
@@ -41,7 +44,7 @@ local speed = label(0.5,-65,240,48,24,orange)
 local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
 hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
 if not rayStep then
-    hint.Text = "WASD   DIRIGIR    /    ESPAÇO   FREIO DE MÃO    /    R   REINICIAR    /    C   CÂMERA    /    G   DRIFT"
+    hint.Text = "WASD   DIRIGIR   /   ESPAÇO   FREIO DE MÃO   /   R   LARGADA   /   N   NOVO TREINO   /   B   BATIDA"
 end
 local status = label(0.5,-116,300,32,15,orange)
 local held, taps = {}, {}
@@ -53,6 +56,12 @@ input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
+    if event.KeyCode == key.N and not rayStep then pending = "new" end
+    if event.KeyCode == key.B and run:IsStudio() and not rayStep and car:GetAttribute("LocalDrive")
+        and car.AssemblyLinearVelocity.Magnitude < 1 and not car:GetAttribute("Result") then
+        trial = {impact = true, elapsed = 0, before = car:GetAttribute("TargetLife")}
+        trialResult = "TESTE  /  IMPACTO"
+    end
     if event.KeyCode == key.G and not rayStep and run:IsStudio() and car:GetAttribute("LocalDrive") and car.AssemblyLinearVelocity.Magnitude < 1 then
         trial = {drift = true, elapsed = 0, peak = 0}
         trialResult = "TESTE  /  DERRAPAGEM"
@@ -117,6 +126,16 @@ run.PreSimulation:Connect(function(dt)
             local ok = drift < 1 and trial.distance > 10 and car.AssemblyLinearVelocity.Magnitude < 1
             trialResult = string.format("T01  /  %s   %.2f + %.1f studs", if ok then "OK" else "FALHA", drift, trial.distance)
             print(trialResult)
+            trial = nil
+        end
+    elseif trial and trial.impact then
+        trial.elapsed += dt
+        gas = if trial.elapsed < 4.6 then 1 else 0
+        brake = gas == 0
+        if trial.elapsed >= 5.2 then
+            local lost = trial.before - car:GetAttribute("TargetLife")
+            local ok = lost == math.min(30, trial.before)
+            trialResult = if ok then "IMPACTO  /  OK" else "REPETIR DA LARGADA"
             trial = nil
         end
     elseif trial and trial.drift then

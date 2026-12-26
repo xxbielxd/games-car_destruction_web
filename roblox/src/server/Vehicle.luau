@@ -3,7 +3,7 @@ local v = Vector3.new
 local rgb = Color3.fromRGB
 local ink, paint, glass = rgb(22,25,33), rgb(255,78,21), rgb(35,58,75)
 
-function Vehicle.create(name)
+function Vehicle.create(name, color)
     local body = Instance.new("Part")
     body.Name = name
     body.Size = v(6.6, 2.4, 11)
@@ -12,6 +12,7 @@ function Vehicle.create(name)
     body.CFrame = CFrame.new(0, 1.24, 120)
 
     Vehicle.panels(body.CFrame, function(p)
+        if color and p.Color == paint then p.Color = color end
         p.Parent = body
         local weld = Instance.new("WeldConstraint")
         weld.Part0, weld.Part1 = body, p

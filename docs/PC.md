@@ -41,3 +41,11 @@ Para comparar, mantenha a câmera SUAVE, use R e faça a mesma sequência entre 
 ## Freio de mão na versão principal
 
 Use Arena.rbxlx gerado pelo build atual. Arena-Drift.rbxlx é a cópia local aberta para esta avaliação. Em Test solo, acelere com W, entre na curva com A ou D e segure espaço por cerca de meio segundo. Solte espaço e alinhe o carro. Repita devagar e depois acima de 70 studs/s. Em reta, espaço freia. Para uma demonstração automática, pressione R, aguarde LOCAL e aperte G parado. WASD e espaço cancelam a demonstração. O Raycer continua com freio comum.
+
+## Treino de impacto
+
+Abra Arena.rbxlx no Studio em Test solo. O alvo azul é fixo e fica atravessado no fim da reta. Ambos começam com 200 de vida. Acerte a lateral com a frente do carro laranja. O painel superior indica vida restante, velocidade de aproximação e pontos perdidos por carro.
+
+- **B** inicia uma investida automática com o carro parado na largada. WASD e espaço interrompem o ensaio.
+- **R** recoloca o carro na largada mantendo as vidas durante o treino. Após um resultado final, R também reinicia as vidas.
+- **N** começa um treino novo com ambos em 200. Aguarde o painel indicar LOCAL antes de outra investida.
