@@ -1,5 +1,14 @@
 local Push = {}
 
+-- Put both assemblies on the same solver just before contact. A short
+-- release delay avoids handing the wheel back on the first separating frame.
+function Push.near(gap, closing, touching, height, drivingIn)
+    if height >= 2.4 then return false end
+    if touching then return true end
+    if drivingIn and closing >= -0.5 and gap <= 2 then return true end
+    return closing > 0.5 and gap <= math.min(14,0.8 + 0.13*closing)
+end
+
 -- Only effort directed into the contact patch can break the other tyres' grip.
 function Push.effort(gas, steer, brake, front, side, speed, grounded)
     if brake or not grounded then return 0 end

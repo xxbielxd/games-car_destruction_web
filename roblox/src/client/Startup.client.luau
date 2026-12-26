@@ -7,6 +7,7 @@ local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local drive = require(shared:WaitForChild("Drive"))
 local simulate = require(shared:WaitForChild("Simulate"))
 local impact = require(shared:WaitForChild("Impact"))
+local trialInput = require(shared:WaitForChild("TrialInput"))
 local rayStep, remote, resetMotion
 if car:IsA("Model") then
     rayStep = require(storage:WaitForChild("Raycer")).bindSolo(car)
@@ -69,8 +70,13 @@ local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
 local trial, trialResult
+local waitPush = false
+car:GetAttributeChangedSignal("LocalPush"):Connect(function()
+    waitPush = run:IsStudio() and car:GetAttribute("LocalPush") == true
+    if not waitPush and trial and trial.push then trial = nil end
+end)
 local key = Enum.KeyCode
-local tests = {F=true, V=true, H=true, P=true, J=true, K=true, L=true, X=true, Z=true}
+local tests = {F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Z=true}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
     if used then return end
@@ -82,6 +88,8 @@ input.InputBegan:Connect(function(event, used)
     if car:GetAttribute("Bots") then
         if run:IsStudio() and car:GetAttribute("Ready") and tests[event.KeyCode.Name] then
             pending = event.KeyCode.Name
+            if pending == "H" and (held[key.LeftShift] or held[key.RightShift]) then pending = "localH" end
+            if pending == "Q" then pending = "duel" end
             if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
             if slowTests[pending] and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
@@ -131,6 +139,7 @@ input.InputEnded:Connect(function(event)
     if event.UserInputType == Enum.UserInputType.MouseButton2 then release() end
 end)
 input.WindowFocusReleased:Connect(function()
+    waitPush = false
     table.clear(held)
     table.clear(taps)
     pending, trial, trialResult = nil, nil, nil
@@ -148,10 +157,19 @@ run.PreSimulation:Connect(function(dt)
     table.clear(taps)
     timer += dt
     local localDrive = car:GetAttribute("LocalDrive")
-    if (pending and not (trial and trial.straight)) or not localDrive or gas ~= 0 or steer ~= 0 or brake then
+    if waitPush and localDrive then
+        waitPush = false
+        trial = {push=true,elapsed=0}
+    end
+    if (pending and not (trial and trial.straight)) or (not localDrive and not (trial and trial.push))
+        or gas ~= 0 or steer ~= 0 or brake then
         trial, trialResult = nil, nil
     end
-    if trial and trial.straight then
+    if trial and trial.push then
+        gas, brake = trialInput("localH",trial.elapsed)
+        trial.elapsed += dt
+        if trial.elapsed > 4.6 then trial = nil end
+    elseif trial and trial.straight then
         trial.elapsed += dt
         if trial.elapsed >= 2 and not trial.start then trial.start = car.Position end
         gas = if trial.elapsed >= 2 and trial.elapsed < 5 then 1 else 0

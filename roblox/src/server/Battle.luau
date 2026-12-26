@@ -60,6 +60,7 @@ end
 
 function Battle:separate()
     self.pairs = {{},{}}
+    self.contactUntil = nil
 end
 
 function Battle:start(now)
@@ -150,6 +151,15 @@ end
 function Battle:collide(now, pair, a, b, dt)
     if a.stats.life == 0 or b.stats.life == 0 or a.roll or b.roll then return end
     local hit, closing, normal, gap, actual = contact(pair,now,a.car,b.car,a.stats,b.stats)
+    if self.probe and self.probe.key == "localH" and a == self.player and b == self.bots[1] then
+        local test = self.probe
+        test.peak = math.max(test.peak or 0,actual)
+        if pair.touching and not test.closing then test.closing = closing end
+    end
+    if a == self.player and push.near(gap,actual,pair.touching,math.abs(a.car.Position.Y-b.car.Position.Y),
+        gap <= 2 and effort(a,normal) > 0) then
+        self.contactUntil = now + 0.18
+    end
     if pair.touching then
         local load = push.load(pair, dt, gap, actual, effort(a,normal), effort(b,-normal),
             a.car.AssemblyMass, b.car.AssemblyMass)
@@ -254,7 +264,10 @@ function Battle:step(now,dt,gas,steer,brake)
 
     if self.probe then
         local blue = self.bots[1]
-        blue.wheel = simulate(blue.car,blue.wheel,0,0,false,dt)
+        local duel = self.probe.key == "duel"
+        blue.gas = if duel and now - self.probe.start < 1.45 then 0.55 else 0
+        blue.brake = duel and blue.gas == 0
+        blue.wheel = simulate(blue.car,blue.wheel,blue.gas,0,blue.brake,dt)
         probe.measure(self,now,dt)
         return
     end

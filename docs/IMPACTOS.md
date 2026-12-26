@@ -32,6 +32,12 @@ Com menos de 10 studs/s de aproximação o custo é zero. Nos demais casos o dan
 
 Hoje jogador, bots e alvo usam `combat.car()`. Para um veículo melhorado, a garagem no servidor poderá passar `combat.car({front = 4, rear = 6, side = 2})` na criação e em cada reinício em Battle ou Training. O construtor valida `1 ≤ side < front < rear`, exige números finitos e congela uma cópia. Os dois lados compartilham a mesma resistência. O cliente recebe o resultado no painel. Não existe comando remoto de compra ou edição. Salvar perfis e equipar peças faz parte da progressão futura. A blindagem temporária de P4 é outro recurso.
 
+## Arrasto durante a partida
+
+No Studio solo, o jogador simula a direção em pista livre. Separar a simulação dos carros durante uma disputa fez o azul perder quase todo o deslocamento de P no ensaio Shift+H. A [documentação do Roblox sobre propriedade de rede](https://create.roblox.com/docs/physics/network-ownership) descreve a resposta mais rápida do controle local e a possibilidade de instabilidade com a física no servidor.
+
+[Push.near](../roblox/src/shared/Push.luau) antecipa o contato entre os carros da arena por uma janela de 130 ms mais uma folga de 0,8 stud, limitada a 14 studs. Acelerar diretamente contra um rival a até 2 studs inclui a saída do repouso. [Driver](../roblox/src/server/Driver.server.luau) coloca os dois no servidor durante o contato, mantendo a entrada do jogador. Após 180 ms fora da condição, a direção volta ao cliente. Essa janela é de estabilidade. Ao parar de empurrar, a força e a contagem de pressão são interrompidas separadamente. Fora do Studio solo, a física continua no servidor.
+
 ## Como dar peso ao impacto
 
 O estudo [Homogenization of Vehicle Fleet Frontal Crash Pulses](https://pmc.ncbi.nlm.nih.gov/articles/PMC3503406/) encontrou durações médias de 91,3 a 105,7 ms para três classes de automóveis em testes frontais a 56 km/h contra barreira rígida. O pulso medido é a desaceleração do veículo. Uma batida entre carros móveis e o balanço posterior da suspensão são fenômenos diferentes. Aproveitamos a escala de tempo para iniciar a reação visual rapidamente.

@@ -1,6 +1,6 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {F = 0, botF = 0, V = 0, H = 0, P = 0,
+local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -9,15 +9,16 @@ function Probe.allowed(key)
 end
 
 function Probe.speed(key)
+    if key == "duel" then return 42 end
     if key == "F" then return 0 end
     if key == "botF" then return 96 end
-    if key == "V" or key == "P" or key == "H" then return 0 end
+    if key == "V" or key == "P" or key == "H" or key == "localH" then return 0 end
     return if key:sub(1,4) == "slow" then 35 else 75
 end
 
 function Probe.start(session, key, now)
     local blue = session.bots[1].car
-    local z = if key == "P" or key == "H" then 109.4 else 100
+    local z = if key == "P" or key == "H" or key == "localH" then 109.4 else 100
     if key == "V" then
         z = -154.7
         session.car.CFrame = CFrame.new(0,1.24,z+8.85)
@@ -51,20 +52,35 @@ function Probe.start(session, key, now)
         return
     end
     session.probe = {key = key, z = z, start = now, pushed = 0, hits = 0}
+    if key == "duel" then
+        blue.CFrame = CFrame.new(offsets.duel,1.24,120)
+        blue.AssemblyLinearVelocity = Vector3.new(0,0,-Probe.speed(key))
+        session.car:SetAttribute("Test","T11  /  DISPUTA")
+        return
+    end
+    if key == "localH" then
+        session.car:SetAttribute("LocalPush",true)
+        session.car:SetAttribute("Test","T11  /  LOCAL")
+        return
+    end
     session.car:SetAttribute("Test", if key == "V" then "T12  /  REPOUSO" elseif key == "P" then "T11  /  ACELERANDO" else "T10  /  IMPACTO")
 end
 
-function Probe.controls(test, elapsed)
-    if test.key == "V" then
-        if elapsed < 1 then return 0, false end
-        if elapsed < 3.8 then return 1, false end
-        if elapsed < 4.6 then return -1, false end
-        return 0, true
+function Probe.localTime(test, now, localDrive, gas)
+    if not test.launched then
+        if localDrive and gas == 1 then
+            test.launched = now
+        elseif now - test.start < 2 then
+            return nil
+        else
+            test.invalid = true
+            return 4.3
+        end
     end
-    if test.key ~= "P" then return 0, false end
-    if elapsed < 2.5 then return 1, false end
-    if elapsed < 3.65 then return -1, false end
-    return 0, true
+    if not localDrive then test.serverContact = true end
+    if localDrive and test.serverContact and test.reversed then test.returned = true end
+    if gas == -1 then test.reversed = true end
+    return now-test.launched
 end
 
 function Probe.checkRoll(session, now)
@@ -100,6 +116,19 @@ function Probe.measure(session, now, dt)
     local test = session.probe
     local t = now - test.start
     local blue = session.bots[1]
+    if test.key == "duel" then
+        if blue.load > 0 then test.pushed += dt end
+        if t < 2.2 then return end
+        local side = blue.car.Position.X-offsets.duel
+        local released = not session.pairs[1].touching and blue.load == 0 and session.player.load == 0
+        local ok = test.pushed > 0.15 and side > 1 and released and test.hits <= 1
+            and blue.car.AssemblyLinearVelocity.Magnitude < 1
+        local label = string.format("T11 %s  /  %.1f lateral  %.2f s",if ok then "OK" else "FALHA",side,test.pushed)
+        if script then print(label,"separados",released,"impactos",test.hits) end
+        session.car:SetAttribute("Test",label)
+        session.finished = true
+        return
+    end
     if test.key == "V" then
         if t < 1 then test.rest = blue.stats.life end
         if t >= 3.8 and not test.releaseLife then
@@ -134,7 +163,12 @@ function Probe.measure(session, now, dt)
         session.finished = true
         return
     end
-    local pushing = test.key == "P"
+    local client = test.key == "localH"
+    if client then
+        t = Probe.localTime(test,now,session.car:GetAttribute("LocalDrive"),session.player.gas)
+        if not t then return end
+    end
+    local pushing = test.key == "P" or client
     if blue.load > 0 then test.pushed += dt end
     if pushing and t >= 2.5 and not test.released then
         test.released = true
@@ -145,15 +179,23 @@ function Probe.measure(session, now, dt)
     if pushing then
         local ok = test.pushed > 1 and distance > 12 and test.hits == 1
             and not session.pairs[1].touching and blue.load == 0
-        result = string.format("T11 %s   %.1f studs   %.1fs   %d hit", if ok then "OK" else "FALHA",
-            distance, test.pushed, test.hits)
+        if client then
+            ok = ok and not test.invalid and test.reversed and test.serverContact and test.returned
+                and session.car:GetAttribute("LocalDrive") == true
+            session.car:SetAttribute("LocalPush",nil)
+        end
+        result = string.format("T11 %s%s  %.1f studs   %.1fs   %d hit",if client then "L " else "",
+            if ok then "OK" else "FALHA",distance,test.pushed,test.hits)
+        if client and not ok then
+            result = string.format("T11 L FALHA  %.1f → %.1f   %d hit",test.peak or 0,test.closing or 0,test.hits)
+        end
     else
         local heading = blue.car.CFrame.LookVector
         local angle = math.deg(math.atan2(heading.Z,-heading.X))
         result = string.format("T10 %s   %.1f studs   %+.1f°", test.key, distance, angle)
     end
     session.car:SetAttribute("Test",result)
-    print(result)
+    if script then print(result) end
     session.finished = true
 end
 

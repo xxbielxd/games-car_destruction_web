@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Retomados os ensaios no Studio solo. Em andamento P3.1-02, comparar arrasto no cliente e no servidor antes de P3.2.
+**Última atualização em 26/12/2026.** P3.1 validada em solo. Próxima tarefa P3.2-01, danos locais na carroceria e peças soltas.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -31,7 +31,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ### P3.1 · Física de combate após P3-01
 
 - [x] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 com porta, quinas, frente e traseira em duas velocidades.
-- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Bots adaptados. T11 em andamento. Ensaio automático passou. Conferir W e S no treino H, disputa ativa e fuga.
+- [x] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. T11 com os eixos de W e S no cliente, servidor, disputa Q e bots ativos. Repetir com dois clientes em P3-03.
 - [x] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
 - [x] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 - [x] P3.1-05 · Corrigir repulsão frontal e aplicar resistência por zona e veículo. T03 e T10.

@@ -72,6 +72,8 @@ Procedimento em [PC](PC.md). Entre ensaios, usar N e aguardar um segundo. O serv
 
 P acelera por 2,5 s, dá ré até 3,65 s e freia. Aos 4,3 s, T11 OK exige mais de 1 s sob pressão, mais de 12 studs de deslocamento, um único impacto com dano e separação sem pressão residual. Repetir com H segurando W e depois S. Em combate livre conferir disputa lado a lado, freio e fuga dos bots. Este ensaio não inclui dano de prensagem.
 
+Shift+H reproduz os mesmos eixos pelo cliente. Esperar T11 L OK. Além dos limites de P, o teste exige começar localmente em até 2 s, passar pelo servidor, receber a ré e voltar ao controle local. Em caso de falha, conferir o pico de aproximação, velocidade no contato e número de impactos. Q começa com ambos a 42 studs/s em paralelo. Conferir esforço lateral por mais de 0,15 s, deslocamento do azul acima de 1 stud, no máximo um impacto, separação sem carga e azul parado depois do freio.
+
 ### T12 · Prensagem
 
 Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e ré até 4,6 s. Aos 5,2 s esperar T12 OK, sem dano de aproximação, perda de 12 a 20 pontos apenas por pressão e vida constante após a ré. N restaura a partida.

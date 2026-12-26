@@ -4,6 +4,7 @@ local storage = game:GetService("ReplicatedStorage")
 local run = game:GetService("RunService")
 players.CharacterAutoLoads = false
 local drive = require(storage.Shared.Drive)
+local trialInput = require(storage.Shared.TrialInput)
 local vehicle = require(script.Parent.Vehicle)
 local input = Instance.new("RemoteEvent")
 input.Name = "DriveInput"
@@ -19,11 +20,20 @@ local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
 local function updateOwner(player, d)
-    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping and not d.session.probe and not d.session.demo and not d.car:GetAttribute("Rolling")
+    local test = d.session.probe
+    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping
+        and (not test or test.key == "localH") and not d.session.demo and not d.car:GetAttribute("Rolling")
+        and time() >= (d.session.contactUntil or 0)
     if time() - d.reset < 0.15 then solo = false end
     if d.localDrive == solo then return end
+    local takingContact = d.localDrive and not solo and d.session.contactUntil
+        and time() < d.session.contactUntil and not d.car:GetAttribute("Rolling")
+    local velocity, angular = d.car.AssemblyLinearVelocity, d.car.AssemblyAngularVelocity
     d.localDrive, d.wheel = solo, 0
     d.car:SetNetworkOwner(if solo then player else nil)
+    if takingContact then
+        d.car.AssemblyLinearVelocity, d.car.AssemblyAngularVelocity = velocity, angular
+    end
     d.car:SetAttribute("LocalDrive", solo)
 end
 
@@ -87,6 +97,7 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         d.wheel = 0
         d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
         d.car:SetAttribute("Rolling", nil)
+        d.car:SetAttribute("LocalPush",nil)
         d.car:SetAttribute("PushLoad", nil)
         d.car:SetAttribute("Duel", nil)
         impact.clear(d.car)
@@ -101,9 +112,9 @@ run.PreSimulation:Connect(function(dt)
         if d.car.Anchored then continue end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
         if d.session.demo then d.gas, d.steer, d.brake = 0, 0, false end
-        if d.session.probe then
-            d.gas, d.brake = probe.controls(d.session.probe,time() - d.session.probe.start)
-            d.steer = 0
+        if d.session.probe and d.session.probe.key ~= "localH" then
+            local gas, brake, steer = trialInput(d.session.probe.key,time() - d.session.probe.start)
+            d.gas, d.brake, d.steer = gas, brake, steer or 0
         end
         d.session:step(time(),dt,d.gas,d.steer,d.brake)
         if d.car.Anchored then
