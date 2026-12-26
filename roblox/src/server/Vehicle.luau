@@ -18,6 +18,15 @@ function Vehicle.create(name, color)
         weld.Part0, weld.Part1 = body, p
         weld.Parent = p
     end)
+    -- A massless roof keeps the visible cabin above the ground when inverted.
+    local roof = Instance.new("Part")
+    roof.Name = "RoofCollider"
+    roof.Transparency, roof.Massless = 1, true
+    roof.Size = v(4.9,1.3,4.25)
+    roof.CFrame = body.CFrame * CFrame.new(0,1.88,0.35)
+    roof.Parent = body
+    local joint = Instance.new("WeldConstraint")
+    joint.Part0, joint.Part1, joint.Parent = body, roof, roof
     body.Parent = workspace
     body:SetNetworkOwner(nil)
     return body

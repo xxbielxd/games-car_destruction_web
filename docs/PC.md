@@ -74,3 +74,9 @@ Na arena com bots, antes de acelerar, clique na pista e escolha uma tecla. Para 
 ## Pressão na parede
 
 Mantenha a frente do carro contra o rival e acelere na direção da barreira. Observe PRENSANDO ou PRENSADO. A pressão tira 4 pontos após 0,75 s e a cada 0,5 s seguintes. Afaste-se para interromper. Na largada em solo use V para ver a demonstração e N para sair.
+
+## Capotar e voltar
+
+Na arena com bots, um golpe de frente contra a lateral com aproximação de pelo menos 78 studs/s pode capotar o alvo. Quando aparecer CAPOTOU, pressione **R** para desvirar perto do local da queda. O comando aguarda a aterrissagem. Sem intervenção, o carro volta às rodas após cerca de 3,5 s. A recuperação preserva a vida restante. Fora do capotamento, R mantém sua função de reposicionar.
+
+Na largada solo, pressione **F** para receber a pancada ou **Shift+F** para atingir o azul. Após a demonstração, N restaura a partida. Aguarde um segundo entre reinícios e ensaios. Para combate com bots ativos, use Enter ou W na largada.

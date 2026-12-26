@@ -3,6 +3,7 @@ local impact = require(script.Parent.Impact)
 local drive = require(script.Parent.Drive)
 
 return function(car, wheel, gas, steer, brake, dt)
+    if car:GetAttribute("Rolling") then impact.clear(car) return 0 end
     local forward = car.CFrame.LookVector * Vector3.new(1,0,1)
     if forward.Magnitude < 0.1 then return 0 end
     forward = forward.Unit

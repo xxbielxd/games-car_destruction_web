@@ -73,3 +73,10 @@ P acelera por 2,5 s, dá ré até 3,65 s e freia. Aos 4,3 s, T11 OK exige mais d
 ### T12 · Prensagem
 
 Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e ré até 4,6 s. Aos 5,2 s esperar T12 OK, sem dano de aproximação, perda de 12 a 20 pontos apenas por pressão e vida constante após a ré. N restaura a partida.
+
+### T13 · Capotamento no Studio solo
+
+1. Na largada, F sem acelerar. Observar rodas no ar, carro invertido, horizonte estável e aviso de recuperação. A vida deve passar de 200 para 170 pelo impacto e para 164 pela queda. Esperar T13 OK / AUTO 164.
+2. N, aguardar um segundo e repetir F. Pressionar R enquanto estiver de teto. Confirmar T13 OK / MANUAL 164, sem retorno à largada.
+3. N e Shift+F após um segundo. Azul deve voltar às rodas com 164 e o jogador permanecer com 190. O ensaio usa controle do servidor e deixa a IA parada. Usar N e Enter para voltar ao combate e avaliar perseguição após recuperação.
+4. Repetir V para detectar regressões de prensagem. Em partida livre avaliar raspões, colisões de três carros, barreiras e frequência de capotamento com direção local.

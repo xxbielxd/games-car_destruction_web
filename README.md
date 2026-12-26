@@ -1,6 +1,6 @@
 # Car Destruction Arena · Roblox
 
-**Fase atual — combate solo contra dois bots.** Veja [como gerar o arquivo local](docs/PC.md) e abra `roblox/build/Arena.rbxlx` no Roblox Studio. Pressione F5 e acelere com W ou aperte Enter para começar. Antes da largada, H permite empurrar um carro de lado e P demonstra o arrasto. N reinicia o combate. M alterna entre os bots e o treino com alvo fixo.
+**Fase atual — combate solo contra dois bots.** Veja [como gerar o arquivo local](docs/PC.md) e abra `roblox/build/Arena.rbxlx` no Roblox Studio. Pressione F5 e acelere com W ou aperte Enter para começar. Antes da largada, H permite empurrar um carro de lado e P demonstra o arrasto. V demonstra a prensagem. F capota seu carro e Shift+F capota o azul. R desvira durante o capotamento. N reinicia o combate. M alterna entre os bots e o treino com alvo fixo.
 
 1. [Leia o plano do jogo e do piloto](PLANO.md) para entender a partida e a ordem das entregas.
 2. [Prepare o PC](docs/PC.md) para jogar localmente e acompanhar o desenvolvimento.

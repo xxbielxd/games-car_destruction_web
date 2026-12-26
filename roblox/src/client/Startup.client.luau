@@ -78,8 +78,9 @@ input.InputBegan:Connect(function(event, used)
     if event.KeyCode == key.M and not rayStep then pending = "mode" end
     if car:GetAttribute("Bots") then
         if run:IsStudio() and car:GetAttribute("Ready") and
-            (event.KeyCode == key.V or event.KeyCode == key.H or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
+            (event.KeyCode == key.F or event.KeyCode == key.V or event.KeyCode == key.H or event.KeyCode == key.P or event.KeyCode == key.J or event.KeyCode == key.K or event.KeyCode == key.L) then
             pending = event.KeyCode.Name
+            if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
             if (pending == "J" or pending == "K" or pending == "L") and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
             end
@@ -226,6 +227,9 @@ run.RenderStepped:Connect(function(dt)
     yaw = if orbit then yaw - input:GetMouseDelta().X * 0.009 else yaw * math.exp(-7*dt)
     local center = car.Position + Vector3.yAxis * 1.6
     local heading = car.CFrame.LookVector
+    if car:GetAttribute("Rolling") and cameraAngle then
+        heading = CFrame.Angles(0,cameraAngle,0).LookVector
+    end
     local target = math.atan2(-heading.X, -heading.Z)
     cameraAngle = if smooth and cameraAngle then drive.follow(cameraAngle, target, dt) else target
     local view = CFrame.new(center) * CFrame.Angles(0, cameraAngle + yaw, 0)

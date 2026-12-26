@@ -1,3 +1,4 @@
+local roll = require(script.Parent.Rollover)
 local probe = require(script.Parent.CombatProbe)
 local shared = game:GetService("ReplicatedStorage").Shared
 local combat = require(shared.Combat)
@@ -41,6 +42,7 @@ function Battle:reset()
         spawnBot(1,Vector3.new(-42,1.24,16),"AZUL",Color3.fromRGB(18,145,255)),
         spawnBot(2,Vector3.new(48,1.24,-24),"VERMELHO",Color3.fromRGB(225,24,65)),
     }
+    self.demo = nil
     self.practice = false
     self.probe = nil
     self.started = nil
@@ -140,7 +142,7 @@ local function publishPush(driver)
 end
 
 function Battle:collide(now, pair, a, b, dt)
-    if a.stats.life == 0 or b.stats.life == 0 then return end
+    if a.stats.life == 0 or b.stats.life == 0 or a.roll or b.roll then return end
     local hit, closing, normal, gap, actual = contact(pair,now,a.car,b.car,a.stats,b.stats)
     if pair.touching then
         local load = push.load(pair, dt, gap, actual, effort(a,normal), effort(b,-normal),
@@ -157,7 +159,21 @@ function Battle:collide(now, pair, a, b, dt)
     end
     if not hit then return end
     if self.probe then self.probe.hits += 1 end
-    separateCars(a.car, b.car, normal, closing)
+    roll.begin(a,b,-normal,closing,now)
+    roll.begin(b,a,normal,closing,now)
+    if a.roll or b.roll then
+        -- Decelerate the striking car so it cannot wedge under the turning roof.
+        local body = if a.roll then b.car else a.car
+        local outward = if a.roll then normal else -normal
+        local owner = body:GetNetworkOwner()
+        if owner then
+            game.ReplicatedStorage.DriveInput:FireClient(owner,outward,-6,0,0.6)
+        else
+            impact.apply(body,outward,-6,0,0.6)
+        end
+    else
+        separateCars(a.car,b.car,normal,closing)
+    end
     local fa, fb = a.car.CFrame.LookVector:Dot(normal), b.car.CFrame.LookVector:Dot(-normal)
     if a.ai then brain.engage(a.ai, fa, fb) end
     if b.ai then brain.engage(b.ai, fb, fa) end
@@ -198,6 +214,18 @@ function Battle:step(now,dt,gas,steer,brake)
     for _, driver in drivers do
         driver.source, driver.pinLoad, driver.warning = nil, nil, nil
         driver.load, driver.pushing = 0, false
+        local loss = roll.step(driver,now,pressure,dt)
+        if loss > 0 then
+            self.car:SetAttribute("Impact",string.format("QUEDA   •   %s  −%d",driver.name,loss))
+            self.car:SetAttribute("HitTime",now)
+            self:publish()
+        end
+        if driver.roll then
+            driver.gas, driver.steer, driver.brake = 0, 0, false
+            if not driver.ai then
+                driver.warning = "CAPOTOU   /   R DESVIRAR"
+            end
+        end
     end
     for i, bot in self.bots do
         self:collide(now,self.pairs[i],self.player,bot,dt)
@@ -237,6 +265,7 @@ function Battle:step(now,dt,gas,steer,brake)
         self.car:SetAttribute("Result", if not dead then "VITÓRIA" elseif alive == 0 then "EMPATE" else "DERROTA")
         return
     end
+    if self.demo then probe.checkRoll(self, now) end
     if self.practice then
         for _, bot in self.bots do
             if bot.car then bot.wheel = simulate(bot.car,bot.wheel,0,0,false,dt) end
@@ -244,7 +273,7 @@ function Battle:step(now,dt,gas,steer,brake)
         return
     end
     for i, bot in self.bots do
-        if bot.car then chase(bot,self.bots[3-i],self.car,now-self.started,dt) end
+        if bot.car and not bot.roll then chase(bot,self.bots[3-i],self.car,now-self.started,dt) end
     end
 end
 

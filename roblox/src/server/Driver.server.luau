@@ -16,7 +16,7 @@ local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
 local function updateOwner(player, d)
-    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping and not d.session.probe
+    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping and not d.session.probe and not d.session.demo and not d.car:GetAttribute("Rolling")
     if time() - d.reset < 0.15 then solo = false end
     if d.localDrive == solo then return end
     d.localDrive, d.wheel = solo, 0
@@ -56,6 +56,10 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         d.car.AssemblyLinearVelocity = Vector3.new(0,0,-probe.speed(reset))
         return
     end
+    if reset == true and d.session.player and d.session.player.roll and not d.session.finished then
+        d.session.player.roll.manual = true
+        return
+    end
     local switch = reset == "mode"
     if (switch or reset == true or reset == "new" or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
         if switch then
@@ -79,6 +83,7 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         end
         d.wheel = 0
         d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
+        d.car:SetAttribute("Rolling", nil)
         d.car:SetAttribute("PushLoad", nil)
         d.car:SetAttribute("Duel", nil)
         impact.clear(d.car)
@@ -92,6 +97,7 @@ run.PreSimulation:Connect(function(dt)
     for player, d in drivers do
         if d.car.Anchored then continue end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
+        if d.session.demo then d.gas, d.steer, d.brake = 0, 0, false end
         if d.session.probe then
             d.gas, d.brake = probe.controls(d.session.probe,time() - d.session.probe.start)
             d.steer = 0

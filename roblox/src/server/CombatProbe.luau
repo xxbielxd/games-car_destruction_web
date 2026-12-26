@@ -1,12 +1,14 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {V = 0, H = 0, P = 0, J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
+local offsets = {F = 0, botF = 0, V = 0, H = 0, P = 0, J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
 function Probe.allowed(key)
     return offsets[key] ~= nil
 end
 
 function Probe.speed(key)
+    if key == "F" then return 0 end
+    if key == "botF" then return 96 end
     if key == "V" or key == "P" or key == "H" then return 0 end
     return if key:sub(1,4) == "slow" then 35 else 75
 end
@@ -22,6 +24,17 @@ function Probe.start(session, key, now)
     blue.AssemblyLinearVelocity = Vector3.zero
     blue.AssemblyAngularVelocity = Vector3.zero
     session:start(now)
+    if key == "F" or key == "botF" then
+        local playerHit = key == "F"
+        if playerHit then
+            blue.CFrame = CFrame.lookAt(Vector3.new(-20,1.24,120),Vector3.new(0,1.24,120))
+            blue.AssemblyLinearVelocity = Vector3.new(96,0,0)
+        end
+        session.practice = true
+        session.demo = {target=if playerHit then session.player else session.bots[1],start=now}
+        session.car:SetAttribute("Test","T13  /  BATIDA LATERAL")
+        return
+    end
     if key == "H" then
         session.practice = true
         session.car:SetAttribute("Test", "TREINO LIVRE   /   N SAIR")
@@ -42,6 +55,22 @@ function Probe.controls(test, elapsed)
     if elapsed < 2.5 then return 1, false end
     if elapsed < 3.65 then return -1, false end
     return 0, true
+end
+
+function Probe.checkRoll(session, now)
+    local demo = session.demo
+    local target = demo.target
+    if target.roll then
+        demo.inverted = demo.inverted or target.car.CFrame.UpVector.Y < -0.5
+        demo.life = target.stats.life
+        if target.ai then session.car:SetAttribute("Test","AZUL CAPOTOU") end
+    elseif demo.life or now - demo.start > 6 then
+        local ok = demo.inverted and demo.life == 164 and target.stats.life == demo.life
+            and target.car.CFrame.UpVector.Y > 0.95
+        local mode = if target.recoveredManually then "MANUAL" else "AUTO"
+        session.car:SetAttribute("Test",string.format("T13 %s   /   %s   %d",if ok then "OK" else "FALHA",mode,target.stats.life))
+        session.demo = nil
+    end
 end
 
 function Probe.measure(session, now, dt)

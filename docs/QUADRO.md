@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P3.1-04 priorizado pelo jogador. Retomar os ensaios pendentes de T10 e T11 após o capotamento.
+**Última atualização em 26/12/2026.** Prensagem e capotamento disponíveis. Retomar T10 e T11 e avaliar a frequência de capotamentos em combate livre antes de P3.2.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -14,7 +14,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P1 · Primeira entrega dirigível após P0-04
 
 - [x] P1-01 · Construir piso marcado, limites, cones, chassi e ponto de partida. Medir repouso e avanço real no servidor. T01.
-- [ ] P1-02 · Ligar WASD, freio, ré, espaço, câmera e recuperação. Testar entrada, foco e reinício. T01 e T02. Restam perda de foco e recuperação de capotamento no Studio.
+- [ ] P1-02 · Ligar WASD, freio, ré, espaço, câmera e recuperação. Testar entrada, foco e reinício. T01 e T02. Resta perda de foco no Studio. Recuperação validada em T13.
 - [x] P1-03 · Entregar arquivo local e colher avaliação da volta no PC. Registrar valores de direção e corrigir falhas de controle antes do combate. T02.
 
 ## P2 · Primeiro impacto após P1
@@ -32,7 +32,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [ ] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 parcial. Porta e quinas medidas. Completar a comparação de traseira em velocidades diferentes.
 - [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Bots adaptados. T11 em andamento. Ensaio automático passou. Conferir W e S no treino H, disputa ativa e fuga.
 - [x] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
-- [ ] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
+- [x] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 
 ### P3.2 · Destruição após P3.1
 
