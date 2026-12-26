@@ -1,6 +1,7 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0, Y = 0,
+local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
+local offsets = {G = 0, deckF = 0, F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0, Y = 0,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -24,6 +25,7 @@ function Probe.round(session,key)
 end
 
 function Probe.speed(key)
+    if key == "G" or key == "deckF" then return 0 end
     if key == "duel" then return 42 end
     if key == "F" or key == "E" or key == "Y" then return 0 end
     if key == "botF" then return 96 end
@@ -31,8 +33,31 @@ function Probe.speed(key)
     return if key:sub(1,4) == "slow" then 35 else 75
 end
 
+-- Check the actual collision mesh including all four corner wedges.
+local function sampleDeck()
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Include
+    params.FilterDescendantsInstances = {workspace.Circuito,workspace.Pista}
+    params.RespectCanCollide = true
+    local gap = 0
+    for x=-40,40,8 do
+        for z=-40,40,8 do
+            local hit = workspace:Raycast(Vector3.new(x,20,z),Vector3.new(0,-25,0),params)
+            local err = math.abs((if hit then hit.Position.Y else -20)-yard.height(x,z))
+            gap = math.max(gap,err)
+        end
+    end
+    return gap
+end
+
 function Probe.start(session, key, now)
     local blue = session.bots[1].car
+    if key == "G" then
+        session:start(now)
+        session.probe = {start=now,key=key,hits=0,peak=0,pitch=0,lowest=1,mesh=sampleDeck()}
+        session.car:SetAttribute("Test","T02  /  RAMPA")
+        return
+    end
     local z = if key == "P" or key == "H" or key == "localH" then 109.4 else 100
     if key == "V" then
         z = -154.7
@@ -58,14 +83,16 @@ function Probe.start(session, key, now)
         session.car:SetAttribute("Test","T15  /  FUMAÇA")
         return
     end
-    if key == "F" or key == "botF" then
-        local playerHit = key == "F"
+    if key == "F" or key == "botF" or key == "deckF" then
+        local playerHit = key ~= "botF"
         if playerHit then
-            blue.CFrame = CFrame.lookAt(Vector3.new(-20,1.24,120),Vector3.new(0,1.24,120))
+            if key == "deckF" then session.car.CFrame = CFrame.new(-4,1.24+yard.rise,0) end
+            local p = session.car.Position
+            blue.CFrame = CFrame.lookAt(p-Vector3.xAxis*(if key == "deckF" then 10 else 20),p)
             blue.AssemblyLinearVelocity = Vector3.new(96,0,0)
         end
         session.practice = true
-        session.demo = {target=if playerHit then session.player else session.bots[1],start=now}
+        session.demo = {target=if playerHit then session.player else session.bots[1],start=now,deck=key=="deckF"}
         session.car:SetAttribute("Test","T13  /  BATIDA LATERAL")
         return
     end
@@ -151,6 +178,10 @@ function Probe.checkRoll(session, now)
             and demo.turn and demo.turn > 0.8 and demo.turn < 1.5
             and demo.life == 164 and target.stats.life == demo.life
             and target.car.CFrame.UpVector.Y > 0.95
+        if demo.deck then
+            local p = target.car.Position
+            ok = ok and p.Y > yard.rise and math.abs(p.Y-yard.ground(p)-1.2) < 0.3
+        end
         local mode = if target.recoveredManually then "MANUAL" else "AUTO"
         print("T13",mode,"roll",demo.turn,"return",elapsed,"tilt",demo.tilt,demo.inverted,demo.back)
         session.car:SetAttribute("Test",string.format("T13 %s   /   %s   %d",if ok then "OK" else "FALHA",mode,target.stats.life))
@@ -207,6 +238,22 @@ function Probe.measure(session, now, dt)
     local test = session.probe
     local t = now - test.start
     local blue = session.bots[1]
+    if test.key == "G" then
+        local car = session.car
+        test.peak = math.max(test.peak,car.Position.Y)
+        test.pitch = math.max(test.pitch,math.deg(math.asin(math.clamp(car.CFrame.LookVector.Y,-1,1))))
+        test.lowest = math.min(test.lowest,car.CFrame.UpVector.Y)
+        if t < 4.6 then return end
+        local ok = test.mesh < 0.06 and test.peak > yard.rise+1 and test.peak < yard.rise+5
+            and test.lowest > 0.86 and test.pitch > 6 and car.Position.Z < -60 and car.Position.Y < 1.35
+            and car.AssemblyLinearVelocity.Magnitude < 1 and test.hits == 0
+        local label = string.format("T02 %s  %.1f ↑  %d°  Δ%.2f  Z%d",if ok then "OK" else "FALHA",
+            test.peak,test.pitch,test.mesh,car.Position.Z)
+        car:SetAttribute("Test",label)
+        print(label)
+        session.finished = true
+        return
+    end
     if test.key == "E" then
         Probe.panelStep(session,now)
         return

@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** T05 e T06 validados no Studio local. Próxima tarefa P4-01, pátio com rampa, obstáculos, nitro e blindagem temporária.
+**Última atualização em 26/12/2026.** P4-01 em andamento no Pátio 07. T05 e T06 validados antes da troca de pista.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -49,7 +49,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ## P4 · Fechamento do piloto após P3
 
-- [ ] P4-01 · Montar pátio, rampa, obstáculos, nitro e blindagem. T02 e T07.
+- [ ] P4-01 · Em andamento. Pátio e travessia central validados. Repetir Shift+G e V após reinício do PC. Faltam obstáculos, nitro e blindagem com T07.
 - [ ] P4-02 · Adicionar poeira, aviso de vida baixa e conferir efeitos de P3.2 nos dois clientes. T04 e T08.
 - [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.

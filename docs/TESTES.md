@@ -29,6 +29,10 @@ Em cada execução registrar data, ID, revisão ou arquivos testados, modo, pass
 
 Para avaliar a direção, responder depois da volta de teste se foi possível mirar em uma lateral, corrigir uma curva sem perder o carro e entender por que perdeu vida. Registrar o problema mais incômodo antes de escolher o próximo ajuste.
 
+### T02 · Pátio 07
+
+Em F5 na largada, G mede 121 pontos reais do piso e cruza a plataforma acelerando. Conferir OK, inclinação acima de 6°, erro de altura até 0,06 e parada após Z −60. Após N, esperar um segundo e usar Shift+G. Exigir T13 OK com 164 de vida e recuperação acima da plataforma. Repetir V para a pressão no muro norte. Em M verificar T, U e G sem a plataforma. Retornar com M.
+
 ### T02 · Comparação de direção
 
 Na largada, pressione U em Studio solo com LOCAL no painel. A rotina acelera, vira à direita por meio segundo e freia. Aprova deslocamento local à direita acima de 3 studs, avanço acima de 20 e velocidade final abaixo de 1 stud/s. Repita manualmente com A/D a 40 e a 80 studs/s, alternando C. Observe correções pequenas e retorno após soltar a tecla. O ensaio U não cobre latência de teclado nem substitui a avaliação manual. O teste handling.test.luau verifica giro, aderência, retorno, amortecimento na passagem por 180 graus e consistência entre taxas de atualização.

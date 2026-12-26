@@ -16,6 +16,7 @@
 | [Round](../roblox/src/shared/Round.luau) e [RoundView](../roblox/src/client/RoundView.luau) | Cronômetro e desempate no servidor, apresentação da largada e do placar no cliente |
 | [ArenaRoom](../roblox/src/server/ArenaRoom.luau), [Duel](../roblox/src/server/Duel.luau) e [MatchRules](../roblox/src/shared/MatchRules.luau) | Sala, lugares dos pilotos, observadores e comandos aceitos pelo servidor |
 | [T06](../roblox/tests/studio/StudioDuel/init.luau), [Observer](../roblox/tests/studio/StudioDuel/Observer.luau) e [projeto de teste](../roblox/tests/t06.project.json) | Ensaio isolado de dois clientes com leitura dos painéis |
+| [Depot](../roblox/src/server/Depot.luau), [Yard](../roblox/src/shared/Yard.luau) e [Track](../roblox/src/server/Track.server.luau) | Pátio industrial, geometria das rampas, troca para pista plana |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -219,3 +220,9 @@ T06 no Studio com servidor e dois clientes locais. O roteiro controlado registro
 Na Arena padrão, iniciamos F7 com um jogador e adicionamos outro pelo botão do Studio durante a disputa. O espectador viu vidas 96/0/97 a 1 min 55 s, seguiu o vermelho com S e viu a vitória laranja com 10 de vida e um abate. A próxima largada trouxe dois pilotos com 200. A saída do laranja após iniciar concedeu vitória ao azul e restaurou o solo com dois bots. O vencedor podia ficar em segundo no placar por desistência. Reproduzido em roblox/tests/round.test.luau e corrigido em shared/Round e client/RoundView com indicação SAIU. A repetição confirmou a volta ao solo. A ordem final foi conferida pelo teste automatizado. T14 com E repetiu três níveis à esquerda e um à direita, vidas 164/140.
 
 Os testes do iniciador, as 15 suítes Luau e os três builds passaram. Em F5 após o duelo, X mostrou T10 OK, ré 0,0 e 190/190/200. Testes locais sem publicação. Fechadas as janelas temporárias, uma Arena em Teste, Rojo na porta 34872. Antes de P4-01, rever o piso plano de Rollover e os limites de Pressure para a rampa. Referência Git por P3-03.
+
+### 2026-12-26 · P4-01 · D32 · Pátio 07
+
+Quatro acessos físicos de 24 studs sobem 5,25 até o platô. Depot cria o cenário industrial. Track mantém a pista plana para M e Raycer. Este último não mapeava Pressure e agora usa Yard compartilhado. Simulate inclina o chassi e suspende tração em voo. Rollover calcula o apoio no piso local. Battle usa esse apoio ao empurrar. Startup estabiliza o horizonte e FadeWalls trata a pintura do muro.
+
+As 16 suítes e os três builds passaram. No Studio, G em CombatProbe e TrialInput deu T02 OK, pico 7,2, 12°, erro máximo exibido 0,00 e parada em Z −104. Shift+G mostrou capotamento sobre a plataforma com 164/190/200 e queda de 6. A sessão foi interrompida antes de confirmar o retorno. O Windows registrou reinício inesperado sem causa determinada. Repetir Shift+G, V e M no próximo teste. Referência Git por P4-01.

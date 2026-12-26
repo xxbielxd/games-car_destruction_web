@@ -5,6 +5,7 @@ local storage = game:GetService("ReplicatedStorage")
 local car = workspace:WaitForChild("Car_" .. player.UserId)
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local drive = require(shared:WaitForChild("Drive"))
+local yard = require(shared:WaitForChild("Yard"))
 local simulate = require(shared:WaitForChild("Simulate"))
 local impact = require(shared:WaitForChild("Impact"))
 local trialInput = require(shared:WaitForChild("TrialInput"))
@@ -85,7 +86,7 @@ end)
 local key = Enum.KeyCode
 local watching = "AZUL"
 local viewSlot = 1
-local tests = {E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
+local tests = {G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
 local roundTests = {E="fragilePlayer",Y="fragileBots",V="timer"}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
@@ -114,6 +115,7 @@ input.InputBegan:Connect(function(event, used)
             if pending == "H" and (held[key.LeftShift] or held[key.RightShift]) then pending = "localH" end
             if pending == "Q" then pending = "duel" end
             if pending == "F" and (held[key.LeftShift] or held[key.RightShift]) then pending = "botF" end
+            if pending == "G" and (held[key.LeftShift] or held[key.RightShift]) then pending = "deckF" end
             if slowTests[pending] and (held[key.LeftShift] or held[key.RightShift]) then
                 pending = "slow" .. pending
             end
@@ -317,10 +319,12 @@ run.RenderStepped:Connect(function(dt)
     end
     yaw = if orbit then yaw - input:GetMouseDelta().X * 0.009 else yaw * math.exp(-7*dt)
     local rolling = focus:GetAttribute("Rolling")
-    local height = if rolling then 1.2 + (focus.Position.Y-1.2)*0.36 else focus.Position.Y
+    local ground = yard.ground(focus.Position)+1.2
+    local height = if rolling then ground + (focus.Position.Y-ground)*0.36 else focus.Position.Y
     cameraY = if cameraY then height + (cameraY-height)*math.exp(-8*dt) else height
     local center = focus.Position + Vector3.yAxis * (1.6 + cameraY-focus.Position.Y)
-    local heading = focus.CFrame.LookVector
+    local heading = focus.CFrame.LookVector * Vector3.new(1,0,1)
+    if heading.Magnitude > 0.01 then heading = heading.Unit end
     if rolling and cameraAngle then
         heading = CFrame.Angles(0,cameraAngle,0).LookVector
     end
@@ -352,7 +356,7 @@ run.RenderStepped:Connect(function(dt)
     speed.Visible,status.Visible,hint.Visible = not results,not results,not results and focus == car
     speed.Text = string.format("%03d   STUDS/S", math.round(focus.AssemblyLinearVelocity.Magnitude))
     local velocity = car.AssemblyLinearVelocity
-    local sliding = marks ~= nil and car.Position.Y < 1.5 and drive.sliding(
+    local sliding = marks ~= nil and yard.grounded(car) and drive.sliding(
         velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
     if marks then marks(sliding, false) end
     if feedback then camera.CFrame *= feedback.step(dt,sliding,velocity:Dot(car.CFrame.RightVector),focus) end

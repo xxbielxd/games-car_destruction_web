@@ -1,4 +1,5 @@
 local Roll = {threshold = 43, returnTime = 0.94}
+local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
 
 local function flat(v)
     return v * Vector3.new(1,0,1)
@@ -34,8 +35,14 @@ function Roll.height(right, up, look)
     return math.max(base,roof)
 end
 
-local function support(frame)
-    return Roll.height(frame.RightVector.Y,frame.UpVector.Y,frame.LookVector.Y)
+local function support(frame,p)
+    local n = yard.normal(p)
+    return yard.ground(p) + Roll.height(frame.RightVector:Dot(n),frame.UpVector:Dot(n),frame.LookVector:Dot(n))/n.Y
+end
+
+local function restingFrame(heading,p)
+    local up = yard.normal(p)
+    return CFrame.lookAt(Vector3.zero,heading-up*heading:Dot(up),up)
 end
 
 local function takeControl(driver,now)
@@ -52,7 +59,7 @@ end
 
 function Roll.begin(driver, attacker, axis, speed, now, offset)
     local car = driver.car
-    if driver.stats.life == 0 or driver.roll or now < (driver.canRoll or 0) or car.Position.Y > 1.7 then return 0 end
+    if driver.stats.life == 0 or driver.roll or now < (driver.canRoll or 0) or not yard.grounded(car) then return 0 end
     local side = car.CFrame.RightVector:Dot(axis)
     local front = attacker.car.CFrame.LookVector:Dot(axis)
     local share = attacker.car.AssemblyMass / (car.AssemblyMass + attacker.car.AssemblyMass)
@@ -61,7 +68,7 @@ function Roll.begin(driver, attacker, axis, speed, now, offset)
     local state = takeControl(driver,now)
     state.attacker, state.sign = attacker, math.sign(side)
     state.duration = Roll.duration(severity)
-    state.base = CFrame.lookAt(Vector3.zero,state.heading)
+    state.base = restingFrame(state.heading,car.Position)
     local direction = flat(axis).Unit
     local velocity = flat(car.AssemblyLinearVelocity)
     local lateral = velocity - direction*velocity:Dot(direction)
@@ -88,7 +95,7 @@ end
 local function steerPose(car, target, horizontal, lift, dt)
     local delta = target * car.CFrame.Rotation:Inverse()
     local axis, angle = delta:ToAxisAngle()
-    local y = support(target) + lift
+    local y = support(target,car.Position+horizontal*dt) + lift
     local rise = (y-car.Position.Y)/dt + 0.5*workspace.Gravity*dt
     car.AssemblyAngularVelocity = axis * math.min(angle/dt,7)
     car.AssemblyLinearVelocity = horizontal + Vector3.yAxis*math.clamp(rise,-18,18)
@@ -104,6 +111,7 @@ local function startReturn(state,car,now,limits)
     end
     local p = state.origin + state.to.RightVector * (state.sign or 0) * 2.5
     state.goal = Vector3.new(inside(p.X,limits.x),0,inside(p.Z,limits.z))
+    state.to = restingFrame(state.heading,state.goal)
 end
 
 local function rightCar(driver,state,now,dt)
@@ -115,10 +123,10 @@ local function rightCar(driver,state,now,dt)
     if motion.Magnitude > 9 then motion = motion.Unit*9 end
     steerPose(car,state.from:Lerp(state.to,progress),motion,0.12*math.sin(math.pi*progress),dt)
     if t < 1 then return end
-    if car.CFrame.UpVector.Y < 0.998 or car.Position.Y > 1.42 then
+    if car.CFrame.UpVector:Dot(state.to.UpVector) < 0.998 or car.Position.Y > support(state.to,car.Position)+0.22 then
         if t < 2 then return end
         -- A pile-up prevented motion for a second full return interval.
-        car.CFrame = state.to + state.goal + Vector3.yAxis*1.24
+        car.CFrame = state.to + state.goal + Vector3.yAxis*(support(state.to,state.goal)+0.08)
     end
     car.AssemblyLinearVelocity = Vector3.zero
     car.AssemblyAngularVelocity = Vector3.zero
@@ -149,7 +157,7 @@ function Roll.step(driver, now, limits, dt)
         if age < state.duration then return 0 end
     end
     local loss = 0
-    if not state.landed and age > 0.3 and car.Position.Y <= support(car.CFrame)+0.18 and velocity.Y < 3 then
+    if not state.landed and age > 0.3 and car.Position.Y <= support(car.CFrame,car.Position)+0.18 and velocity.Y < 3 then
         state.landedAt = now
         loss = Roll.land(state,driver.stats)
     end

@@ -10,6 +10,7 @@ local function publish(car, stats)
 end
 
 function Training.new(car)
+    workspace:SetAttribute("FlatCourse",true)
     local self = setmetatable({car = car}, Training)
     self:reset()
     return self
@@ -68,6 +69,7 @@ function Training:step(now)
 end
 
 function Training:destroy()
+    workspace:SetAttribute("FlatCourse",nil)
     if self.target then self.target:Destroy() end
 end
 

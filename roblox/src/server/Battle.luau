@@ -4,6 +4,7 @@ local shared = game:GetService("ReplicatedStorage").Shared
 local combat = require(shared.Combat)
 local round = require(shared.Round)
 local brain = require(shared.BotBrain)
+local yard = require(shared.Yard)
 local simulate = require(shared.Simulate)
 local contact = require(script.Parent.Contact)
 local vehicle = require(script.Parent.Vehicle)
@@ -161,7 +162,7 @@ local function effort(driver, axis)
     local front = body.CFrame.LookVector
     return push.effort(driver.gas or 0, driver.steer or 0, driver.brake,
         front:Dot(axis), body.CFrame.RightVector:Dot(axis),
-        body.AssemblyLinearVelocity:Dot(front), body.Position.Y < 1.7 and body.CFrame.UpVector.Y > 0.8)
+        body.AssemblyLinearVelocity:Dot(front), yard.grounded(body))
 end
 
 local pressure = require(script.Parent.Pressure)

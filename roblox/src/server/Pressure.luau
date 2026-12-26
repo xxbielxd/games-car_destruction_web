@@ -1,5 +1,6 @@
 -- Inner faces of the rectangular pilot track, shared with its builder.
-local Pressure = {x = 88, z = 158}
+local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
+local Pressure = {x = yard.x, z = yard.z}
 
 function Pressure.against(position, radius, limit, direction)
     local gap = limit - math.abs(position) - radius
