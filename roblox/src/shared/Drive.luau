@@ -18,8 +18,33 @@ function Drive.steering(current, target, dt)
     return target + (current - target) * math.exp(-rate * dt)
 end
 
-function Drive.grip(lateral, brake, dt)
-    return lateral * math.exp(-(if brake then 4.5 else 11) * dt)
+-- Blend from parking speed to a fast corner without a sudden grip change.
+local function speedFactor(speed)
+    local x = math.clamp((speed - 12) / 72, 0, 1)
+    return x*x*(3 - 2*x)
+end
+
+function Drive.grip(lateral, brake, dt, speed)
+    local fast = speedFactor(speed)
+    local rate = 11 / (1 + fast * (if brake then 10 else 1.25))
+    return lateral * math.exp(-rate * dt)
+end
+
+function Drive.corner(speed, lateral, gas, wheel, brake, dt)
+    local fast = speedFactor(speed)
+    -- With the rear sliding, preserve momentum instead of stopping all four wheels.
+    local pull = if brake then math.min(1, math.abs(wheel)*2) * math.sqrt(fast) else 0
+    local nextSpeed = Drive.step(speed, gas, brake, dt)
+    if pull > 0 then
+        local rolling = math.max(0, speed - (if gas > 0 then 15 else 30) * dt)
+        nextSpeed += (rolling - nextSpeed) * pull
+    end
+    local yaw = Drive.turn(nextSpeed, wheel) - wheel * pull * 0.95
+    return nextSpeed, Drive.grip(lateral, brake, dt, speed), yaw
+end
+
+function Drive.sliding(speed, lateral)
+    return speed > 12 and math.abs(lateral) > math.max(5, speed * 0.15)
 end
 
 function Drive.follow(current, target, dt)

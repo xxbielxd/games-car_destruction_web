@@ -7,9 +7,10 @@ return function(car, wheel, gas, steer, brake, dt)
     local right = forward:Cross(Vector3.yAxis)
     local velocity = car.AssemblyLinearVelocity
     wheel = drive.steering(wheel, steer, dt)
-    local speed = drive.step(velocity:Dot(forward), gas, brake, dt)
-    local lateral = drive.grip(velocity:Dot(right), brake, dt)
+    local speed, lateral, yaw = drive.corner(
+        velocity:Dot(forward), velocity:Dot(right), gas, wheel, brake, dt
+    )
     car.AssemblyLinearVelocity = forward * speed + right * lateral + Vector3.yAxis * velocity.Y
-    car.AssemblyAngularVelocity = Vector3.yAxis * drive.turn(speed, wheel)
+    car.AssemblyAngularVelocity = Vector3.yAxis * yaw
     return wheel
 end

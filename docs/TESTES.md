@@ -36,3 +36,7 @@ Na largada, pressione U em Studio solo com LOCAL no painel. A rotina acelera, vi
 ### T02 · Variante Raycer
 
 A suíte raycer.test.luau verifica se o ajuste usa chaves válidas, se os limites em linha reta coincidem com os do piloto e se o ângulo cai em alta. Executar T e U separadamente a partir da largada, conferir parada e pressionar R. Registrar o deslocamento lateral, o avanço e a sensação de controle na mesma câmera em cada versão. O Raycer é experimental e exclusivo para Studio solo.
+
+### T02 · Derrapagem no arcade
+
+Em Test solo na largada, use G com o carro parado. O teste acelera por 1,95 s, vira com freio de mão por 0,5 s, solta a direção e o freio por 0,55 s e então freia em reta. Exigir pico lateral acima de 15 studs/s, recuperação abaixo de 5 e parada abaixo de 1. Conferir marcas e aviso na curva. Repetir manualmente a 20, 50 e 85 studs/s, dos dois lados e com e sem espaço. Conferir que a derrapagem aumenta com a velocidade e que o carro volta a responder ao soltar o freio.

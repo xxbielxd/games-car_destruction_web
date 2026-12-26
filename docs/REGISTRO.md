@@ -77,3 +77,11 @@ A direção local de d985450 foi aprovada pelo jogador. D10 · Preservar a físi
 ### 2026-12-26 · P1-03 · Velocidade
 
 D11 · O jogador percebeu pouca diferença entre os chassis e pediu mais velocidade e freio de mão. Manter o arcade aprovado como principal para a derrapagem. Em roblox/src/shared/Drive.luau e roblox/experiment/Tune.luau, aumentar a máxima de 80 para 96 studs/s e a aceleração de 34 para 42 studs/s². Freio reto de 95 para 100 studs/s² para manter parada em até um segundo. Ré e esterço comum preservados. Suítes e builds passaram. O ensaio de reta em tests/drive.test.luau passou a exigir velocidade 96 e distância de 177 a 181 studs a 30, 60 e 120 Hz.
+
+### 2026-12-26 · P1-02 e P1-03 · Freio de mão
+
+D12 · Reutilizar o chassi arcade e variar a aderência pela velocidade longitudinal. [A-Chassis](https://github.com/lisphm/A-Chassis/blob/main/Scripts/A-Chassis%20Tune.luau) permite configurar a força e a distribuição do freio de mão, mas exigiria migrar o veículo. [Raycer](https://github.com/Ransomwave/Raycer) não oferece derrapagem nativa. O [guia da comunidade Roblox](https://devforum.roblox.com/t/how-to-implement-vehicle-mechanics-using-constraints/3575431) descreve a perda de aderência traseira. Aqui o efeito é uma aproximação arcade sobre o corpo rígido, sem simular pneus isoladamente.
+
+- Em roblox/src/shared/Drive.luau e Simulate.luau, a perda de aderência cresce entre 12 e 84 studs/s para a frente. Espaço intensifica o deslizamento e o giro em curva. Em reta mantém o freio. Startup.client.luau e SkidMarks.luau mostram aviso e marcas temporárias conforme o movimento lateral medido.
+- Build e testes Luau passaram. tests/handling.test.luau agora informa velocidade ao calcular aderência. tests/drift.test.luau verifica curva normal, freio, simetria, ré e recuperação a 30/60/120 Hz. A 60 Hz, a manobra de meio segundo com freio atingiu picos laterais de 0,26 / 7,66 / 33,78 studs/s entrando a 20 / 50 / 85. Sem freio a 85, pico de 8,69.
+- Studio solo na cópia Arena-Drift.rbxlx do build principal. T01 registrou 0,00 de deriva e 181,8 studs de avanço. G passou com pico de 30,8 e recuperação para 0,6 studs/s, seguido de parada. Marcas e aviso visíveis na repetição. R restaura a largada. Pendente avaliação do jogador sobre a intensidade e os controles manuais de T02.

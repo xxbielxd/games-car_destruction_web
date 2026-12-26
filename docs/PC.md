@@ -37,3 +37,7 @@ No Studio solo, confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta
 O mesmo build gera duas opções no diretório roblox/build. Abra Arena.rbxlx para a direção aprovada ou Arena-Raycer.rbxlx para a suspensão Raycer. Use F5 em Test solo e confira PISTA 01 ou RAYCER no painel. A cópia antiga Arena-Direcao.rbxlx deste PC corresponde à direção aprovada e não é recriada pelo build.
 
 Para comparar, mantenha a câmera SUAVE, use R e faça a mesma sequência entre os cones. Compare um toque leve em A/D, uma curva sustentada e a correção após soltar a tecla. Restaure com R antes de U. Espaço no Raycer é freio comum, sem função de derrapagem. T no Raycer usa simulação local.
+
+## Freio de mão na versão principal
+
+Use Arena.rbxlx gerado pelo build atual. Arena-Drift.rbxlx é a cópia local aberta para esta avaliação. Em Test solo, acelere com W, entre na curva com A ou D e segure espaço por cerca de meio segundo. Solte espaço e alinhe o carro. Repita devagar e depois acima de 70 studs/s. Em reta, espaço freia. Para uma demonstração automática, pressione R, aguarde LOCAL e aperte G parado. WASD e espaço cancelam a demonstração. O Raycer continua com freio comum.

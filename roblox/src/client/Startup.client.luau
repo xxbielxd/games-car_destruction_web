@@ -13,6 +13,7 @@ if car:IsA("Model") then
 else
     remote = storage:WaitForChild("DriveInput")
 end
+local marks = if not rayStep then require(script.Parent:WaitForChild("SkidMarks"))(car) else nil
 local camera = workspace.CurrentCamera
 local gui = Instance.new("ScreenGui")
 gui.Name = "Cockpit"
@@ -39,6 +40,9 @@ local orange = Color3.fromRGB(255,161,61)
 local speed = label(0.5,-65,240,48,24,orange)
 local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
 hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
+if not rayStep then
+    hint.Text = "WASD   DIRIGIR    /    ESPAÇO   FREIO DE MÃO    /    R   REINICIAR    /    C   CÂMERA    /    G   DRIFT"
+end
 local status = label(0.5,-116,300,32,15,orange)
 local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
@@ -49,6 +53,10 @@ input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
+    if event.KeyCode == key.G and not rayStep and run:IsStudio() and car:GetAttribute("LocalDrive") and car.AssemblyLinearVelocity.Magnitude < 1 then
+        trial = {drift = true, elapsed = 0, peak = 0}
+        trialResult = "TESTE  /  DERRAPAGEM"
+    end
     if event.KeyCode == key.U and run:IsStudio() and car:GetAttribute("LocalDrive") and car.AssemblyLinearVelocity.Magnitude < 1 then
         trial = {start = car.CFrame, elapsed = 0}
         trialResult = "T02  /  CURVA LOCAL"
@@ -111,6 +119,21 @@ run.PreSimulation:Connect(function(dt)
             print(trialResult)
             trial = nil
         end
+    elseif trial and trial.drift then
+        trial.elapsed += dt
+        local t = trial.elapsed
+        local side = math.abs(car.AssemblyLinearVelocity:Dot(car.CFrame.RightVector))
+        gas = if t < 1.95 then 1 else 0
+        steer = if t >= 1.95 and t < 2.45 then 1 else 0
+        brake = steer == 1 or t >= 3
+        if t < 2.55 then trial.peak = math.max(trial.peak,side) end
+        if t >= 3 and not trial.recovered then trial.recovered = side end
+        if t >= 4 then
+            local ok = trial.peak > 15 and trial.recovered < 5 and car.AssemblyLinearVelocity.Magnitude < 1
+            trialResult = string.format("DRIFT  /  %s    %.1f  →  %.1f", if ok then "OK" else "FALHA",trial.peak,trial.recovered)
+            print(trialResult)
+            trial = nil
+        end
     elseif trial then
         trial.elapsed += dt
         local t = trial.elapsed
@@ -127,6 +150,7 @@ run.PreSimulation:Connect(function(dt)
     end
     if pending then
         wheel, yaw, cameraAngle = 0, 0, nil
+        if marks then marks(false, true) end
     end
     if rayStep then
         rayStep(gas, steer, brake, dt, pending == true)
@@ -161,7 +185,11 @@ run.RenderStepped:Connect(function(dt)
     camera.CFrame = CFrame.lookAt(eye, aim)
     camera.Focus = CFrame.new(center)
     speed.Text = string.format("%03d   STUDS/S", math.round(car.AssemblyLinearVelocity.Magnitude))
+    local velocity = car.AssemblyLinearVelocity
+    local sliding = marks ~= nil and car.Position.Y < 1.5 and drive.sliding(
+        velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
+    if marks then marks(sliding, false) end
     local mode = if smooth then "SUAVE" else "FIXA"
-    status.Text = trialResult or car:GetAttribute("Test") or ((if rayStep then "RAYCER  /  " else "PISTA 01  /  ") .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
+    status.Text = (if sliding then "DERRAPANDO" else nil) or trialResult or car:GetAttribute("Test") or ((if rayStep then "RAYCER  /  " else "PISTA 01  /  ") .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
 end)
 print("[Arena] Cliente pronto")
