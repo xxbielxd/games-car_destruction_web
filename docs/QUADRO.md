@@ -52,7 +52,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
 - [ ] P4-05 · Em andamento. Cais 07, avatar a pé, café, oficina, carro de teste e transição para o combate. T16.
-- [ ] P4-06 · Fila 1×1, duelos por convite, espectadores e retorno ao cais. T17.
+- [ ] P4-06 · Em andamento. Ordem e convites validados em Luau. Ligar fila 1×1, duelos por convite, espectadores e retorno ao cais. T17.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 

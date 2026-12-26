@@ -7,6 +7,7 @@
 | [README](../README.md) e [AGENTS](../AGENTS.md) | Entrada do projeto e instruções para a próxima conversa |
 | [Plano](../PLANO.md) | Experiência do jogador, regras, escopo e caminhos futuros |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
+| [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
@@ -282,3 +283,7 @@ O iniciador, 20 suítes e três builds passaram. Janelas temporárias encerradas
 ### 2026-12-26 · P4-05 e P4-06 · D39 · Prioridade do lobby
 
 O jogador pediu uma área social a pé e formação de partidas antes de concluir a personalização. PLANO.md e docs/LOBBY.md definem a praça, o circuito externo e o alcance por servidor. A arquitetura mantém a arena física já validada, sem duplicar simulações nem depender de teleporte durante o desenvolvimento. T16 e T17 em docs/TESTES.md orientam o trabalho. A pesquisa e os links foram registrados. Ainda sem alteração jogável nesta decisão. Próximo passo, implementar a seleção voluntária e a praça. Referência Git por P4-05.
+
+### 2026-12-26 · P4-05 e P4-06 · D40 · Regras do cais
+
+Lineup ordena os grupos pela hora em que ficam completos. Cada oferta tem um número próprio para uma resposta antiga não dar consentimento a outro convite. Harbor separa os limites da praça e do circuito e define três largadas. As suítes lineup.test e harbor.test cobrem 100 inscrições com desistências, expiração em 30 s, recusa, autorização, distância e freio por ausência de comando. Essa camada é isolada. A integração com o Studio vem a seguir. Referência Git por P4-06.

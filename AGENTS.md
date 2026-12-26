@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P4-05 e P4-06 · D40 no [registro](docs/REGISTRO.md). Lineup decide a próxima partida pronta. Harbor mantém as dimensões dos dois espaços.
+
 - 2026-12-26 · P4-05 e P4-06 · D39 no [registro](docs/REGISTRO.md). Consultar [Cais 07](docs/LOBBY.md) e T16–T17 antes de mudar a entrada na arena.
 
 - 2026-12-26 · P4-02 · D38 no [registro](docs/REGISTRO.md). O diagnóstico F7 verifica também T08 e T15 com dois ouvintes. Distinguir o sinal medido em PlaybackLoudness da escuta no PC.
