@@ -57,3 +57,7 @@ Abra Arena.rbxlx no Studio em Test solo e pressione M. O alvo azul é fixo e fic
 - **B** inicia uma investida automática com o carro parado na largada. WASD e espaço interrompem o ensaio.
 - **R** recoloca o carro na largada mantendo as vidas durante o treino. Após um resultado final, R também reinicia as vidas.
 - **N** começa um treino novo com ambos em 200. Aguarde o painel indicar LOCAL antes de outra investida.
+
+## Testar o peso da batida
+
+No modo com bots, aperte Enter sem acelerar. Observe o recuo em relação à faixa branca. Use N para repetir. Depois, com W e A/D, mire no centro de uma porta e em seguida na quina traseira. Compare o deslocamento e o giro. O alvo fixo de M continua reservado ao teste de dano.

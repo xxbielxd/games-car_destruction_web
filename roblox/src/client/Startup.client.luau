@@ -6,12 +6,21 @@ local car = workspace:WaitForChild("Car_" .. player.UserId)
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local drive = require(shared:WaitForChild("Drive"))
 local simulate = require(shared:WaitForChild("Simulate"))
+local impact = require(shared:WaitForChild("Impact"))
 local rayStep, remote
 if car:IsA("Model") then
     rayStep = require(storage:WaitForChild("Raycer")).bindSolo(car)
     car = car:WaitForChild("DriveSeat")
 else
     remote = storage:WaitForChild("DriveInput")
+    remote.OnClientEvent:Connect(function(outward, target, spin, strength)
+        if car:GetAttribute("LocalDrive") and car:GetAttribute("Bots") then
+            impact.apply(car, outward, target, spin, strength)
+        end
+    end)
+    car:GetAttributeChangedSignal("LocalDrive"):Connect(function()
+        impact.clear(car)
+    end)
 end
 local marks = if not rayStep then require(script.Parent:WaitForChild("SkidMarks"))(car) else nil
 local camera = workspace.CurrentCamera
@@ -183,6 +192,7 @@ run.PreSimulation:Connect(function(dt)
         end
     end
     if pending then
+        impact.clear(car)
         wheel, yaw, cameraAngle = 0, 0, nil
         if marks then marks(false, true) end
     end

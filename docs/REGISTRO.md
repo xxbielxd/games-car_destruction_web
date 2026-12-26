@@ -118,3 +118,9 @@ D15 · O modo padrão agora coloca o jogador contra dois rivais que também pode
 ### 2026-12-26 · D16 · Ordem do piloto
 
 Após jogar com dois bots, o jogador pediu peso nas colisões, arrasto, capotamento e amassados. PLANO.md antecipa física e destruição localizada para P3.1 e P3.2. docs/QUADRO.md preserva os IDs da rodada e multiplayer. docs/TESTES.md acrescenta T10–T15. Começar pelo T10 no modo padrão. Rever o equilíbrio com o jogador antes de aumentar a complexidade.
+
+### 2026-12-26 · P3.1-01 · D17 · Resposta à pancada
+
+Contact.luau fornece a normal. Battle.luau calcula a velocidade do centro de massa e estima o ponto atingido pela sobreposição na tangente. O servidor calcula a resposta uma vez por contato com dano. O dono da física aplica apenas a parcela de velocidade que falta para separar os carros. Startup.client.luau recebe a resposta no solo e Driver.server.luau limpa o estado ao reiniciar. shared/Impact.luau e Simulate.luau misturam giro e aderência temporários à direção por até 0,74 s. Manter o treino fixo como referência de dano.
+
+Suítes Luau, incluindo tests/impact.test.luau a 30, 60 e 120 Hz, e ambos os builds passaram. Studio solo com Enter, sem acelerar, marcou 40 studs/s após as batidas e vidas 188/173/179. A barreira atrás do carro encobriu a câmera. M e B deram IMPACTO OK a 95 studs/s com vidas 190/170. T10 parcial. Corrigir a visibilidade, repetir T02 e comparar porta e quinas em movimento.

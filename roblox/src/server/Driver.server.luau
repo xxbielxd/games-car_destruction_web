@@ -10,6 +10,7 @@ input.Parent = storage
 local simulate = require(storage.Shared.Simulate)
 local Training = require(script.Parent.Training)
 local Battle = require(script.Parent.Battle)
+local impact = require(storage.Shared.Impact)
 local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
@@ -69,6 +70,7 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         end
         d.wheel = 0
         d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
+        impact.clear(d.car)
         d.car.CFrame = CFrame.new(0,1.24,120)
         d.car.AssemblyLinearVelocity = Vector3.zero
         d.car.AssemblyAngularVelocity = Vector3.zero

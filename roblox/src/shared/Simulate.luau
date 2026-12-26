@@ -1,3 +1,4 @@
+local impact = require(script.Parent.Impact)
 local drive = require(script.Parent.Drive)
 
 return function(car, wheel, gas, steer, brake, dt)
@@ -10,6 +11,13 @@ return function(car, wheel, gas, steer, brake, dt)
     local speed, lateral, yaw = drive.corner(
         velocity:Dot(forward), velocity:Dot(right), gas, wheel, brake, dt
     )
+    local slip, spin = impact.step(car, dt)
+    if slip > 0 then
+        -- Reduce tyre correction briefly while retaining steering input.
+        lateral += (velocity:Dot(right) - lateral) * slip
+        speed += (velocity:Dot(forward) - speed) * slip * 0.7
+        yaw = yaw * (1 - 0.65 * slip) + spin
+    end
     car.AssemblyLinearVelocity = forward * speed + right * lateral + Vector3.yAxis * velocity.Y
     car.AssemblyAngularVelocity = Vector3.yAxis * yaw
     return wheel

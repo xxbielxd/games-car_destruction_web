@@ -63,10 +63,39 @@ function Battle:start(now)
     self.car:SetAttribute("Ready",false)
 end
 
+local impact = require(shared.Impact)
+
+local function respond(car, other, outward, closing, centre, share)
+    local tangent = outward:Cross(Vector3.yAxis)
+    local function radius(body)
+        return (math.abs(body.CFrame.RightVector:Dot(tangent)) * body.Size.X
+            + math.abs(body.CFrame.LookVector:Dot(tangent)) * body.Size.Z) / 2
+    end
+    local offset = impact.offset((other.Position-car.Position):Dot(tangent), radius(car), radius(other))
+    local target, spin, strength = impact.response(closing, centre, share, offset)
+    local owner = car:GetNetworkOwner()
+    if owner then
+        game.ReplicatedStorage.DriveInput:FireClient(owner, outward, target, spin, strength)
+    else
+        impact.apply(car, outward, target, spin, strength)
+    end
+end
+
+local function separateCars(a, b, normal, closing)
+    local flat = normal * Vector3.new(1,0,1)
+    if flat.Magnitude < 0.1 then return end
+    local axis = flat.Unit
+    local fraction = a.AssemblyMass / (a.AssemblyMass + b.AssemblyMass)
+    local centre = a.AssemblyLinearVelocity:Lerp(b.AssemblyLinearVelocity, 1 - fraction):Dot(axis)
+    respond(a, b, -axis, closing, -centre, 1 - fraction)
+    respond(b, a, axis, closing, centre, fraction)
+end
+
 function Battle:collide(now, pair, a, b)
     if a.stats.life == 0 or b.stats.life == 0 then return end
-    local hit = contact(pair,now,a.car,b.car,a.stats,b.stats)
+    local hit, closing, normal = contact(pair,now,a.car,b.car,a.stats,b.stats)
     if not hit then return end
+    separateCars(a.car, b.car, normal, closing)
     for _, driver in {a,b} do
         if driver.ai then brain.backOut(driver.ai) end
     end
