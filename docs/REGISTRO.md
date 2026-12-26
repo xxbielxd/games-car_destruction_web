@@ -89,3 +89,7 @@ D12 · Reutilizar o chassi arcade e variar a aderência pela velocidade longitud
 ### 2026-12-26 · P1-03 e P2-01 · Aceite da direção e regras de combate
 
 O jogador aprovou a versão com freio de mão e autorizou avançar. Restam casos manuais de T02, sem bloquear o combate. O módulo roblox/src/shared/Combat.luau calcula danos, vida e abates por par. roblox/tests/combat.test.luau cobre T03, contato prolongado, separação, intervalo, empate e sete impactos fortes. Todas as suítes e os dois builds passaram. Próximo passo em P2-02.
+
+### 2026-12-26 · P2-02 · Regressão na velocidade de impacto
+
+Na primeira série de seis investidas em Studio solo, sobraram 148/44 pontos em vez de 140/20. A diferença é compatível com uma leitura de velocidade após a desaceleração. D13 · Em roblox/src/shared/Combat.luau, guardar a aproximação plausível por até 120 ms perto do contato, descartar quando os veículos se afastam e consumir no contato. roblox/tests/combat.test.luau cobre queda abrupta antes do toque, validade, frenagem e afastamento. Suíte Luau aprovada. A janela é uma estimativa para o treino, a reavaliar em rede.

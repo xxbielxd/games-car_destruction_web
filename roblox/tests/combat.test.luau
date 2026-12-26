@@ -30,3 +30,20 @@ for i = 1,7 do
 end
 assert(a.life == 130 and b.life == 0 and a.kills == 1 and b.kills == 0)
 print("Combat: T03 and contact rules OK")
+
+-- Two slow samples before replicated contact must not turn 30 damage into 6.
+local approach = combat.approach
+local samples = {}
+approach(samples,0,4,96,false)
+approach(samples,0.04,0.4,16,false)
+approach(samples,0.06,0.2,12,false)
+assert(approach(samples,0.08,0.1,0,true) == 96)
+assert(approach(samples,0.1,0,0,true) == 0)
+approach(samples,1,1,96,false)
+assert(approach(samples,1.2,0,6,true) == 6)
+approach(samples,2,1,40,false)
+assert(approach(samples,2.05,0,35,true) == 35)
+approach(samples,3,1,40,false)
+assert(approach(samples,3.04,3,-20,false) == -20)
+assert(approach(samples,3.1,0,0,true) == 0)
+print("Impact sampling: OK")

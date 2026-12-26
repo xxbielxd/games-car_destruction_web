@@ -6,6 +6,24 @@ function Combat.damage(closing, facing)
     return math.round(base * math.min(closing / 40, 2))
 end
 
+-- A replicated collision can report reduced velocity before the hull reaches
+-- the contact tolerance. Keep the last plausible approach for up to 120 ms.
+function Combat.approach(pair, now, gap, closing, touching)
+    local sample = pair.approach
+    if sample and (now - sample.at > 0.12 or gap > sample.gap + 0.4) then
+        sample = nil
+    end
+    if sample and closing < sample.speed - (now - sample.at)*110 - 2 then
+        closing = sample.speed
+    elseif closing >= 10 and gap <= closing * 0.12 + 0.12 then
+        sample = {speed = closing, at = now, gap = gap}
+    else
+        sample = nil
+    end
+    pair.approach = if touching then nil else sample
+    return closing
+end
+
 function Combat.car()
     return {life = Combat.maxLife, kills = 0}
 end
