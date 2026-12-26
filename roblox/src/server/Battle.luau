@@ -29,7 +29,8 @@ function Battle:destroy()
 end
 
 function Battle:publish()
-    self.car:SetAttribute("Life",self.player.stats.life)
+    vehicle.health(self.car,self.player.stats)
+    for _,bot in self.bots do vehicle.health(bot.car,bot.stats) end
     self.car:SetAttribute("Kills",self.player.stats.kills)
     self.car:SetAttribute("BlueLife",self.bots[1].stats.life)
     self.car:SetAttribute("RedLife",self.bots[2].stats.life)
@@ -44,6 +45,7 @@ function Battle:reset()
         spawnBot(2,Vector3.new(48,1.24,-24),"VERMELHO",Color3.fromRGB(225,24,65)),
     }
     self.demo = nil
+    self.effectsTest = nil
     self.practice = false
     self.probe = nil
     self.started = nil
@@ -130,6 +132,9 @@ function Battle:press(driver, now)
         if not source.warning then source.warning = "PRENSANDO  /  " .. driver.name end
     end
     if loss > 0 then
+        if driver.stats.life > 0 then
+            game.ReplicatedStorage.CrashCue:FireAllClients("press",driver.car.Position,0.32)
+        end
         self.car:SetAttribute("Impact",string.format("PRESSÃO   •   %s  −%d",driver.name,loss))
         self.car:SetAttribute("HitTime",now)
         self:publish()
@@ -232,6 +237,7 @@ function Battle:step(now,dt,gas,steer,brake)
         self:start(now)
     end
     self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
+    if self.effectsTest then probe.effects(self,now) end
     local drivers = {self.player,self.bots[1],self.bots[2]}
     for _, driver in drivers do
         driver.source, driver.pinLoad, driver.warning = nil, nil, nil
@@ -239,6 +245,9 @@ function Battle:step(now,dt,gas,steer,brake)
         local loss = roll.step(driver,now,pressure,dt)
         if loss > 0 then
             game.ReplicatedStorage.BodyPulse:FireAllClients(driver.car,0,0,1,0)
+            if driver.stats.life > 0 then
+                game.ReplicatedStorage.CrashCue:FireAllClients("roof",driver.car.Position,0.72)
+            end
             self.car:SetAttribute("Impact",string.format("QUEDA   •   %s  −%d",driver.name,loss))
             self.car:SetAttribute("HitTime",now)
             self:publish()

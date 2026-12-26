@@ -36,12 +36,16 @@ return function(gui, car)
     local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
     local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
     local notice = text(0,54,500)
+    local warning = text(0,88,215)
+    warning.Text,warning.BackgroundColor3 = "VIDA CRÍTICA",Color3.fromRGB(151,38,22)
     local function message()
         local bots = car:GetAttribute("Bots")
         target.Visible = not bots
         blue.Visible, red.Visible = bots == true, bots == true
         player.Position = UDim2.new(0.5,if bots then -156 else -78,0,12)
         local result = car:GetAttribute("Result")
+        local life = car:GetAttribute("Life") or combat.maxLife
+        warning.Visible = not result and life > 0 and life <= combat.maxLife*0.3
         local action = if bots then "N   REVANCHE" else "N   NOVO TREINO"
         notice.Text = if result then result .. "   /   " .. action
             elseif car:GetAttribute("Ready") then "ACELERE OU PRESSIONE ENTER PARA COMEÇAR"
@@ -49,7 +53,7 @@ return function(gui, car)
             elseif bots then "ÚLTIMO CARRO COM VIDA VENCE"
             else "ACERTE A LATERAL DO CARRO AZUL"
     end
-    for _, attr in {"Bots","Ready","Result","Impact"} do
+    for _, attr in {"Bots","Ready","Result","Impact","Life"} do
         car:GetAttributeChangedSignal(attr):Connect(message)
     end
     message()

@@ -26,6 +26,7 @@ else
     end)
 end
 local marks = if not rayStep then require(script.Parent:WaitForChild("SkidMarks"))(car) else nil
+local feedback = if not rayStep then require(script.Parent:WaitForChild("CrashView"))(car) else nil
 local fadeWalls = require(script.Parent:WaitForChild("FadeWalls"))
 local faded = {}
 local camera = workspace.CurrentCamera
@@ -77,7 +78,7 @@ car:GetAttributeChangedSignal("LocalPush"):Connect(function()
     if not waitPush and trial and trial.push then trial = nil end
 end)
 local key = Enum.KeyCode
-local tests = {E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Z=true}
+local tests = {E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
     if used then return end
@@ -224,6 +225,9 @@ run.PreSimulation:Connect(function(dt)
     end
     if pending then
         if clearFragments and (pending == "new" or pending == "mode") then clearFragments() end
+        if feedback and (pending == "new" or pending == "mode" or (pending == true and not car:GetAttribute("Rolling"))) then
+            feedback.reset()
+        end
         impact.clear(car)
         if resetMotion and not car:GetAttribute("Rolling") then resetMotion(car) end
         wheel, yaw = 0, 0
@@ -280,8 +284,10 @@ run.RenderStepped:Connect(function(dt)
     local sliding = marks ~= nil and car.Position.Y < 1.5 and drive.sliding(
         velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
     if marks then marks(sliding, false) end
+    if feedback then camera.CFrame *= feedback.step(dt,sliding,velocity:Dot(car.CFrame.RightVector)) end
     if car:GetAttribute("Bots") then
         local test = car:GetAttribute("Test")
+        if test == "T15 OK" then test = feedback.report() end
         if run:IsStudio() and test and (test:match("^T10 K ") or test:match("^T10 slowK ")) then
             local blue = workspace:FindFirstChild("AZUL")
             local tilt = blue and blue:GetAttribute("PeakTilt")

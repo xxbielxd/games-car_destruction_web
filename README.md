@@ -10,5 +10,6 @@
 6. Compare Shift+K, K e Shift+F para ver a diferença entre pancada leve, levantamento de rodas e capotamento. Use N e espere um segundo entre os testes.
 7. Teste o arrasto com Shift+H e a disputa lado a lado com Q no Studio solo.
 8. Pressione E na largada para acompanhar o amassado e a quebra de uma quina em seis pancadas. N restaura o carro.
+9. Use Y para ver a fumaça e a eliminação do azul. Há efeitos sonoros de contato, derrapagem e destruição. O motor ainda é silencioso.
 
 O [guia de preferências e padrões](docs/PADROES.md) reúne a rotina de documentação, testes e commits. [AGENTS.md](AGENTS.md) define como retomar o trabalho. A versão web completa está em [legacy/](legacy/), congelada para consulta. O nome do repositório continua o mesmo para preservar o caminho local e o histórico Git.

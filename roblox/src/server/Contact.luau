@@ -48,6 +48,13 @@ return function(pair,now,car,target,a,b)
     if hit then
         dent(car,target,a,normal,hit.zoneA,hit.a)
         dent(target,car,b,-normal,hit.zoneB,hit.b)
+        if a.life > 0 and b.life > 0 then
+            local tangent = normal:Cross(Vector3.yAxis)
+            local r = radius(car,tangent)
+            local lateral = impact.offset((target.Position-car.Position):Dot(tangent),r,radius(target,tangent))
+            local point = car.Position + normal*radius(car,normal) + tangent*lateral*r
+            game.ReplicatedStorage.CrashCue:FireAllClients("hit",point,math.min(1,speed/80))
+        end
     end
     return hit,speed,normal,gap,velocity:Dot(normal)
 end

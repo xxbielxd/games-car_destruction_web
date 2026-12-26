@@ -1,6 +1,6 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0,
+local offsets = {F = 0, botF = 0, V = 0, H = 0, localH = 0, P = 0, duel = 6.65, E = 0, Y = 0,
     X = 0, Z = 0, slowX = 0, slowZ = 0,
     J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
@@ -10,7 +10,7 @@ end
 
 function Probe.speed(key)
     if key == "duel" then return 42 end
-    if key == "F" or key == "E" then return 0 end
+    if key == "F" or key == "E" or key == "Y" then return 0 end
     if key == "botF" then return 96 end
     if key == "V" or key == "P" or key == "H" or key == "localH" then return 0 end
     return if key:sub(1,4) == "slow" then 35 else 75
@@ -35,6 +35,14 @@ function Probe.start(session, key, now)
     end
     blue.AssemblyAngularVelocity = Vector3.zero
     session:start(now)
+    if key == "Y" then
+        session.practice = true
+        session.effectsTest = {start=now}
+        session.bots[1].stats.life = 30
+        session:publish()
+        session.car:SetAttribute("Test","T15  /  FUMAÇA")
+        return
+    end
     if key == "F" or key == "botF" then
         local playerHit = key == "F"
         if playerHit then
@@ -71,6 +79,22 @@ function Probe.start(session, key, now)
         return
     end
     session.car:SetAttribute("Test", if key == "V" then "T12  /  REPOUSO" elseif key == "P" then "T11  /  ACELERANDO" else "T10  /  IMPACTO")
+end
+
+function Probe.effects(session,now)
+    local test = session.effectsTest
+    local elapsed = now-test.start
+    if elapsed >= 1.65 and not test.launched then
+        test.launched = true
+        session.car.AssemblyLinearVelocity = Vector3.new(0,0,-96)
+        session.car:SetAttribute("Test","T15  /  IMPACTO")
+    end
+    if elapsed < 4.2 then return end
+    local blue = session.bots[1]
+    local ok = blue.stats.destroyed and not blue.car and session.player.stats.kills == 1
+        and session.player.stats.life == 190 and session.bots[2].stats.life == 200
+    session.car:SetAttribute("Test",if ok then "T15 OK" else "T15 FALHA")
+    session.effectsTest = nil
 end
 
 function Probe.localTime(test, now, localDrive, gas)

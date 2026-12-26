@@ -5,7 +5,7 @@ local Training = {}
 Training.__index = Training
 
 local function publish(car, stats)
-    car:SetAttribute("Life", stats.life)
+    vehicle.health(car,stats)
     car:SetAttribute("Kills", stats.kills)
 end
 
@@ -29,6 +29,7 @@ function Training:reset()
     self.car:SetAttribute("Result", nil)
     self.car:SetAttribute("Impact", nil)
     self.car:SetAttribute("TargetLife", self.b.life)
+    vehicle.health(self.target,self.b)
     publish(self.car,self.a)
     self:separate()
 end
@@ -49,6 +50,7 @@ function Training:step(now)
     pulse:FireAllClients(target,-target.CFrame.LookVector:Dot(normal),-target.CFrame.RightVector:Dot(normal),strength,0)
 
     publish(car,self.a)
+    vehicle.health(target,self.b)
     car:SetAttribute("TargetLife", self.b.life)
     car:SetAttribute("Impact",string.format("%d studs/s    •    %s", math.round(speed), combat.message(hit,"VOCÊ","ALVO")))
     car:SetAttribute("HitTime",now)

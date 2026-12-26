@@ -100,3 +100,7 @@ Na largada solo, pressione **F** para receber a pancada ou **Shift+F** para atin
 ## Ver os amassados
 
 Na largada, pressione **E** e aguarde cerca de sete segundos. O azul acerta a traseira esquerda cinco vezes e a direita uma vez. Observe a lanterna apagar, o painel afundar e o pedaço do para-choque cair na pista. T14 OK confirma os estágios da esquerda e da direita e verifica a massa. **N** repara os carros e reinicia. Na partida normal, **R** preserva o desgaste junto com a vida.
+
+## Ouvir o combate
+
+Use **Y** antes de acelerar. O azul começa com 30 de vida, solta fumaça e recebe a pancada final. Em cerca de cinco segundos, T15 mostra quantas explosões ocorreram, efeitos restantes, tempo médio de quadro e pico de áudio dentro do Studio. O número após ♪ não mede o volume dos alto-falantes. Com **N** e **L**, compare uma quina forte com a eliminação. No treino **M**, use **G** para a derrapagem. Os sons são provisórios e o motor ainda não tem som.

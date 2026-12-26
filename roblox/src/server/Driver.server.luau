@@ -12,6 +12,9 @@ input.Parent = storage
 local pulse = Instance.new("RemoteEvent")
 pulse.Name = "BodyPulse"
 pulse.Parent = storage
+local cue = Instance.new("RemoteEvent")
+cue.Name = "CrashCue"
+cue.Parent = storage
 local simulate = require(storage.Shared.Simulate)
 local Training = require(script.Parent.Training)
 local Battle = require(script.Parent.Battle)
@@ -22,7 +25,8 @@ local drivers = {}
 local function updateOwner(player, d)
     local test = d.session.probe
     local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping
-        and (not test or test.key == "localH") and not d.session.demo and not d.car:GetAttribute("Rolling")
+        and (not test or test.key == "localH") and not d.session.demo and not d.session.effectsTest
+        and not d.car:GetAttribute("Rolling")
         and time() >= (d.session.contactUntil or 0)
     if time() - d.reset < 0.15 then solo = false end
     if d.localDrive == solo then return end
@@ -111,7 +115,8 @@ run.PreSimulation:Connect(function(dt)
     for player, d in drivers do
         if d.car.Anchored then continue end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
-        if d.session.demo then d.gas, d.steer, d.brake = 0, 0, false end
+        if d.session.demo or d.session.effectsTest then d.gas, d.steer, d.brake = 0, 0, false end
+        if d.session.effectsTest and d.session.player.stats.kills > 0 then d.brake = true end
         if d.session.probe and d.session.probe.key ~= "localH" then
             local gas, brake, steer = trialInput(d.session.probe.key,time() - d.session.probe.start)
             d.gas, d.brake, d.steer = gas, brake, steer or 0

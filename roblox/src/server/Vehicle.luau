@@ -1,5 +1,6 @@
 local Vehicle = {}
 local panels = require(game.ReplicatedStorage.Shared.PanelDamage)
+local feedback = require(game.ReplicatedStorage.Shared.Feedback)
 local v = Vector3.new
 local rgb = Color3.fromRGB
 local ink, paint, glass = rgb(22,25,33), rgb(255,78,21), rgb(35,58,75)
@@ -20,8 +21,18 @@ local function pivot(body,name)
 end
 
 function Vehicle.repair(body)
+    body.RoofCollider.CanCollide = true
     for _, code in panels.codes do
         body["Panel_"..code]:SetAttribute("Stage",0)
+    end
+end
+
+function Vehicle.health(body,stats)
+    if not body then return end
+    body:SetAttribute("Life",stats.life)
+    if feedback.eliminated(stats) then
+        body.CanCollide,body.RoofCollider.CanCollide = false,false
+        game.ReplicatedStorage.CrashCue:FireAllClients("wreck",body.Position,1)
     end
 end
 
@@ -67,6 +78,7 @@ function Vehicle.create(name, color)
     local joint = Instance.new("WeldConstraint")
     joint.Part0, joint.Part1, joint.Parent = body, roof, roof
     body.Parent = workspace
+    body:AddTag("ArenaCar")
     body:SetNetworkOwner(nil)
     return body
 end
