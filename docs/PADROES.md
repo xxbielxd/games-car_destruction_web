@@ -22,7 +22,7 @@ Este guia pode ser levado para outro repositório. As preferências abaixo foram
 | Planejar | Descrever o que será possível fazer e como comprovar. | Item com dependência, critério de aceite e teste. |
 | Implementar | Fazer uma mudança verificável por vez. | Código, testes e mapa de arquivos atualizados. |
 | Verificar | Rodar regressão, cenário relevante e revisão do diff. | Comando ou passos, resultado real, falhas e limitações. |
-| Encerrar | Atualizar quadro, registro e guia quando relevante. Criar commit local e conferir o estado final. | Próxima ação explícita, histórico pesquisável e pendências visíveis. |
+| Encerrar | Atualizar quadro, registro e guia quando relevante. Criar commit, fazer push e conferir o remoto. | Próxima ação explícita, histórico pesquisável e pendências visíveis. |
 
 ### Git
 
@@ -30,7 +30,7 @@ Este guia pode ser levado para outro repositório. As preferências abaixo foram
 2. Usar `git add -- caminho` ou `git add -p`, conferir `git diff --cached --check` e revisar o conteúdo. Evitar adicionar artefatos gerados, dados pessoais, credenciais ou alterações alheias.
 3. Usar mensagens em português no formato `tipo(área): ação específica`. Exemplo futuro — `feat(veiculo): implementa frenagem e ré [P1-02]`. Usar `fix` para correções, `test` para cobertura independente, `docs` para documentação e `chore` para manutenção.
 4. Conferir `git log -1 --oneline` e `git status --short`. Informar os hashes curtos e qualquer pendência na entrega. Um ID no assunto permite localizar o próprio commit sem editar o registro só para adicionar o hash. Exemplo — `git log --oneline --fixed-strings --grep="P1-02"`.
-5. Commits são locais. Sincronização remota e publicação do jogo são ações separadas. Não reescrever o histórico como parte da rotina.
+5. Preferência de 26/12/2026 — sempre executar `git push` após cada commit para continuar em outro PC. Confirmar o hash com `git ls-remote origin refs/heads/main` na main ou a referência da branch em uso. Ao trocar de máquina, conferir o estado e usar `git pull --ff-only` com a árvore limpa. Em divergência, preservar o histórico e informar o bloqueio se não for possível sincronizar com segurança. Nunca forçar push. Publicar no Roblox continua sendo uma ação separada.
 
 ### Modelos para reutilização
 

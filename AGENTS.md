@@ -17,7 +17,7 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - Antes de encerrar, mesmo em trabalho parcial, atualize o quadro e acrescente uma sessão ao registro com caminhos, resultados, pendências e próximo passo. Registre decisões com motivo e impacto. Atualize o mapa de arquivos e os documentos afetados. Atualize este guia ao implementar algo relevante, com ID e referência ao registro.
 - Documentação exige checagem dos links locais, IDs, consistência e integridade do arquivo histórico. Não publique experiências nem faça compras para testar localmente.
 
-- Faça um commit local por alteração coerente, com testes e documentação relacionados. Siga a seção Git dos padrões, confira o índice e o estado final e informe os hashes. Não misture alterações de terceiros nem faça push automático.
+- Faça um commit local por alteração coerente, com testes e documentação relacionados. Siga a seção Git dos padrões, confira o índice e o estado final e informe os hashes. Sempre faça push após cada commit e confirme a revisão no remoto. Não misture alterações de terceiros nem use push forçado.
 
 ## Marcos
 

@@ -39,3 +39,7 @@ A pasta `roblox/` será criada na etapa P0-04. Atualizar o mapa com os caminhos 
 - `2dbe741` registrou o plano. `22f0d1a` documentou PC e testes. `5c5ae3e` registrou preferências. O commit com P0-02 no assunto reúne a navegação, o quadro, este histórico e as instruções de continuidade.
 - Verificação concluída com 36 links locais válidos, 22 IDs de tarefas distintos e 10 cenários referenciados. Conferência por `git diff --check` e comparação de árvores com `git rev-parse 'ca9134c^{tree}'` e `git rev-parse HEAD:legacy`.
 - Studio e Rojo não confirmados neste PC. Nenhum teste Roblox executado. Retomar em P0-03 pelo [guia do PC](PC.md).
+
+### 2026-12-26 · D06 · Sincronização entre computadores
+
+Por preferência expressa, AGENTS.md e PADROES.md passam a exigir push verificado após cada commit. Os cinco commits anteriores já estavam em origin/main até 782cca2. A próxima atividade continua sendo P0-03.
