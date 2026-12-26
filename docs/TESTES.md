@@ -132,7 +132,15 @@ E dispara seis colisões reais na Arena solo. Os carros voltam à posição de e
 
 Em F5, Shift+E deve mostrar **VIDA CRÍTICA / 1 HP** no carro laranja, sem cobrir a contagem nem o velocímetro. Após a eliminação, conferir que o aviso sumiu enquanto acompanha os bots. Recomeçar com N e verificar vida 200 e ausência de fumaça. Em Y a fumaça é do adversário e o piloto saudável não recebe o aviso. A suíte tirefx.test.luau confere o limite inclusivo de 30%, espectadores e placar.
 
+### T08 e T15 · Efeitos no duelo
+
+Em Arena-T06, siga o passo 4 de T06. Na primeira batida, ambos devem ver amassados centrais e faíscas. Depois da coleta e expiração dos escudos, o cenário aplica velocidade lateral aos dois carros em pista livre. Cada cliente verifica quatro marcas e quatro emissores, som do pneu local e desativação com a volta da aderência. Com o laranja em 60 e o azul em 61, conferir fumaça só no laranja e aviso só para o piloto dele.
+
+Na última batida ambos partem com 1 de vida e fumaça. Cada cliente deve registrar duas explosões com som carregado, um pico positivo, placar sem aviso crítico e limpeza na revanche. A linha de sucesso **T08 + T15** traz os picos do laranja e do azul. A medida vem de PlaybackLoudness no Studio e não avalia a mixagem nos alto-falantes. A leitura de T08 aqui cobre os efeitos. Garagem e conquista fazem parte de P4-03.
+
 ### T15 · Efeitos no Studio solo
+
+Para avaliar a mixagem nos alto-falantes, use F5 no modo Teste da Arena padrão e mantenha o volume habitual do PC. Entre no treino com M, espere um segundo e use G. Ouça a derrapagem e o silêncio na parada. Use R e depois B para ouvir a pancada. Volte ao pátio com M, espere um segundo e use Y para ouvir a explosão. Registrar se cada som é reconhecível, se a explosão incomoda ou se ainda há ruído após parar. N sai do ensaio e restaura os dois bots.
 
 Pressionar Y na largada, aguardar T15 OK e usar N entre cinco repetições. Conferir fumaça no azul, vida 30, uma explosão e remoção do carro. O servidor exige um único abate, jogador com 190 e vermelho com 200. O cliente exige fumaça, um evento de eliminação, nenhum efeito de impacto pendente e sinal de áudio positivo. Anotar o tempo médio de quadro e o pico. Comparar L, Shift+K, V e G no treino para avaliar intensidade, arrasto e silêncio após parar. Testar VIDA CRÍTICA a 60 de vida ou menos em combate. Em P4-02 repetir com dois ouvintes e avaliar o som nos alto-falantes.
 

@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P4-02 · D38 no [registro](docs/REGISTRO.md). O diagnóstico F7 verifica também T08 e T15 com dois ouvintes. Distinguir o sinal medido em PlaybackLoudness da escuta no PC.
+
 - 2026-12-26 · P4-02 · D37 no [registro](docs/REGISTRO.md). SkidMarks usa o apoio dos pneus em Yard. G no treino M exige poeira. Shift+E no pátio permite conferir o aviso e a transição para espectador.
 
 - 2026-12-26 · P4-01 · D36 no [registro](docs/REGISTRO.md). Shift+Q testa pressão na ilha e V no muro. O diagnóstico T06 também verifica as caixas e os itens de T07 nos dois clientes. Seguir o [roteiro](docs/TESTES.md) sem conectar o Rojo ao diagnóstico.

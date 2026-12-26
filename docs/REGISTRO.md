@@ -23,6 +23,7 @@
 | [SupplyEffects](../roblox/src/client/SupplyEffects.luau) | Contorno por feixes no perímetro do carro e ativação ou limpeza dos rastros |
 | [ProbeKey](../roblox/src/shared/ProbeKey.luau) e [CombatProbe](../roblox/src/server/CombatProbe.luau) | Atalhos do Studio solo e medições dos ensaios de contato, piso, recuperação e efeitos |
 | [SkidMarks](../roblox/src/client/SkidMarks.luau), [CombatHud](../roblox/src/client/CombatHud.luau) e [teste](../roblox/tests/tirefx.test.luau) | Apoio de cada pneu traseiro, poeira, marcas e aviso de vida do piloto |
+| [Effects](../roblox/tests/studio/StudioDuel/Effects.luau) e [teste de leituras](../roblox/tests/duelfx.test.luau) | Critérios de efeitos por cliente em Arena-T06 e casos que devem reprovar |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -268,3 +269,11 @@ Passaram o iniciador, as 18 suítes e os três builds. Sessão de rede encerrada
 O efeito anterior marcava apenas os pneus do jogador no plano. SkidMarks agora acompanha cada ArenaCar localmente, sem transmitir partículas. Cada pneu traseiro projeta as extremidades da marca no piso de Yard. A emissão depende do deslizamento lateral, com teto de 32 partículas/s por pneu e duração de até 0,58 s. Um pneu sem apoio, a recuperação da aderência e o capotamento cortam a emissão. A troca de sessão limpa os efeitos. Feedback e CombatHud usam o mesmo limite da fumaça, 30% de vida. O aviso já existente ganhou os pontos restantes e sai ao assistir ou ver o resultado.
 
 O iniciador, 19 suítes e três builds passaram. Em F5, M e G deram DRIFT + PÓ / OK, pico lateral 31,8, recuperação 0,7 e parada. O ensaio em Startup agora também exige os dois emissores e marcas em atividade e desligamento após recuperar a aderência. R e B deram IMPACTO OK a 96 com vidas 190/170. Voltando ao pátio, Shift+E mostrou VIDA CRÍTICA / 1 HP, que sumiu na eliminação ao seguir o azul. N e Y deram T15 OK, 1 explosão, 0 efeitos pendentes, 17 ms médios, pico de áudio 637 e vidas 190/0/200. O pico mede sinal interno. Próximo passo, repetir Y e conferir efeitos nos dois clientes do diagnóstico. Referência Git por P4-02.
+
+### 2026-12-26 · P4-02 · D38 · Efeitos em dois clientes
+
+Ampliei o diagnóstico isolado StudioDuel após T07. Observer mede os efeitos locais em cada cliente. Effects exige amassados centrais e faíscas na frontal, marcas e poeira nas quatro rodas traseiras do par, reprodução do atrito no próprio carro e interrupção da emissão ao parar. O ensaio aplica velocidade lateral no servidor para provocar o deslizamento. A sequência com 60/61 e depois 1/1 de vida distingue fumaça nos carros do alerta pessoal. A leitura do placar espera 2,2 s para medir os sons até o fim das duas explosões. duelfx.test.luau reprova amostras com objetos a mais ou a menos, alerta incorreto e áudio sem sinal.
+
+No Studio F7, Arena-T06 passou com T07 Blue, 190/190, empurrão de 49 studs e picos T08 + T15 de 635/634. Cada cliente registrou duas explosões com áudio carregado. Empate 1/1, revanche sem resíduos, saída do azul e retorno aos três carros. Ainda no cliente laranja, em modo solo, cinco execuções de Y com N entre elas deram T15 OK, uma explosão por vez, zero efeitos pendentes, 17 ms médios por quadro e picos 638, 637, 637, 637 e 637. São ensaios de eliminação, não as cinco partidas de P4-04.
+
+O iniciador, 20 suítes e três builds passaram. Janelas temporárias encerradas e modo Teste restaurado. A sessão principal em uso pelo jogador foi preservada. A audição da mixagem no PC continua aberta com roteiro em T15. Próxima implementação P4-03, garagem com cores e estatísticas da sessão. Referência Git por P4-02.

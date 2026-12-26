@@ -3,6 +3,7 @@
 local storage = game:GetService("ReplicatedStorage")
 local tags = game:GetService("CollectionService")
 local impact = require(storage.Shared.Impact)
+local effects = require(script.Effects)
 
 return function(room,drivers)
     local ready = {}
@@ -77,6 +78,7 @@ return function(room,drivers)
             assert(s.Slot == i and s.OrangeLife == 190 and s.BlueLife == 190,s.hud)
             assert(s.hud:find("LARANJA") and s.hud:find("AZUL") and s.hud:find("190 / 200"),s.hud)
             assert(s.pad>0 and s[owner.."Charge"] and not (s.OrangeCharge and s.BlueCharge),"central item replication")
+            effects.check(s,"front")
         end
         local function pose(d,frame)
             d.car.CFrame = frame
@@ -139,30 +141,53 @@ return function(room,drivers)
             local info = request:InvokeClient(client,"read")
             assert(info.OrangeGuard+info.BlueGuard+info.OrangeExhaust+info.BlueExhaust==0,"stale FX")
         end
-        stage = "last hit"
+        -- Apply equal lateral velocities on a clear stretch. The real tyre solver
+        -- handles grip recovery. Each listener must see both cars and hear its own.
+        stage = "T08 - pneus e motor"
+        observer:SetAttribute("Stage",stage)
+        pose(a,CFrame.new(-12,1.24,132))
+        pose(b,CFrame.new(12,1.24,132))
+        a.stats.life,b.stats.life = 60,61
+        duel:publish()
+        for _,client in {p,q} do
+            request:InvokeClient(client,"brake")
+            request:InvokeClient(client,"track")
+        end
+        task.wait(0.45)
+        a.car.AssemblyLinearVelocity = Vector3.new(-32,0,-62)
+        b.car.AssemblyLinearVelocity = Vector3.new(32,0,-62)
+        task.wait(1.45)
+        for _,client in {p,q} do effects.check(request:InvokeClient(client,"stop"),"slide") end
+        stage = "T15 - última batida"
+        observer:SetAttribute("Stage",stage)
         -- Keep the 60-stud closing test on flat asphalt, clear of the deck.
         pose(a,CFrame.new(0,1.24,121))
         pose(b,CFrame.new(0,1.24,61)*CFrame.Angles(0,math.pi,0))
         a.stats.life,b.stats.life = 1,1
         duel:publish()
         task.wait(0.6)
+        for _,client in {p,q} do effects.check(request:InvokeClient(client,"read"),"low") end
         request:InvokeClient(p,"go")
         request:InvokeClient(q,"go")
         untilTrue("draw",function() return duel.phase == "result" end)
         request:InvokeClient(p,"stop")
         request:InvokeClient(q,"stop")
-        task.wait(0.45)
-        for _,client in {p,q} do
+        task.wait(2.2)
+        local peaks = {}
+        for i,client in {p,q} do
             local result = request:InvokeClient(client,"read")
             assert(result.Winner == 0 and result.Reason == "none" and result.hud:find("EMPATE"),result.hud)
             assert(result.OrangeKills == 1 and result.BlueKills == 1)
+            effects.check(result,"draw")
+            peaks[i] = result.peak
         end
         untilTrue("rematch",function() return room.duel ~= duel end,11)
         assert(a.stats.life == 200 and b.stats.life == 200 and a.stats.kills == 0 and b.stats.kills == 0)
         task.wait(0.6)
         for _,client in {p,q} do
-            local info = request:InvokeClient(client,"read")
+            local info = request:InvokeClient(client,"finish")
             assert(info.pad==0 and info.crates==4 and not info.OrangeCharge and not info.BlueCharge,"restored yard")
+            effects.check(info,"reset")
         end
         request:InvokeClient(p,"start")
         untilTrue("restart",function() return room.duel.phase == "live" end)
@@ -172,7 +197,7 @@ return function(room,drivers)
         assert(result.Winner == 1 and result.Reason == "left" and result.hud:find("LARANJA VENCEU"),result.hud)
         untilTrue("solo again",function() return a.session and a.session.bots end,11)
         assert(#tags:GetTagged("ArenaCar") == 3 and a.car:GetAttribute("Life") == 200)
-        return "T06 OK | T07 "..owner.." | 190/190 | push "..travel.." | draw 1/1 | restart + leave | solo 3"
+        return "T06 OK | T07 "..owner.." | 190/190 | push "..travel.." | T08 + T15 "..peaks[1].."/"..peaks[2].." | draw 1/1 | restart + leave | solo 3"
     end
     task.spawn(function()
         local ok,result = pcall(run)
