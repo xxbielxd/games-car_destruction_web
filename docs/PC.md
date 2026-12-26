@@ -5,12 +5,22 @@
 1. No Explorador de Arquivos, abra a pasta do projeto e dê dois cliques em **[Abrir Arena.cmd](../Abrir%20Arena.cmd)**. Neste PC ela fica em C:\git\pessoal\games-car_destruction_web. O inicializador usa o Windows PowerShell, prepara ferramentas ausentes, instala o plugin local se necessário e gera Arena.rbxlx se faltar.
 2. Deixe a janela do Rojo aberta enquanto desenvolve. Se já existir um servidor desta Arena, o atalho o reutiliza. O servidor escuta apenas neste computador, em 127.0.0.1 na porta 34872.
 3. No Studio, confira o título **Arena.rbxlx**. Clique em **Connect** quando aparecer o aviso do projeto **Arena**. Sem aviso, abra **Plugins → Rojo**, confira **localhost** e **34872** e clique em **Connect**. Se aparecer **Confirm sync**, confira as diferenças e use **Accept** para o projeto correto. Em caso de alterações manuais que queira preservar, cancele e salve uma cópia separada antes de sincronizar.
-4. **F5** inicia o teste. Clique na pista e pressione W ou Enter. **Shift+F5** volta ao editor. O piso sozinho é normal no editor. Para receber mudanças, mantenha o Studio no editor com Rojo conectado. Depois de salvar os scripts no disco, pressione F5 novamente para executar a nova versão.
+4. **F5** abre o cais. Escolha **1 · Solo**, clique na pista e pressione W ou Enter para jogar contra bots. **Shift+F5** volta ao editor. O piso sozinho é normal no editor. Para receber mudanças, mantenha o Studio no editor com Rojo conectado. Depois de salvar os scripts no disco, pressione F5 novamente para executar a nova versão.
 5. Para encerrar, pare o teste, desconecte no plugin e feche a janela do servidor iniciada pelo atalho. Na próxima sessão, repita a partir do primeiro passo.
 
 O fluxo vai do código em roblox/src para o Studio. Edições no Studio não voltam automaticamente ao Git. O arquivo em build é uma cópia gerada e pode estar desatualizado até conectar. Para jogar sem sincronização, gere uma entrega pelo procedimento abaixo. O atalho usa a Arena padrão. Não conecte o projeto Arena à variante Raycer.
 
 Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma vez. Se a porta estiver ocupada por outro projeto, encerre o servidor desse projeto antes de tentar novamente. Para verificar a instalação com o servidor ativo, execute .\roblox\dev.ps1 -Check na raiz. Consulte o [guia de sincronização do Rojo](https://rojo.space/docs/v7/getting-started/new-game/).
+
+## Cais 07
+
+Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
+
+- **1** abre a largada contra os bots. **2** procura um rival neste servidor. Enquanto aguarda, você pode andar, conversar e sentar. Backspace cancela a espera.
+- **3** cria uma sala. Escolha um piloto disponível. Ele tem 30 s para aceitar com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.
+- **4** pega o primeiro carro livre. Use WASD, freio de mão com Espaço, R para reposicionar e E para devolver. T mede a reta no Studio. A oficina também permite escolher o box a pé.
+- **5** permite assistir quando a disputa está em andamento. **6** caminha do centro até uma mesa. A conversa usa o chat do Roblox conforme as permissões da conta.
+- **Voltar ao cais** ou Backspace sai do combate. Abandonar um duelo depois de iniciar a contagem concede a vitória ao rival.
 
 ## Combate solo com dois bots
 
@@ -26,9 +36,9 @@ B testa uma caixa de madeira e Shift+B uma ilha de concreto. Fora dos ensaios, a
 
 Para ver o dano de prensagem, use **Shift+Q** antes da largada. Seu carro empurra o azul contra uma ilha e dá ré. Compare com **V** no muro externo. O aviso de pressão deve sumir quando os carros se separam. Q sozinho continua testando a disputa lado a lado.
 
-Abra Arena.rbxlx em Test solo (F5). Clique na pista e segure **W** para sair assim que aparecer VAI ou pressione **Enter** para começar parado. Os três pilotos aguardam a contagem de três segundos. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra tempo, vida e último impacto.
+Abra Arena.rbxlx em Test solo (F5) e escolha 1. Clique na pista e segure **W** para sair assim que aparecer VAI ou pressione **Enter** para começar parado. Os três pilotos aguardam a contagem de três segundos. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra tempo, vida e último impacto.
 
-O último carro vivo vence. Após três minutos, a maior vida decide. Se necessário, vence quem tiver mais abates. Igualdade nos dois critérios ou destruição conjunta dos últimos carros dá empate. Se seu carro for eliminado, **A** acompanha o azul e **D** acompanha o vermelho até a decisão. O placar permanece por oito segundos e volta à largada. Para começar outra partida use W ou Enter.
+O último carro vivo vence. Após três minutos, a maior vida decide. Se necessário, vence quem tiver mais abates. Igualdade nos dois critérios ou destruição conjunta dos últimos carros dá empate. Se seu carro for eliminado, **A** acompanha o azul e **D** acompanha o vermelho até a decisão. O placar permanece por oito segundos e volta ao cais. Para começar outra partida use 1 e depois W ou Enter.
 
 - WASD dirige, espaço aciona o freio de mão e C alterna a câmera.
 - N cancela a partida inteira e volta à largada com três carros e 200 pontos de vida para cada um. R reposiciona o carro vivo preservando o dano. R não permite voltar depois da eliminação.
@@ -47,11 +57,11 @@ Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox S
 
 ## Abrir uma entrega
 
-Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final. F5 abre o modo solo.
+Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. F5 abre o cais. Escolha 1 para ver o Pátio 07. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final.
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
 - Sem sincronização, para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
-- Para o duelo na Arena padrão, escolha **Servidor e clientes** com **2 clientes** e pressione **F7**. Aguarde DUELO e ambos com 200 de vida. Clique na pista e use W ou Enter. Alterne o foco entre os pilotos. R só desvira e N e M ficam desativados. Quem entrar durante a disputa observa com A/D e, se houver bot vermelho, S. As janelas extras são temporárias. Use **End Session** no botão vermelho e volte a **Teste** para F5. Veja [T06](TESTES.md) e os [modos oficiais](https://create.roblox.com/docs/studio/testing-modes).
+- Para o duelo na Arena padrão, escolha **Servidor e clientes** com **2 clientes** e pressione **F7**. Escolha 2 nas duas janelas e aguarde a contagem com ambos a 200 de vida. Alterne o foco entre os pilotos. R só desvira e N e M ficam desativados. Quem escolher 5 durante a disputa observa com A/D e, se houver bot vermelho, S. As janelas extras são temporárias. Use **End Session** no botão vermelho e volte a **Teste** para F5. Veja [T06](TESTES.md) e os [modos oficiais](https://create.roblox.com/docs/studio/testing-modes).
 
 ## Gerar no Windows x64
 

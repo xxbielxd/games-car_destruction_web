@@ -35,7 +35,9 @@ end
 
 function Duel:set(key,value)
     for _,d in self.drivers do
-        if d.car.Parent then d.car:SetAttribute(key,value) end
+        if d.car.Parent and d.car:GetAttribute("Hub")~="Walk" and d.car:GetAttribute("Versus") then
+            d.car:SetAttribute(key,value)
+        end
     end
 end
 

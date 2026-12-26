@@ -25,6 +25,7 @@ local room = require(script.Parent.ArenaRoom).new()
 -- Only the T06 project maps the fixture into ServerScriptService.
 local fixture = run:IsStudio() and script.Parent:FindFirstChild("StudioDuel")
 if fixture then require(fixture)(room,drivers) end
+local club=if fixture then nil else require(script.Parent.Club).new(room,drivers)
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
 local function updateOwner(player, d)
@@ -48,6 +49,10 @@ local function updateOwner(player, d)
 end
 
 local function join(player)
+    if club then
+        if not club.people[player.UserId] then club:join(player) end
+        return
+    end
     if drivers[player] then return end
     if fixture and #room.roster == 1 then
         local deadline = time()+20
@@ -61,6 +66,7 @@ end
 players.PlayerAdded:Connect(join)
 for _, p in players:GetPlayers() do join(p) end
 players.PlayerRemoving:Connect(function(p)
+    if club then club:leave(p) return end
     if drivers[p] then room:leave(drivers[p],time()) end
     drivers[p] = nil
 end)
@@ -97,6 +103,13 @@ end
 input.OnServerEvent:Connect(function(player, gas, steer, brake, reset, sessionId)
     local d = drivers[player]
     local now = time()
+    if club and not d then
+        local guest=club.people[player.UserId]
+        if guest and guest.mode=="Drive" and sessionId==guest.car:GetAttribute("SessionId") then
+            club.pool:input(guest,now,gas,steer,brake,reset)
+        end
+        return
+    end
     if not d or d.slot == 0 then return end
     if room.duel then
         room.duel:input(d,now,sessionId,gas,steer,brake,reset)
@@ -143,12 +156,16 @@ end)
 
 run.PreSimulation:Connect(function(dt)
     local now = time()
+    if club then club:step(now,dt) end
     if room:step(now,dt) then return end
     for player, d in drivers do
         if d.slot == 0 then continue end
         if d.session.round then
             local phase = d.session:clock(now)
-            if phase == "reset" then restore(d,now,"new") end
+            if phase == "reset" then
+                if club then club:finish() return end
+                restore(d,now,"new")
+            end
             if phase ~= "live" then continue end
         elseif d.car.Anchored or (d.session.bots and not d.session.started) then
             continue

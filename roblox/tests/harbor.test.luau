@@ -20,4 +20,18 @@ assert(h.controls(0,1,-1,false)==1 and not h.controls(0,2,1,false))
 assert(not h.controls(0,1,0/0,true) and not h.controls(0,1,0,1))
 local gas,steer,brake=h.controls(0.36,1,1,false)
 assert(gas==0 and steer==0 and brake)
+local drive = require("../src/shared/Drive")
+for _,hz in {30,60,120} do
+    for i=1,3 do
+        local x,z = h.start(i)
+        local start,speed = z,0
+        for j=1,3*hz do
+            local g,s,b=h.lap(j/hz)
+            speed=drive.step(speed,g,b,1/hz)
+            z-=speed/hz
+            assert(s==0 and h.onTrack(x,z))
+        end
+        assert(speed==0 and start-z>68 and start-z<80)
+    end
+end
 print("T16: pedestrian limits, bays, driving lane separation, proximity and idle brake OK")

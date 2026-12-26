@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P4-05 em andamento antes de P4-03 por solicitação do jogador. P4-02 aguarda avaliação de áudio no PC.
+**Última atualização em 26/12/2026.** Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T17 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -51,10 +51,10 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
-- [ ] P4-05 · Em andamento. Cais 07, avatar a pé, café, oficina, carro de teste e transição para o combate. T16.
-- [ ] P4-06 · Em andamento. Ordem e convites validados em Luau. Ligar fila 1×1, duelos por convite, espectadores e retorno ao cais. T17.
+- [ ] P4-05 · Em andamento. Cais 07 integrado. T16 já mostrou caminhada, assento, entrada e saída animadas, reta e retorno do solo. Confirmar levantar da mesa e curva na pista externa.
+- [ ] P4-06 · Em andamento. Fila, convites, espectadores e retorno integrados. Validar T17 e a nova entrada de T06 via F7 com dois clientes na Arena padrão.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
-- [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
+- [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 
 ## Depois do piloto · propostas sem data
 
@@ -63,3 +63,4 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [ ] E-03 · Avaliar deformação livre e danos mecânicos, novas arenas, clima, trilha, controle de volume e gamepad.
 - [ ] E-04 · Definir persistência, veículos, progressão e ranking com recuperação em falhas.
 - [ ] E-05 · Avaliar cosméticos e passe sem vantagens competitivas após validar a diversão.
+- [ ] E-06 · Avaliar convites pelo aplicativo Roblox em experiência publicada autorizada e planejar fila entre servidores. Ver [Cais 07](LOBBY.md).

@@ -106,6 +106,12 @@ function Room:join(car)
     return d
 end
 
+function Room:clear()
+    if self.duel then self.duel.inventory:stop() end
+    for _,d in self.roster do disconnect(d) end
+    self.roster,self.duel={},nil
+end
+
 function Room:leave(d,now)
     local index = table.find(self.roster,d)
     if not index then return end
@@ -114,6 +120,14 @@ function Room:leave(d,now)
     local remaining = #self.roster
     local action,winner = rules.leaving(d.slot,self.duel and self.duel.phase,remaining)
     if action == "award" then self.duel:finish(now,winner,"left") end
+    if self.onComplete then
+        if action=="empty" or action=="grid" or self.roster[1].slot==0 then
+            self.onComplete()
+        elseif action=="award" or action=="wait" then
+            for i=2,remaining do watch(self.roster[i],self.roster[1].car) end
+        end
+        return
+    end
     d.car:Destroy()
     if action == "empty" or action == "grid" then
         self:grid()
@@ -130,12 +144,14 @@ end
 -- A second player joining an ongoing solo round watches until the reset.
 function Room:step(now,dt)
     if self.duel then
-        if self.duel:step(now,dt) then self:grid() end
+        if self.duel:step(now,dt) then
+            if self.onComplete then self.onComplete() else self:grid() end
+        end
         return true
     end
     local leader = self.roster[1]
     if #self.roster > 1 and not leader.session.round then
-        self:grid()
+        if self.onComplete then self.onComplete() else self:grid() end
         return true
     end
     return false

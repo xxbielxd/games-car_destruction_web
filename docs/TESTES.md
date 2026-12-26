@@ -1,6 +1,6 @@
 # Validação do piloto
 
-Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio, pressione F5, entre no treino com M e depois use T para T01. O primeiro número no painel representa deriva e o segundo representa avanço. R volta à largada. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
+Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. Na Arena padrão, todo roteiro solo do Pátio começa com F5 e **1 · Solo** no cais. Para T01, entre no treino com M e depois use T. O primeiro número no painel representa deriva e o segundo representa avanço. R volta à largada. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
 
 ## Camadas
 
@@ -12,13 +12,13 @@ Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio,
 
 | ID | Procedimento | Resultado esperado |
 |---|---|---|
-| T00 | Abrir o lugar gerado, F5, parar e reabrir. Baseplate é opcional. | Uma pista, um carro, painel visível e resposta ao teste T nas duas execuções. |
+| T00 | Abrir o lugar gerado, F5, 1, M, parar e repetir. Baseplate é opcional. | Uma pista, um carro, painel visível e resposta ao teste T nas duas execuções. |
 | T01 | Em piso plano, aguardar 2 s sem entrada. Anotar posição no servidor, acelerar por 3 s e medir deslocamento horizontal. Repetir após reinício. | Deriva inicial menor que 1 stud e avanço superior a 10 studs nas duas tentativas. Rodas animadas sem deslocamento reprovam. |
 | T02 | Frear, dar ré, fazer um oito entre cones, usar espaço, orbitar e soltar a câmera, perder foco com W pressionado e recuperar um capotamento. | Direção previsível, freio reduz velocidade, câmera retorna, entrada solta ao perder foco, carro volta ao chão sem ganhar vida. |
 | T03 | Simular aproximação de 9, 10, 40 e 100 studs/s e afastamento. Comparar traseira, frente e lateral. Repetir colisão perpendicular na pista. | Danos 0/0/0, 1/1/4, 3/5/15, 6/10/30 e 0/0/0. Validar perfil individual sem interferência e rejeitar perfis inválidos. Na pista, cálculo confere com a velocidade registrada. |
 | T04 | Encostar por 2 s, separar e bater novamente antes e depois do intervalo. Testar dois bots e destruição simultânea. | Uma cobrança por impacto válido e por vítima. Vida mínima zero, uma eliminação e um efeito por carro. Empate se os últimos caírem juntos. |
 | T05 | Jogar sozinho contra dois bots, bloquear um deles em canto, vencer, perder e esperar o tempo acabar. | Bots avançam e saem do canto. Vitória, espectador, desempate e reinício funcionam. Não sobra carro da rodada anterior. |
-| T06 | Abrir dois clientes. Colidir, sair durante a rodada, entrar tarde e enviar ação inválida em teste controlado. | Ambos veem os mesmos valores e resultado. Entrada tardia observa. Saída atualiza sobreviventes. Ação inválida não altera o estado. |
+| T06 | Abrir dois clientes. Colidir, sair durante a rodada, entrar tarde e enviar ação inválida em teste controlado. | Ambos veem os mesmos valores e resultado. Entrada tardia pode escolher assistir. Saída atualiza sobreviventes. Ação inválida não altera o estado. |
 | T07 | Disputar o mesmo item, renovar blindagem, aguardar 10 s, usar nitro duas vezes com uma carga e reiniciar. | Um vencedor por coleta, bônus limitado a 20, expiração correta, um impulso e limpeza de efeitos e temporizadores. |
 | T08 | Escolher cor, cair até 30% de vida, destruir dois rivais, voltar à garagem. | Cor preservada na sessão, aviso legível, som e fumaça coerentes, peças removidas e Primeiro Abate concedido uma vez. |
 | T09 | Completar cinco rodadas seguidas, incluindo solo e dois clientes. Comparar contagem de carros, conexões monitoradas e efeitos após limpeza. | Sem erros novos no Output, duplicações ou crescimento acumulado. Anotar FPS, máquina e modo, sem extrapolar para 20 jogadores. |
@@ -71,18 +71,26 @@ Abra Arena.rbxlx em Test solo. Pressione M, aguarde um segundo e use N e aguarde
 Na abertura, verificar três vidas em 200 e ausência de ataques até a largada. Pressionar Enter e observar os bots sem mover o jogador. Conferir a contagem 3, 2, 1 e VAI, o relógio em 03:00, aproximação, separação, nova investida e mensagem de dano entre AZUL e VERMELHO. Alternar M para o treino e voltar após um segundo. Confirmar remoção dos carros anteriores. Reiniciar com N durante a disputa e verificar vidas, posições, contador e espera. No teste manual, mover-se entre os cones e encurralar um adversário para avaliar sua saída em ré.
 
 1. Segurar W na largada. Conferir repouso durante a contagem, aceleração em VAI e N durante a disputa. Repetir N durante a contagem e verificar que nenhuma largada atrasada acontece.
-2. Em solo, Shift+Y dá 1 de vida a cada bot. Sem mexer o carro, observar o placar, os dois abates quando ambos acertam o jogador, os oito segundos de resultado e o retorno automático à espera. Conferir três vidas de 200, zero abates e ausência de efeitos restantes.
+2. Em solo, Shift+Y dá 1 de vida a cada bot. Sem mexer o carro, observar o placar, os dois abates quando ambos acertam o jogador, os oito segundos de resultado e o retorno automático ao cais. Usar 1 e conferir três vidas de 200, zero abates e ausência de efeitos restantes.
 3. Shift+E dá 1 de vida ao jogador. Conferir VIDA CRÍTICA, fumaça, eliminação, remoção visual da carroceria e a perseguição entre os dois bots. Alternar D e A. R não pode reviver o jogador. N deve restaurar a carroceria e a câmera. Repetir até um bot vencer.
 4. Shift+V mantém os dois rivais imóveis. Aguardar o relógio completo para conferir empate com 200 de vida e zero abates. Em round.test.luau conferir os desempates por vida e abates, a eliminação conjunta e o retorno a 30, 60 e 120 Hz.
 5. Conferir novamente Shift+H, X, F e Y fora da contagem, além de T e U no treino M. Os ensaios isolados não podem herdar o relógio nem o placar.
 
+## T16 · A pé e ao volante
+
+Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, testar levantar. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, conferir a separação do passeio. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
+
+## T17 · Fila e convite
+
+Na Arena padrão, F7 com dois clientes. Entrar com 2, caminhar, cancelar e conferir fila zero. Em 3 escolher o outro piloto. Recusar, repetir e aguardar expiração de 30 s. Refazer, aceitar com F e verificar os dois carros, a contagem e a liberação do cais após desistência. Repetir com 2 em ambos. Com uma partida solo em curso, testar 5 no segundo cliente e conferir a saída do espectador. Não enviar convites reais no teste local.
+
 ## T06 · Duelo local
 
-1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Aguarde DUELO e dois carros com 200 de vida. Clique na pista e use W ou Enter. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
-2. Feche a janela do piloto laranja durante o duelo. Confira vitória azul, vencedor no topo, indicação SAIU e retorno ao solo com dois bots após 8 s. Encerre a sessão pelo botão vermelho.
-3. Repita com 1 cliente. Inicie com W e use o monitor com + para adicionar 1 jogador durante a rodada. O segundo observa até a próxima largada. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Verifique a transição para duelo com dois carros intactos.
+1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Use 2 nos dois clientes e aguarde a contagem com ambos a 200 de vida. Acelere com W. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
+2. Feche a janela do piloto laranja durante o duelo. Confira vitória azul, vencedor no topo, indicação SAIU e retorno ao cais após 8 s. Encerre a sessão pelo botão vermelho.
+3. Repita com 1 cliente. Inicie com 1 e W e use o monitor com + para adicionar 1 jogador durante a rodada. No segundo cliente escolha 5 para assistir. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Confira retorno ao cais e escolha 2 nos dois clientes para formar o duelo.
 4. Para a regressão controlada, gere e abra `roblox/build/Arena-T06.rbxlx` sem conectar o Rojo. F7 com 2 clientes. [StudioDuel](../roblox/tests/studio/StudioDuel/init.luau) atrasa o registro do segundo piloto, injeta comandos inválidos e mede contato, empurrão, itens de T07, empate e revanche. Deixe os dois clientes abertos durante a validade da blindagem e o placar de empate. Só ao ver **T06 - fechar apenas o cliente AZUL** na revanche, feche a janela que indica **VOCÊ / AZUL** em até 40 s. Confira vitória laranja por saída e depois **T06 OK**, dono do nitro e três carros na largada. Este ensaio complementa a entrada real do passo 3.
-5. Encerre a sessão, feche o diagnóstico e volte ao modo Teste da Arena padrão. F5 deve abrir o solo. Não publicar os arquivos de teste.
+5. Encerre a sessão, feche o diagnóstico e volte ao modo Teste da Arena padrão. F5 deve abrir o cais. Use 1 para o solo. Não publicar os arquivos de teste.
 
 ## Combate e destruição · Arena padrão
 
@@ -142,10 +150,10 @@ Na última batida ambos partem com 1 de vida e fumaça. Cada cliente deve regist
 
 ### T15 · Efeitos no Studio solo
 
-Para avaliar a mixagem nos alto-falantes, use F5 no modo Teste da Arena padrão e mantenha o volume habitual do PC. Entre no treino com M, espere um segundo e use G. Ouça a derrapagem e o silêncio na parada. Use R e depois B para ouvir a pancada. Volte ao pátio com M, espere um segundo e use Y para ouvir a explosão. Registrar se cada som é reconhecível, se a explosão incomoda ou se ainda há ruído após parar. N sai do ensaio e restaura os dois bots.
+Para avaliar a mixagem nos alto-falantes, use F5 e 1 no modo Teste da Arena padrão e mantenha o volume habitual do PC. Entre no treino com M, espere um segundo e use G. Ouça a derrapagem e o silêncio na parada. Use R e depois B para ouvir a pancada. Volte ao pátio com M, espere um segundo e use Y para ouvir a explosão. Registrar se cada som é reconhecível, se a explosão incomoda ou se ainda há ruído após parar. N sai do ensaio e restaura os dois bots.
 
 Pressionar Y na largada, aguardar T15 OK e usar N entre cinco repetições. Conferir fumaça no azul, vida 30, uma explosão e remoção do carro. O servidor exige um único abate, jogador com 190 e vermelho com 200. O cliente exige fumaça, um evento de eliminação, nenhum efeito de impacto pendente e sinal de áudio positivo. Anotar o tempo médio de quadro e o pico. Comparar L, Shift+K, V e G no treino para avaliar intensidade, arrasto e silêncio após parar. Testar VIDA CRÍTICA a 60 de vida ou menos em combate. Em P4-02 repetir com dois ouvintes e avaliar o som nos alto-falantes.
 
 ### T00 · Sincronização ao vivo
 
-Executar roblox/tests/dev.test.ps1 para simular abertura, reuso e conflito com outro projeto. O build inclui esse teste. Com a Arena conectada, executar roblox/dev.ps1 -Check. Abrir o atalho de novo deve manter uma única janela da Arena e um único servidor. Em edição, alterar temporariamente o texto de largada em roblox/src/client/CombatHud.luau, pressionar F5, conferir o novo texto, parar com Shift+F5 e restaurar o original. O segundo F5 deve mostrar o original sem gerar outro lugar nem fechar o editor. Conferir o diff do arquivo.
+Executar roblox/tests/dev.test.ps1 para simular abertura, reuso e conflito com outro projeto. O build inclui esse teste. Com a Arena conectada, executar roblox/dev.ps1 -Check. Abrir o atalho de novo deve manter uma única janela da Arena e um único servidor. Em edição, alterar temporariamente o texto de largada em roblox/src/client/CombatHud.luau, pressionar F5 e 1, conferir o novo texto, parar com Shift+F5 e restaurar o original. O segundo F5 seguido de 1 deve mostrar o original sem gerar outro lugar nem fechar o editor. Conferir o diff do arquivo.

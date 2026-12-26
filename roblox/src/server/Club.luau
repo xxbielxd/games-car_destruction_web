@@ -1,0 +1,281 @@
+local storage=game:GetService("ReplicatedStorage")
+local studio=game:GetService("RunService"):IsStudio()
+local h=require(storage.Shared.Harbor)
+local Lineup=require(script.Parent.Lineup)
+local promenade=require(script.Parent.Promenade)
+local Pool=require(script.Parent.MotorPool)
+local pilot=require(script.Parent.Pilot)
+local vehicle=require(script.Parent.Vehicle)
+local Club={}
+Club.__index=Club
+
+local function alive(d)
+    return d and d.root and d.root.Parent and d.hum and d.hum.Health>0
+end
+
+local function park(d)
+    local car=d.car
+    d.cafe=nil
+    car:RemoveTag("ArenaCar")
+    car.Anchored,car.CanCollide,car.RoofCollider.CanCollide=true,false,false
+    car.AssemblyLinearVelocity,car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+    car.CFrame=CFrame.new(h.origin,-45,0)
+    for _,key in {"Bots","Ready","LocalDrive","Slot","Versus","Phase","Impact","Winner","Watching",
+        "Rolling","Test","Result","PushLoad","Duel","Reason","LocalPush","Lap","Bay"} do
+        car:SetAttribute(key,nil)
+    end
+    vehicle.repair(car)
+    car.RoofCollider.CanCollide=false
+    car:SetAttribute("Life",200)
+    car:SetAttribute("SessionId",(car:GetAttribute("SessionId") or 0)+1)
+end
+
+local function onFoot(d,position)
+    park(d)
+    if alive(d) then
+        local root=d.root
+        local spot=(d.player.UserId%5-2)*3
+        root.CFrame=position or CFrame.new(h.origin+spot,4,24)
+        root.AssemblyLinearVelocity,root.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+        d.hum.Sit,d.hum.AutoRotate=false,true
+        root.Anchored=false
+        d.player.ReplicationFocus=nil
+        d.mode="Walk"
+    else
+        d.mode="Loading"
+    end
+    d.car:SetAttribute("Hub",d.mode)
+end
+
+local function stow(d)
+    local hum=d.hum
+    d.cafe=nil
+    if hum.SeatPart then
+        local joint=hum.SeatPart:FindFirstChild("SeatWeld")
+        if joint and joint.Part1 and joint.Part1:IsDescendantOf(d.root.Parent) then joint:Destroy() end
+    end
+    hum.Sit=false
+    d.root.Anchored=true
+    d.root.CFrame=CFrame.new(h.origin,-37,0)
+end
+
+function Club.new(room,drivers)
+    local self=setmetatable({room=room,drivers=drivers,people={},line=Lineup.new(),nextCheck=0},Club)
+    local remote=Instance.new("RemoteEvent")
+    remote.Name,remote.Parent="Club",storage
+    self.remote=remote
+    local function action(p,key,index) self:action(p,key,index) end
+    local board,prompt=promenade(action)
+    self.board=board
+    self.pool=Pool.new(prompt,action)
+    room.onComplete=function() self:finish() end
+    remote.OnServerEvent:Connect(function(p,key,arg)
+        if type(key)=="string" and #key<=12 and (arg==nil or
+            (type(arg)=="number" and arg==arg and math.abs(arg)<1e15)) then
+            self:action(p,key,arg)
+        end
+    end)
+    return self
+end
+
+function Club:refresh()
+    local count,public=0,0
+    for id,d in self.people do
+        local e=self.line.entries[id]
+        if e and e.kind=="Public" then public+=1 end
+        if d.mode~="Match" then count+=1 end
+        local p=d.player
+        local other=e and self.people[e.other]
+        p:SetAttribute("Queue",e and e.kind)
+        p:SetAttribute("Partner",other and other.player.Name)
+        p:SetAttribute("Offer",e and e.token)
+        p:SetAttribute("AtClub",d.mode=="Walk")
+    end
+    local occupied=#self.room.roster>0
+    local lead=self.room.roster[1]
+    local watch=occupied and lead.car:GetAttribute("Phase")=="live"
+    self.remote:SetAttribute("Count",count)
+    self.remote:SetAttribute("Public",public)
+    self.remote:SetAttribute("Busy",occupied)
+    self.remote:SetAttribute("Watch",watch)
+    local label=if occupied then "EM DISPUTA" else "LIVRE"
+    self.board.Text=string.format("PÁTIO  07    /    %s     •     FILA  %d",label,public)
+end
+
+function Club:finish()
+    self.room:clear()
+    for player in self.drivers do
+        self.drivers[player]=nil
+        local d=self.people[player.UserId]
+        if d then onFoot(d) end
+    end
+    self:refresh()
+end
+
+function Club:withdraw(d)
+    self.line:cancel(d.player.UserId)
+    self.pool:release(d)
+    local active=self.drivers[d.player]
+    if active then
+        self.drivers[d.player]=nil
+        self.room:leave(active,time())
+    end
+end
+
+function Club:join(player)
+    player.CameraMaxZoomDistance=36
+    player.CameraMinZoomDistance=16
+    local car=vehicle.create("Car_"..player.UserId)
+    local d={player=player,mode="Loading",car=car,lastAction=-2,lastOffer=-15}
+    self.people[player.UserId]=d
+    onFoot(d)
+    self:refresh()
+    local function load()
+        if self.people[player.UserId]~=d then return end
+        pilot(player,CFrame.new(h.origin,4,24))
+    end
+    player.CharacterAdded:Connect(function(character)
+        local hum=character:WaitForChild("Humanoid",10)
+        local root=character:WaitForChild("HumanoidRootPart",10)
+        if self.people[player.UserId]~=d or player.Character~=character then return end
+        if not hum or not root then task.delay(3,load) return end
+        d.root,d.hum=root,hum
+        hum.Died:Once(function()
+            if self.people[player.UserId]~=d or d.root~=root then return end
+            self:withdraw(d)
+            d.root,d.hum=nil,nil
+            onFoot(d)
+            self:refresh()
+            task.delay(2,load)
+        end)
+        onFoot(d)
+        self:refresh()
+        local data=player:GetJoinData().LaunchData
+        local host=type(data)=="string" and tonumber(data:match("^Cais07:(%d+)$"))
+        local owner=host and self.people[host]
+        if owner and owner~=d and owner.player:GetAttribute("Queue")=="Host" then
+            self.remote:FireClient(owner.player,player.Name.." chegou. Escolha o piloto na sala.")
+            self.remote:FireClient(player,"Aguarde o convite de "..owner.player.Name)
+        end
+    end)
+    task.spawn(load)
+end
+
+function Club:leave(player)
+    local d=self.people[player.UserId]
+    if not d then return end
+    self:withdraw(d)
+    self.people[player.UserId]=nil
+    if player.Character then player.Character:Destroy() end
+    d.car:Destroy()
+    self:refresh()
+end
+
+function Club:admit(d)
+    stow(d)
+    d.player.ReplicationFocus=d.car
+    d.mode="Match"
+    self.drivers[d.player]=self.room:join(d.car)
+    d.car:SetAttribute("Hub","Match")
+end
+
+function Club:dispatch()
+    if #self.room.roster>0 then return end
+    local group=self.line:take()
+    if not group then return end
+    for _,id in group do
+        local d=self.people[id]
+        if not alive(d) or d.mode~="Walk" then self:refresh() return end
+    end
+    for _,id in group do self:admit(self.people[id]) end
+    if #group==2 then
+        local lead=self.room.roster[1]
+        self.room.duel:input(lead,time(),lead.car:GetAttribute("SessionId"),0,0,false,"start")
+    end
+    self:refresh()
+end
+
+function Club:action(p,key,arg)
+    local id,now=p.UserId,time()
+    local d=self.people[id]
+    if not alive(d) or now-d.lastAction<0.18 then return end
+    d.lastAction=now
+    local function tell(message) self.remote:FireClient(p,message) end
+    if key=="Back" and d.mode=="Match" then
+        self:withdraw(d)
+        onFoot(d)
+    elseif key=="Back" and d.mode=="Drive" then
+        self.pool:transition(d,true,onFoot)
+    elseif key=="Lap" and d.mode=="Drive" and studio then
+        self.pool:lap(d,now)
+    elseif d.mode~="Walk" then return
+    elseif key=="Cafe" then
+        if d.hum.Sit then tell("Use Espaço para levantar") return end
+        local best,dist=nil,math.huge
+        for _,seat in game:GetService("CollectionService"):GetTagged("CafeSeat") do
+            local distance=(seat.Position-d.root.Position).Magnitude
+            if not seat.Occupant and distance<dist then best,dist=seat,distance end
+        end
+        if not best then tell("Escolha outra mesa no café") return end
+        d.cafe,d.untilSeat=best,now+8
+        d.hum:MoveTo(best.Position-Vector3.xAxis*3.65)
+        return
+    elseif key=="Cancel" then
+        local e=self.line.entries[id]
+        if e and e.kind=="Offered" and e.token~=arg then return end
+        if e and e.other and self.people[e.other] then
+            self.remote:FireClient(self.people[e.other].player,"Convite ou dupla encerrada")
+        end
+        self.line:cancel(id)
+    elseif key=="Invite" then
+        local other=self.people[arg]
+        if now-d.lastOffer<4 then tell("Aguarde antes de convidar de novo") return end
+        if not alive(other) or other.mode~="Walk" or not self.line:invite(id,arg,now) then
+            tell("Piloto indisponível") return
+        end
+        d.lastOffer=now
+    elseif key=="Accept" then
+        if not self.line:accept(id,arg,now) then tell("Convite expirado") end
+    elseif self.line.entries[id] then
+        tell("Saia da fila ou da sala primeiro") return
+    elseif key=="Drive" then
+        if d.hum.SeatPart then tell("Levante com Espaço para dirigir") return end
+        d.cafe=nil
+        if not self.pool:enter(d,arg) then tell("Box ocupado. Experimente outra vaga.") end
+    elseif key=="Watch" then
+        local lead=self.room.roster[1]
+        if lead and lead.car:GetAttribute("Phase")=="live" then self:admit(d) else tell("Aguarde a largada") end
+    elseif not self.line:enter(id,key) then return end
+    self:refresh()
+    self:dispatch()
+end
+
+function Club:step(now,dt)
+    local tick=now>=self.nextCheck
+    for _,d in self.people do
+        if d.mode=="Drive" then
+            self.pool:step(d,now,dt)
+        elseif tick and d.mode=="Walk" and alive(d) then
+            local p=d.root.Position
+            if not h.inside(p.X-h.origin,p.Z) or p.Y< -3 then
+                onFoot(d)
+            elseif d.cafe then
+                local seat=d.cafe
+                if now>d.untilSeat or seat.Occupant or d.hum.Sit then
+                    d.cafe=nil
+                elseif (p-seat.Position).Magnitude<5.2 then
+                    d.cafe=nil
+                    seat:Sit(d.hum)
+                end
+            end
+        end
+    end
+    if tick then
+        self.nextCheck=now+0.45
+        self.line:expire(now)
+        self:dispatch()
+        self:refresh()
+    end
+end
+
+return Club

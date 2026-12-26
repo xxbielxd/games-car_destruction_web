@@ -27,8 +27,8 @@ function Vehicle.repair(body)
     end
 end
 
-function Vehicle.color(body,blue)
-    local color = if blue then rgb(18,145,255) else paint
+function Vehicle.color(body,blue,override)
+    local color = override or (if blue then rgb(18,145,255) else paint)
     for _,part in body:GetDescendants() do
         if part:GetAttribute("Paint") then part.Color = color end
     end
@@ -44,13 +44,14 @@ function Vehicle.health(body,stats)
     end
 end
 
-function Vehicle.create(name, color)
+function Vehicle.create(name, color, display)
     local body = Instance.new("Part")
     body.Name = name
     body.Size = v(6.6, 2.4, 11)
     body.Transparency = 1
     body.CustomPhysicalProperties = PhysicalProperties.new(1, 0, 0, 100, 100)
-    body.CFrame = CFrame.new(0, 1.24, 120)
+    -- WeldConstraint offsets are captured while the shell is assembled.
+    body.CFrame = display or CFrame.new(0, 1.24, 120)
 
     local shell = pivot(body,"Suspension")
     local axles = pivot(body,"Axles")
@@ -88,6 +89,12 @@ function Vehicle.create(name, color)
     roof.Parent = body
     local joint = Instance.new("WeldConstraint")
     joint.Part0, joint.Part1, joint.Parent = body, roof, roof
+    if display then
+        body.Anchored = true
+        body.CanCollide,roof.CanCollide = true,true
+        body.Parent = workspace.Cais07
+        return body
+    end
     body.Parent = workspace
     body:AddTag("ArenaCar")
     body:SetNetworkOwner(nil)

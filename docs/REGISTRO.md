@@ -7,6 +7,9 @@
 | [README](../README.md) e [AGENTS](../AGENTS.md) | Entrada do projeto e instruções para a próxima conversa |
 | [Plano](../PLANO.md) | Experiência do jogador, regras, escopo e caminhos futuros |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
+| [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
+| [Promenade](../roblox/src/server/Promenade.luau) e [MotorPool](../roblox/src/server/MotorPool.luau) | Praça, café, oficina, reserva dos carros, portas e volta livre |
+| [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
 | [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
@@ -287,3 +290,11 @@ O jogador pediu uma área social a pé e formação de partidas antes de conclui
 ### 2026-12-26 · P4-05 e P4-06 · D40 · Regras do cais
 
 Lineup ordena os grupos pela hora em que ficam completos. Cada oferta tem um número próprio para uma resposta antiga não dar consentimento a outro convite. Harbor separa os limites da praça e do circuito e define três largadas. As suítes lineup.test e harbor.test cobrem 100 inscrições com desistências, expiração em 30 s, recusa, autorização, distância e freio por ausência de comando. Essa camada é isolada. A integração com o Studio vem a seguir. Referência Git por P4-06.
+
+### 2026-12-26 · P4-05 e P4-06 · D41 · Do cais ao combate
+
+A entrada da Arena padrão passa por Club e ClubView. O jogador começa a pé no Promenade, pode aguardar um duelo enquanto conversa e usa MotorPool para testar o chassi arcade fora da praça. O servidor reserva três boxes, decide quem entra na única ArenaRoom e reaproveita o carro pessoal. Driver mantém a autoridade da pista e o diagnóstico Arena-T06 continua separado. Na Arena padrão, o retorno após o placar passa a ser ao cais. O seletor nativo de convites só abre sob comando do jogador fora do Studio e com verificação de disponibilidade. O identificador de chegada serve de aviso ao anfitrião. O aceite local ainda é necessário.
+
+No primeiro F5, falhas HTTP 403 ao carregar malhas e animações deixaram o avatar invisível. Pilot, Stride e PilotMotion passaram a construir e animar um piloto próprio sem baixar a aparência da conta. A primeira versão da oficina perdeu as peças soldadas dos carros ao deslocar o chassi já montado. Vehicle agora monta cada exposição na posição final. Repeti a cena e confirmei os três carros com rodas e teto, a porta em movimento e a volta da câmera ao sair. MotorPool verifica no Studio as oito peças das rodas e o colisor do teto.
+
+T16 em F5 na Arena sincronizada mostrou caminhada e pose sentada com 6, fila em 1 com 2 e retorno a zero ao sair da fila. O piloto sentado entrou em Solo e voltou com Backspace. Em 4, T mostrou T16 OK com 75,9 studs. E devolveu à oficina. Em 1 e Shift+Y, vitória com 174 de vida e dois abates, placar e retorno automático ao cais. Toques curtos de Espaço não levantaram o piloto de forma confiável. O controle da tela foi interrompido por Esc antes de repetir a curva e abrir F7. Faltam esses passos e o teste do convite entre clientes conforme o [roteiro](TESTES.md). Sem publicação ou convite externo. Referência Git por P4-05.

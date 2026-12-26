@@ -25,4 +25,8 @@ function H.near(x,y,z,tx,tz)
     return y>-2 and y<10 and (tx-x)^2+(tz-z)^2<=12^2
 end
 
+function H.lap(t)
+    return if t<1.6 then 1 else 0,0,t>=1.6
+end
+
 return H

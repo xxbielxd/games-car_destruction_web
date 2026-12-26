@@ -75,6 +75,7 @@ end
 local status = label(0.5,-116,300,32,15,orange)
 local observer = run:IsStudio() and storage:FindFirstChild("ArenaT06")
 local testInput = if observer then require(observer)(car,remote,gui) else nil
+local club=if not rayStep and storage:FindFirstChild("Club") then require(script.Parent:WaitForChild("ClubView"))(car,gui) else nil
 local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
@@ -91,6 +92,7 @@ local tests = {T=true, B=true, G=true, E=true, F=true, V=true, H=true, P=true, Q
 local probeKey = require(shared:WaitForChild("ProbeKey"))
 input.InputBegan:Connect(function(event, used)
     if used then return end
+    if club and club.command(event.KeyCode) then return end
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
     local slot = car:GetAttribute("Slot")
@@ -169,7 +171,7 @@ end
 local timer, wheel = 0, 0
 local lastGas, lastSteer, lastBrake
 local cameraY,previousSubject,transition
-car:GetAttributeChangedSignal("SessionId"):Connect(function()
+local function resetSession()
     table.clear(held)
     table.clear(taps)
     pending,trial,trialResult,waitPush = nil,nil,nil,false
@@ -182,8 +184,17 @@ car:GetAttributeChangedSignal("SessionId"):Connect(function()
     if feedback then feedback.reset() end
     if marks then marks(true) end
     if resetMotion then resetMotion(car) end
-end)
+    faded=fadeWalls(faded,{},workspace:FindFirstChild("Circuito"))
+end
+car:GetAttributeChangedSignal("SessionId"):Connect(resetSession)
+if club then
+    car:GetAttributeChangedSignal("Hub"):Connect(function()
+        resetSession()
+        if car:GetAttribute("Hub")~="Match" then showItems(car) end
+    end)
+end
 run.PreSimulation:Connect(function(dt)
+    if club and car:GetAttribute("Hub")~="Drive" and car:GetAttribute("Hub")~="Match" then return end
     if car:GetAttribute("Slot") == 0 then return end
     local gas = axis(key.W, key.S)
     local steer = axis(key.D, key.A)
@@ -307,6 +318,11 @@ local function subject()
 end
 
 run.RenderStepped:Connect(function(dt)
+    if club and club.step(camera) then
+        marks(false)
+        feedback.step(dt,false,0,car)
+        return
+    end
     local focus = subject()
     if showItems then showItems(focus) end
     if focus ~= previousSubject then
