@@ -124,3 +124,9 @@ Após jogar com dois bots, o jogador pediu peso nas colisões, arrasto, capotame
 Contact.luau fornece a normal. Battle.luau calcula a velocidade do centro de massa e estima o ponto atingido pela sobreposição na tangente. O servidor calcula a resposta uma vez por contato com dano. O dono da física aplica apenas a parcela de velocidade que falta para separar os carros. Startup.client.luau recebe a resposta no solo e Driver.server.luau limpa o estado ao reiniciar. shared/Impact.luau e Simulate.luau misturam giro e aderência temporários à direção por até 0,74 s. Manter o treino fixo como referência de dano.
 
 Suítes Luau, incluindo tests/impact.test.luau a 30, 60 e 120 Hz, e ambos os builds passaram. Studio solo com Enter, sem acelerar, marcou 40 studs/s após as batidas e vidas 188/173/179. A barreira atrás do carro encobriu a câmera. M e B deram IMPACTO OK a 95 studs/s com vidas 190/170. T10 parcial. Corrigir a visibilidade, repetir T02 e comparar porta e quinas em movimento.
+
+### 2026-12-26 · P3.1-01 · D18 · Visibilidade junto à parede
+
+O recuo colocou a câmera atrás da barreira. Em roblox/src/client, Startup.client.luau consulta obstáculos na linha de visão e FadeWalls.luau altera somente a transparência local das barreiras que encobrem o carro. Preserva colisões e restaura a aparência após sair. roblox/tests/walls.test.luau cobre filtragem, repetição e restauração. Todas as suítes e os dois builds passaram.
+
+No Studio, Enter sem acelerar levou o carro à parede, visível através dela com vidas 181/172/171. M e U confirmaram T02 automático OK, X 17,8 e Z 94,6. M restaurou a arena com 200 por carro. T10 ainda requer comparar em movimento o centro da porta e as duas quinas a velocidades diferentes antes de ajustar o arrasto em P3.1-02.

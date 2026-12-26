@@ -61,3 +61,5 @@ Executar em solo com dois bots e repetir com dois clientes em P3-03. Registrar v
 | T13 | Comparar raspão, impacto forte, subida sobre rival e queda de teto. Testar R e aguardar recuperação automática em outra tentativa. | Raspão não lança o carro. Câmera mantém horizonte, queda cobra no máximo uma vez e recuperação preserva vida. Bot volta a perseguir. |
 | T14 | Repetir golpes na mesma quina, comparar lado oposto e reiniciar com N. | Só a região atingida piora, peças soltas não bloqueiam a pista e N restaura tudo. |
 | T15 | Raspar, bater forte e eliminar. Repetir cinco rodadas e observar objetos e tempo de quadro. | Efeitos proporcionais, uma explosão por eliminação, sem acúmulo de sons ou detritos. |
+
+Em T10, iniciar com Enter sem acelerar. Quando os bots empurrarem o carro até a barreira traseira, conferir se o carro permanece visível e se a parede volta a ficar opaca ao sair.

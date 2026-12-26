@@ -32,3 +32,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P3-01 · Arena solo com dois bots por padrão. W ou Enter inicia, N reinicia e M alterna o treino fixo. Ver D15 e os testes pendentes em [Registro](docs/REGISTRO.md).
 - 2026-12-26 · D16 · Seguir P3.1 e P3.2 antes de P3-02. Conferir [plano](PLANO.md) e T10–T15 no [roteiro](docs/TESTES.md).
 - 2026-12-26 · P3.1-01 · D17 no registro. Impact.luau e Simulate.luau controlam o recuo e giro na arena. Usar o modo com bots para T10.
+- 2026-12-26 · P3.1-01 · D18 no registro. FadeWalls.luau mantém o carro visível após recuo contra a barreira.

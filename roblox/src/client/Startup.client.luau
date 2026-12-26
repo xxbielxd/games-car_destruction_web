@@ -23,6 +23,8 @@ else
     end)
 end
 local marks = if not rayStep then require(script.Parent:WaitForChild("SkidMarks"))(car) else nil
+local fadeWalls = require(script.Parent:WaitForChild("FadeWalls"))
+local faded = {}
 local camera = workspace.CurrentCamera
 local gui = Instance.new("ScreenGui")
 gui.Name = "Cockpit"
@@ -228,6 +230,12 @@ run.RenderStepped:Connect(function(dt)
     camera.CameraType = Enum.CameraType.Scriptable
     camera.CFrame = CFrame.lookAt(eye, aim)
     camera.Focus = CFrame.new(center)
+    if not rayStep then
+        local rear = car.Position - heading * 5
+        local side = car.CFrame.RightVector * 3
+        local blockers = camera:GetPartsObscuringTarget({center, car.Position, rear + side, rear - side}, {car})
+        faded = fadeWalls(faded, blockers, workspace:FindFirstChild("Circuito"))
+    end
     speed.Text = string.format("%03d   STUDS/S", math.round(car.AssemblyLinearVelocity.Magnitude))
     local velocity = car.AssemblyLinearVelocity
     local sliding = marks ~= nil and car.Position.Y < 1.5 and drive.sliding(
