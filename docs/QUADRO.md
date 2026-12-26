@@ -1,8 +1,8 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P3-01 disponível para jogar. Colher feedback sobre a dificuldade e validar o fim de partida em P3-02.
+**Última atualização em 26/12/2026.** Próxima entrega jogável em P3.1-01. Validar o peso da batida antes do arrasto.
 
-Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
+Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
 ## P0 · Preparar o ambiente
 
@@ -26,20 +26,35 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P3 · Partida completa após P2
 
 - [x] P3-01 · Criar dois bots usando os comandos do jogador e rotina de recuperação. T04 e T05.
+
+### P3.1 · Física de combate após P3-01
+
+- [ ] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10.
+- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Adaptar bots. T11.
+- [ ] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
+- [ ] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
+
+### P3.2 · Destruição após P3.1
+
+- [ ] P3.2-01 · Acumular amassados por zona e soltar peças sem alterar o chassi. T14.
+- [ ] P3.2-02 · Som, tremor, faíscas, fumaça e destruição única com limpeza. T08 e T15.
+
+### Retomar a rodada após P3.2
+
 - [ ] P3-02 · Implementar fases da rodada, empate, espectador, placar e revanche. T05.
 - [ ] P3-03 · Testar dois clientes, autoridade do servidor, saída e entrada tardia. T06.
 
 ## P4 · Fechamento do piloto após P3
 
 - [ ] P4-01 · Montar pátio, rampa, obstáculos, nitro e blindagem. T02 e T07.
-- [ ] P4-02 · Adicionar som, poeira, fumaça, peças e explosões com limpeza. T04 e T08.
+- [ ] P4-02 · Adicionar poeira, aviso de vida baixa e conferir efeitos de P3.2 nos dois clientes. T04 e T08.
 - [ ] P4-03 · Entregar garagem, cores, estatísticas e Primeiro Abate. T08.
-- [ ] P4-04 · Executar T00 a T09, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
+- [ ] P4-04 · Executar T00 a T09 e T10 a T15, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 
 ## Depois do piloto · propostas sem data
 
 - [ ] E-01 · Medir capacidade em grupos crescentes até a meta de 12–20, registrar limites e avaliar dispositivos móveis.
 - [ ] E-02 · Prototipar derby por pontos, equipes, sumô e ondas, um por vez.
-- [ ] E-03 · Avaliar deformação, novas arenas, clima, trilha, controle de volume e gamepad.
+- [ ] E-03 · Avaliar deformação livre e danos mecânicos, novas arenas, clima, trilha, controle de volume e gamepad.
 - [ ] E-04 · Definir persistência, veículos, progressão e ranking com recuperação em falhas.
 - [ ] E-05 · Avaliar cosméticos e passe sem vantagens competitivas após validar a diversão.

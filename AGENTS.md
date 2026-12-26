@@ -30,3 +30,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P2-01 · Combat.luau contém as regras de vida e dano. Manter uma janela do Studio para o teste atual, fechar sessões de teste anteriores ao trocar de versão e preservar edições.
 - 2026-12-26 · P2-02 e P2-03 · Treino solo validado. B executa investida, R reposiciona e N renova o treino. Repetir T04 em P3 com bots.
 - 2026-12-26 · P3-01 · Arena solo com dois bots por padrão. W ou Enter inicia, N reinicia e M alterna o treino fixo. Ver D15 e os testes pendentes em [Registro](docs/REGISTRO.md).
+- 2026-12-26 · D16 · Seguir P3.1 e P3.2 antes de P3-02. Conferir [plano](PLANO.md) e T10–T15 no [roteiro](docs/TESTES.md).

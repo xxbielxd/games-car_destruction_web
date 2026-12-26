@@ -114,3 +114,7 @@ D15 · O modo padrão agora coloca o jogador contra dois rivais que também pode
 - Após o ajuste, as vidas de jogador, azul e vermelho passaram de 181/135/169 para 181/69/120. Os bots podem duelar por algum tempo enquanto o jogador fica parado. Avaliar a frequência com o jogador dirigindo.
 - N restaurou os três carros com 200 de vida. M e B repetiram o ensaio contra o alvo fixo a 96 studs/s com vidas 190/170. M retornou à arena com três carros aguardando a largada.
 - Suítes Luau e builds padrão e Raycer passaram. Ainda falta observar a recuperação junto à parede no Studio e jogar até o fim para validar eliminações, crédito e resultado em P3-02.
+
+### 2026-12-26 · D16 · Ordem do piloto
+
+Após jogar com dois bots, o jogador pediu peso nas colisões, arrasto, capotamento e amassados. PLANO.md antecipa física e destruição localizada para P3.1 e P3.2. docs/QUADRO.md preserva os IDs da rodada e multiplayer. docs/TESTES.md acrescenta T10–T15. Começar pelo T10 no modo padrão. Rever o equilíbrio com o jogador antes de aumentar a complexidade.

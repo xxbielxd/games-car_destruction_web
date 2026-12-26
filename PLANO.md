@@ -19,7 +19,9 @@ Vence o último carro com vida. Se for eliminado, você acompanha os sobrevivent
 | Combate | Vida, dano por direção e velocidade, colisão entre quaisquer carros, destruição e atribuição de abate. | P2 |
 | Oponentes | Um jogador contra dois bots ou dois jogadores locais em clientes separados. Bots procuram flancos, erram ocasionalmente e dão ré se ficarem presos. | P3 |
 | Rodada | Último sobrevivente, cronômetro, placar, modo espectador e revanche. | P3 |
-| Impacto visual e sonoro | Poeira ao derrapar, batida proporcional ao impacto, fumaça, peças soltas, explosão única e aviso de vida baixa. | P4 |
+| Física de combate | Deslocamento, giro, arrasto, disputa, prensagem e capotamento recuperável. | P3.1 |
+| Destruição localizada | Amassados por região, peças e sinais visuais e sonoros de impacto. | P3.2 |
+| Acabamento | Poeira ao derrapar, ajuste dos efeitos em dois clientes e aviso de vida baixa. | P4 |
 | Recursos | Shift usa nitro com carga limitada. Um coletável recupera carga e outro concede blindagem temporária. Indicadores de carga e duração. | P4 |
 | Garagem e progresso | Três cores, prévia do carro, estatísticas da sessão e conquista Primeiro Abate. | P4 |
 
@@ -53,6 +55,23 @@ Começar com chassi simples, rodas visuais e forças controladas. Medir acelera�
 
 O cliente envia intenção de direção e ações. O servidor valida motorista, limites, frequência e fase da partida. Vida, abates, itens e vitória são calculados pelo servidor. Cada rodada recebe um identificador para descartar eventos atrasados. O cliente exibe o estado confirmado. Manter diagnóstico de velocidade, contato, dano e ID da rodada apenas em desenvolvimento.
 
+## Combate antes de placar e multiplayer
+
+Depois dos dois bots, validar P3.1 e P3.2 em solo antes de retomar P3-02 e P3-03. A direção arcade aprovada continua sendo a referência fora das colisões. A meta é conseguir tirar um rival da trajetória pela escolha do ponto de ataque e ainda ter como escapar quando se é atingido.
+
+### P3.1 · Física de combate
+
+1. **Batida.** Comparar velocidade de aproximação, direção e região atingida. Uma frontal reduz o avanço de ambos, uma traseira impulsiona para a frente, uma lateral desloca e uma pancada na quina provoca giro. Raspões devem permitir continuar a manobra. Recuperar aderência progressivamente.
+2. **Arrasto.** Manter o acelerador contra a porta do rival deve empurrá-lo. Lado a lado, disputar espaço sem colar os veículos. Peso, tração, potência, freio de mão e rodas apoiadas determinam quem cede. Dar ré, virar ou soltar o acelerador permite romper o contato. Ensinar os bots a sustentar uma investida e escapar de bloqueios.
+3. **Prensagem.** Separar o dano único da pancada de eventual dano periódico limitado pelo servidor. Exigir esforço sustentado contra uma barreira, avisar a vítima e interromper ao aliviar a pressão. Encostar parado não causa dano.
+4. **Capotamento.** Escalonar balanço, duas rodas no ar, subida sobre outro carro e tombamento por impacto extremo ou obstáculo. Testar dano de aterrissagem sem cobrança repetida, câmera estável e recuperação manual ou automática sem curar nem conceder vantagem. Validar também nos bots.
+
+### P3.2 · Destruição visual e som
+
+Usar dez regiões independentes na carroceria visual, três na frente, duas de cada lado e três atrás. Progredir de intacta para marcada, amassada e quebrada por dano local. Começar por painéis e para-choques, depois capô, portas, faróis e vidros. Manter o chassi físico previsível. O servidor confirma região e estágio, o cliente apresenta as mudanças. Reservar deformação livre da malha e penalidades mecânicas para experimentos posteriores.
+
+Combinar som de metal, pneus arrastando, faíscas, fragmentos, fumaça e um tremor curto proporcional à batida. Manter a pista legível. Uma eliminação gera uma única destruição final. Limitar detritos e remover efeitos ao reiniciar. Medir desempenho antes de ampliar o número de carros.
+
 ## Depois do piloto
 
 A meta de **12 a 20 participantes** depende de medições com grupos crescentes. Dois clientes locais servem para verificar consistência. A capacidade precisa de testes em condições reais antes de anunciar esse limite.
@@ -60,7 +79,7 @@ A meta de **12 a 20 participantes** depende de medições com grupos crescentes.
 | Expansão | Experimento |
 |---|---|
 | Modos | Derby por abates com renascimento, equipes, sumô em plataforma e sobrevivência por ondas de bots. Testar um por vez com a mesma base de carros. |
-| Destruição | Painéis amassados por estágios, portas e rodas desprendíveis, obstáculos móveis e armadilhas sinalizadas. Medir custo e manter o carro controlável. |
+| Destruição | Avaliar EditableMesh, dano mecânico progressivo em motor, rodas, pneus, suspensão, direção e radiador, obstáculos móveis e armadilhas sinalizadas. Medir custo e manter o carro controlável. |
 | Progressão | Garagem persistente, novos veículos, melhorias com vantagens e custos equivalentes, níveis, ranking e conquistas. Testar falhas de salvamento antes de liberar. |
 | Apresentação | Clima dinâmico, trilha adaptativa original, volume, novas arenas, controles de toque e gamepad. |
 | Receita opcional | Pinturas, rodas, efeitos de nitro e destruição, garagem VIP cosmética e passe de temporada. Sem vender dano, vida ou vantagem competitiva. |

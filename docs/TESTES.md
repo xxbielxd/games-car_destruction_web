@@ -48,3 +48,16 @@ Abra Arena.rbxlx em Test solo. Pressione M, aguarde um segundo e use N e aguarde
 ### T04 e T05 · Combate solo
 
 Na abertura, verificar três vidas em 200 e ausência de ataques até a largada. Pressionar Enter e observar os bots sem mover o jogador. Conferir aproximação, separação após cada batida, nova investida e mensagem de dano entre AZUL e VERMELHO. Alternar M para o treino e voltar após um segundo. Confirmar remoção dos carros anteriores. Reiniciar com N durante a disputa e verificar vidas, posições, contador e espera. No teste manual, mover-se entre os cones e encurralar um adversário para avaliar sua saída em ré. Cronômetro e espectador ficam em P3-02.
+
+## Combate e destruição · Arena padrão
+
+Executar em solo com dois bots e repetir com dois clientes em P3-03. Registrar velocidade, posição atingida, reação, vida e recuperação. Repetir os cálculos isolados a 30, 60 e 120 Hz.
+
+| ID | Ensaio | Aceite |
+|---|---|---|
+| T10 | Comparar batidas lentas e rápidas no centro da frente, traseira, porta e duas quinas opostas. Repetir T02 e T04. | Maior aproximação produz mais deslocamento até o limite. Quinas geram giros opostos. Centro desloca com pouco giro. A direção volta, sem dano repetido. |
+| T11 | Acelerar contra uma porta e depois disputar lado a lado. Alternar freio, ré e esterço, inclusive contra bot. | O alvo desliza enquanto há esforço, consegue escapar e nenhum carro fica preso ao outro. |
+| T12 | Encostar parado, prensar na parede por vários segundos, aliviar e retomar. | Só a pressão sustentada ativa aviso e dano adicional limitado. Soltar encerra a cobrança. |
+| T13 | Comparar raspão, impacto forte, subida sobre rival e queda de teto. Testar R e aguardar recuperação automática em outra tentativa. | Raspão não lança o carro. Câmera mantém horizonte, queda cobra no máximo uma vez e recuperação preserva vida. Bot volta a perseguir. |
+| T14 | Repetir golpes na mesma quina, comparar lado oposto e reiniciar com N. | Só a região atingida piora, peças soltas não bloqueiam a pista e N restaura tudo. |
+| T15 | Raspar, bater forte e eliminar. Repetir cinco rodadas e observar objetos e tempo de quadro. | Efeitos proporcionais, uma explosão por eliminação, sem acúmulo de sons ou detritos. |
