@@ -53,3 +53,18 @@ end
 local targetA = impact.response(60,-23,0.25,0,0.7)
 local targetB = impact.response(60,23,0.75,0.7,0.7)
 assert(math.abs(3 * (targetA + 23) - (targetB - 23)) < 1e-6)
+
+for _, hz in {30,60,120} do
+    local peak, elapsed, rebound = 0, 0, false
+    for frame=0,hz do
+        local t = frame/hz
+        local pulse = impact.pulse(t)
+        if frame == 0 or frame == hz then assert(pulse == 0) end
+        if pulse > peak then peak,elapsed = pulse,t end
+        if pulse < -0.08 then rebound = true end
+    end
+    assert(peak > 0.95 and peak < 1.05 and elapsed >= 0.06 and elapsed < 0.12 and rebound)
+end
+assert(impact.tilt(20,0.15) == 0 and impact.tilt(40,0) == 0)
+assert(impact.tilt(32,0.15) < impact.tilt(41,0.15) and impact.tilt(41,0.15) > 0.2)
+assert(impact.tilt(42,1) == 0)

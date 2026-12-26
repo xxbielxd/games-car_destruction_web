@@ -31,3 +31,27 @@ Com menos de 10 studs/s de aproximação o custo é zero. Nos demais casos o dan
 ### Como plugar um upgrade depois
 
 Hoje jogador, bots e alvo usam `combat.car()`. Para um veículo melhorado, a garagem no servidor poderá passar `combat.car({front = 4, rear = 6, side = 2})` na criação e em cada reinício em Battle ou Training. O construtor valida `1 ≤ side < front < rear`, exige números finitos e congela uma cópia. Os dois lados compartilham a mesma resistência. O cliente recebe o resultado no painel. Não existe comando remoto de compra ou edição. Salvar perfis e equipar peças faz parte da progressão futura. A blindagem temporária de P4 é outro recurso.
+
+## Como dar peso ao impacto
+
+O estudo [Homogenization of Vehicle Fleet Frontal Crash Pulses](https://pmc.ncbi.nlm.nih.gov/articles/PMC3503406/) encontrou durações médias de 91,3 a 105,7 ms para três classes de automóveis em testes frontais a 56 km/h contra barreira rígida. O pulso medido é a desaceleração do veículo. Uma batida entre carros móveis e o balanço posterior da suspensão são fenômenos diferentes. Aproveitamos a escala de tempo para iniciar a reação visual rapidamente.
+
+Em [BodyMotion](../roblox/src/client/BodyMotion.luau), a carroceria abaixa e inclina na direção atingida. O primeiro pico chega perto de 76 ms, seguido por uma oscilação menor. Em 0,85 s o deslocamento visual volta a zero. [Vehicle](../roblox/src/server/Vehicle.luau) separa rodas e carroceria em duas articulações sem massa. O servidor envia o evento BodyPulse quando confirma uma batida ou queda. Cada cliente anima as articulações na etapa PreSimulation, conforme a documentação de [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D). Os volumes de colisão ficam no chassi.
+
+## Quando duas rodas levantam e quando o carro vira
+
+A [NHTSA, relatório sobre resistência ao capotamento, p. 48](https://www.nhtsa.gov/sites/nhtsa.gov/files/fmvss/RolloverResistance.pdf#page=48) descreve como uma guia ou o solo macio pode frear a deriva lateral com mais força que a aderência normal dos pneus. O [estudo SAE 2000-01-1649](https://saemobilus.sae.org/papers/friction-induced-rollover-lift-off-launch-2000-01-1649) distingue perda de controle, levantamento, transição e rolagem até o repouso. O tempo até perder o apoio depende da superfície e pode exceder várias vezes o contato da batida.
+
+Na pista plana, o capotamento por pancada é uma assistência de jogo. [Rollover](../roblox/src/server/Rollover.luau) aproxima a mudança de velocidade lateral a partir da aproximação normal e da participação da massa do atacante. A direção da frente do atacante e o alinhamento lateral da vítima ponderam o resultado. A distância relativa da quina ao centro reduz o valor pelo fator `1 − 0,58 × desvio²`. Com freio de mão acionado o fator adicional é 0,74, uma aproximação de menor aderência. A conta exige o alvo perto do chão e em pé. O valor de dano fica fora desse cálculo.
+
+| Situação com massas iguais | Resposta esperada |
+|---|---|
+| Frontal alinhada, mesmo em alta | Desaceleração e balanço longitudinal |
+| Porta a 35 studs/s | Deslocamento e balanço curto |
+| Porta a 75 studs/s | Inclinação temporária das rodas, sem tomar a direção do jogador |
+| Quina a 96 studs/s, desvio de 0,7 | Mais giro horizontal, sem capotamento induzido |
+| Porta central perpendicular a 96 studs/s | Giro assistido, queda de teto e recuperação |
+
+Acima de 26 de severidade começa a inclinação visual, até 21°. A partir de 43, equivalente a 86 studs/s apenas no caso ideal com massas iguais, o servidor controla o carro inteiro. O giro dura de 0,82 a 1,08 s. A altura é estimada pelas projeções do chassi e do teto no piso. A câmera preserva o horizonte e acompanha uma parte da elevação. Uma queda custa até 6 pontos, uma única vez.
+
+R pode ser solicitado durante o giro. A recuperação espera o pouso e mais 0,26 s de acomodação. Sozinho, o carro inicia a volta cerca de 3,5 s após o início do giro. O retorno usa uma curva suave de 0,94 s com velocidades limitadas. Se um obstáculo impedir o retorno por dois intervalos, há uma correção direta de emergência dentro da pista. Rever essa exceção, a altura do piso e a projeção dos volumes ao introduzir rampas ou outro chassi.

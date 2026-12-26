@@ -1,31 +1,73 @@
-local Roll = {}
+local Roll = {threshold = 43, returnTime = 0.94}
+
 local function flat(v)
     return v * Vector3.new(1,0,1)
 end
 
--- Require the approach to be mostly across the door, not along it.
-function Roll.qualifies(speed, side, front, upright)
-    return speed >= 78 and math.abs(side) >= 0.84 and front > 0.6 and upright > 0.9
+-- Approximate lateral change in velocity. Off-centre hits spend more of
+-- their impulse on yaw. A sliding rear axle is less likely to catch.
+function Roll.severity(speed, side, front, upright, share, offset, sliding)
+    if speed <= 0 or math.abs(side) < 0.84 or front <= 0.6 or upright <= 0.9 then return 0 end
+    local lever = math.clamp(math.abs(offset or 0),0,1)
+    return speed * (share or 0.5) * math.abs(side) * front * (1 - 0.58*lever^2)
+        * (if sliding then 0.74 else 1)
 end
 
-function Roll.begin(driver, attacker, axis, speed, now)
+function Roll.qualifies(...)
+    return Roll.severity(...) >= Roll.threshold
+end
+
+function Roll.duration(severity)
+    return 1.08 - 0.26 * math.clamp((severity - Roll.threshold)/12,0,1)
+end
+
+function Roll.ease(t)
+    local u = math.clamp(t,0,1)
+    return u*u*(3 - 2*u)
+end
+
+-- Support plane for the chassis and offset roof in Vehicle.create.
+function Roll.height(right, up, look)
+    local x, y, z = math.abs(right), math.abs(up), math.abs(look)
+    local base = 3.3*x + 1.2*y + 5.5*z
+    local roof = 2.45*x + 0.65*y + 2.125*z - 1.88*up + 0.35*look
+    return math.max(base,roof)
+end
+
+local function support(frame)
+    return Roll.height(frame.RightVector.Y,frame.UpVector.Y,frame.LookVector.Y)
+end
+
+local function takeControl(driver,now)
     local car = driver.car
-    if driver.stats.life == 0 or driver.roll or now < (driver.canRoll or 0) then return end
-    local side = car.CFrame.RightVector:Dot(axis)
-    local front = attacker.car.CFrame.LookVector:Dot(axis)
-    if not Roll.qualifies(speed,side,front,car.CFrame.UpVector.Y) then return end
-    local direction = flat(axis).Unit
-    local heading = flat(car.CFrame.LookVector).Unit
-    driver.roll = {at=now, attacker=attacker, heading=heading, sign=math.sign(side)}
+    local heading = flat(car.CFrame.LookVector)
+    if heading.Magnitude < 0.1 then heading = Vector3.yAxis:Cross(car.CFrame.RightVector) end
+    local state = {at=now, heading=heading.Unit}
+    driver.roll = state
     car:SetNetworkOwner(nil)
     car:SetAttribute("Rolling",true)
     car:SetAttribute("LocalDrive",false)
+    return state
+end
+
+function Roll.begin(driver, attacker, axis, speed, now, offset)
+    local car = driver.car
+    if driver.stats.life == 0 or driver.roll or now < (driver.canRoll or 0) or car.Position.Y > 1.7 then return 0 end
+    local side = car.CFrame.RightVector:Dot(axis)
+    local front = attacker.car.CFrame.LookVector:Dot(axis)
+    local share = attacker.car.AssemblyMass / (car.AssemblyMass + attacker.car.AssemblyMass)
+    local severity = Roll.severity(speed,side,front,car.CFrame.UpVector.Y,share,offset,driver.brake)
+    if severity < Roll.threshold then return severity end
+    local state = takeControl(driver,now)
+    state.attacker, state.sign = attacker, math.sign(side)
+    state.duration = Roll.duration(severity)
+    state.base = CFrame.lookAt(Vector3.zero,state.heading)
+    local direction = flat(axis).Unit
     local velocity = flat(car.AssemblyLinearVelocity)
-    local along = velocity:Dot(direction)
-    local lateral = velocity - direction*along
-    -- A short upward impulse gives the roof room to clear the track.
-    car.AssemblyLinearVelocity = lateral*0.45 + direction*math.clamp(speed*0.26,20,28) + Vector3.yAxis*43
-    car.AssemblyAngularVelocity = heading * (math.sign(side)*7.6)
+    local lateral = velocity - direction*velocity:Dot(direction)
+    car.AssemblyLinearVelocity = lateral*0.6 + direction*math.clamp(severity*0.52,18,31)
+    car.AssemblyAngularVelocity = Vector3.zero
+    return severity
 end
 
 function Roll.land(state, stats)
@@ -41,18 +83,47 @@ function Roll.ready(age, landed, manual, upright)
     return landed and (age >= 3.5 or (age >= 0.65 and (manual or upright)))
 end
 
-local function restore(driver, now, limits)
-    local car = driver.car
-    local p = car.Position
+-- Drive the next pose with bounded velocities. Keep physical contact with
+-- the track and other cars. Ground clearance follows the current roll angle.
+local function steerPose(car, target, horizontal, lift, dt)
+    local delta = target * car.CFrame.Rotation:Inverse()
+    local axis, angle = delta:ToAxisAngle()
+    local y = support(target) + lift
+    local rise = (y-car.Position.Y)/dt + 0.5*workspace.Gravity*dt
+    car.AssemblyAngularVelocity = axis * math.min(angle/dt,7)
+    car.AssemblyLinearVelocity = horizontal + Vector3.yAxis*math.clamp(rise,-18,18)
+end
+
+local function startReturn(state,car,now,limits)
+    state.returnAt = now
+    state.from = car.CFrame.Rotation
+    state.to = CFrame.lookAt(Vector3.zero,state.heading)
+    state.origin = flat(car.Position)
     local function inside(x, bound)
         return math.clamp(x, -bound+6.6, bound-6.6)
     end
-    local position = Vector3.new(inside(p.X,limits.x),1.32,inside(p.Z,limits.z))
-    car.CFrame = CFrame.lookAt(position,position+driver.roll.heading)
+    local p = state.origin + state.to.RightVector * (state.sign or 0) * 2.5
+    state.goal = Vector3.new(inside(p.X,limits.x),0,inside(p.Z,limits.z))
+end
+
+local function rightCar(driver,state,now,dt)
+    local car = driver.car
+    local t = (now - state.returnAt + dt)/Roll.returnTime
+    local progress = Roll.ease(t)
+    local desired = state.origin:Lerp(state.goal,progress)
+    local motion = (desired-flat(car.Position))/dt
+    if motion.Magnitude > 9 then motion = motion.Unit*9 end
+    steerPose(car,state.from:Lerp(state.to,progress),motion,0.12*math.sin(math.pi*progress),dt)
+    if t < 1 then return end
+    if car.CFrame.UpVector.Y < 0.998 or car.Position.Y > 1.42 then
+        if t < 2 then return end
+        -- A pile-up prevented motion for a second full return interval.
+        car.CFrame = state.to + state.goal + Vector3.yAxis*1.24
+    end
     car.AssemblyLinearVelocity = Vector3.zero
     car.AssemblyAngularVelocity = Vector3.zero
     car:SetAttribute("Rolling",nil)
-    driver.recoveredManually = driver.roll.manual == true
+    driver.recoveredManually = state.manual == true
     driver.roll, driver.canRoll = nil, now + 1.5
     driver.wheel = 0
 end
@@ -60,34 +131,35 @@ end
 function Roll.step(driver, now, limits, dt)
     local car = driver.car
     if not car or driver.stats.life <= 0 then return 0 end
-    -- Include unplanned tip-overs caused by physical obstacles.
-    if not driver.roll and car.CFrame.UpVector.Y < 0.35 then
-        local heading = flat(car.CFrame.LookVector)
-        driver.roll = {at=now, heading=if heading.Magnitude > 0.1 then heading.Unit else -Vector3.zAxis}
-        car:SetNetworkOwner(nil)
-        car:SetAttribute("Rolling",true)
-        car:SetAttribute("LocalDrive",false)
-    end
+    if not driver.roll and car.CFrame.UpVector.Y < 0.35 then takeControl(driver,now) end
     local state = driver.roll
     if not state then return 0 end
+    dt = math.clamp(dt,1/240,1/15)
+    if state.returnAt then
+        rightCar(driver,state,now,dt)
+        return 0
+    end
     local age = now - state.at
-    if state.sign and age < 0.41 then
-        -- Compensate for solver spin loss during takeoff. Ease off near the roof.
-        local up = car.CFrame.UpVector
-        local angle = math.acos(math.clamp(up.Y,-1,1))
-        local speed = math.clamp((math.pi - angle) / math.max(0.04,0.41-age),0,10)
-        car.AssemblyAngularVelocity = state.heading * (state.sign*speed)
+    local velocity = car.AssemblyLinearVelocity
+    if state.sign and not state.landed then
+        local fraction = Roll.ease((age + dt)/state.duration)
+        local angle = math.pi * fraction
+        local target = state.base * CFrame.Angles(0,0,-state.sign*angle)
+        steerPose(car,target,flat(velocity)*math.exp(-2.2*dt),0.24*math.sin(angle)^2,dt)
+        if age < state.duration then return 0 end
     end
     local loss = 0
-    if age > 0.3 and car.Position.Y < 3.6 and car.AssemblyLinearVelocity.Y < 3 then
+    if not state.landed and age > 0.3 and car.Position.Y <= support(car.CFrame)+0.18 and velocity.Y < 3 then
+        state.landedAt = now
         loss = Roll.land(state,driver.stats)
     end
     if state.landed then
         local drag = math.exp(-4*dt)
         car.AssemblyLinearVelocity *= Vector3.new(drag,1,drag)
     end
-    if driver.stats.life > 0 and (Roll.ready(age,state.landed,state.manual,car.CFrame.UpVector.Y > 0.93) or age >= 5) then
-        restore(driver,now,limits)
+    local settled = state.landedAt and now - state.landedAt >= 0.26
+    if driver.stats.life > 0 and ((settled and Roll.ready(age,true,state.manual,car.CFrame.UpVector.Y > 0.93)) or age >= 5) then
+        startReturn(state,car,now,limits)
     end
     return loss
 end

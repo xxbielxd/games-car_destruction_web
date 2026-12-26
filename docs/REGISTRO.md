@@ -10,6 +10,7 @@
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
 | [Impactos](IMPACTOS.md) | Pesquisa, calibração de colisões, zonas e contrato da armadura |
+| [Rollover](../roblox/src/server/Rollover.luau) e [BodyMotion](../roblox/src/client/BodyMotion.luau) | Capotamento e retorno no servidor, suspensão e inclinação visual no cliente |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -165,3 +166,9 @@ Instalado o plugin local, iniciado o servidor e conectado Arena.rbxlx. O Studio 
 O jogador percebeu os carros se repelindo na frontal e pediu proteção maior atrás. O teste de referência reproduziu recuo positivo no Impact, ré imediata em BotBrain e dano traseiro igual ao lateral em Combat. Em roblox/src/shared, esses módulos agora absorvem a aproximação central, separam no máximo 2 studs/s adicionais nas quinas, dão um intervalo aos bots na frontal e aplicam divisores 5/3/1 para traseira, frente e portas. Ver pesquisa em IMPACTOS.md. Os testes em roblox/tests/impact, bots e combat.test.luau mudaram as expectativas antigas deliberadamente. Cobrem também massas diferentes, perfil inválido e isolamento de upgrade.
 
 Em roblox/src, server/Battle e Training publicam as regiões no client/CombatHud. server/CombatProbe e client/Startup acionam X e Z. Studio solo T10 em X e Shift+X mostrou pico de ré 0,0 studs/s nos dois e perdas 10/10 e 8/8. Em Z e Shift+Z o azul avançou 36,5 e 6,9 studs em 1,4 s com perdas frente/traseira de 9/5 e 4/2. Todos mostraram OK. Suítes e builds Arena e Raycer passaram. Próximo passo em P3.1-06, comparar F e K e medir o tempo para recuperar. Referência Git pelo ID P3.1-05.
+
+### 2026-12-26 · P3.1-06 · D25 · Capotamento e suspensão
+
+O jogador relatou transições bruscas. O ensaio novo reproduziu a inversão a 85 studs/s com a regra anterior. Em roblox/src/server, Rollover passou a ponderar direção, massa, ponto do impacto e freio de mão. A animação acompanha o apoio do chassi e do teto. A recuperação normal usa velocidades limitadas em vez do reposicionamento instantâneo de D22. Ver parâmetros, assistência e exceção de segurança em IMPACTOS.md. Battle e Training enviam o evento de Driver ao cliente. Vehicle separa carroceria e rodas. BodyMotion e shared/Impact aplicam balanço local. Startup reduz a variação vertical da câmera. CombatProbe mede etapas do giro e da recuperação.
+
+Em roblox/tests, impact.test.luau e rollover.test.luau cobrem os pulsos, apoio, severidade, ângulos, massas, duração e retorno sem salto a 30/60/120 Hz. A primeira curva de inclinação não atingiu 0,2 rad aos 150 ms no ensaio forte. Antecipamos a inclinação. Suítes e dois builds passaram. No Studio solo, F mostrou CAPOTANDO com 170, DESVIRANDO com 164 e T13 OK / AUTO 164. A sessão foi interrompida durante a nova tentativa. O jogador relatou travamento do PC. Sem causa estabelecida. O teste manual e os demais cenários desta versão continuam abertos no quadro. Referência Git pelo ID P3.1-06.

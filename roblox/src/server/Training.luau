@@ -39,8 +39,13 @@ end
 function Training:step(now)
     if self.b.life == 0 or self.a.life == 0 then return end
     local car, target = self.car, self.target
-    local hit,speed = contact(self.pair,now,car,target,self.a,self.b)
+    local hit,speed,normal = contact(self.pair,now,car,target,self.a,self.b)
     if not hit then return end
+
+    local pulse = game.ReplicatedStorage.BodyPulse
+    local strength = math.clamp(speed/80,0,1)
+    pulse:FireAllClients(car,car.CFrame.LookVector:Dot(normal),car.CFrame.RightVector:Dot(normal),strength,0)
+    pulse:FireAllClients(target,-target.CFrame.LookVector:Dot(normal),-target.CFrame.RightVector:Dot(normal),strength,0)
 
     publish(car,self.a)
     car:SetAttribute("TargetLife", self.b.life)

@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Em andamento P3.1-06. Depois concluir T11 antes de P3.2.
+**Última atualização em 26/12/2026.** P3.1-06 em validação parcial após interrupção do PC. Retomar os ensaios do Studio quando o ambiente estiver estável. Depois concluir T11 antes de P3.2.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T15 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -35,7 +35,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
 - [x] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 - [x] P3.1-05 · Corrigir repulsão frontal e aplicar resistência por zona e veículo. T03 e T10.
-- [ ] P3.1-06 · Em andamento. Animar carga, batida, capotamento por severidade e retorno gradual. T10 e T13.
+- [ ] P3.1-06 · Em validação. Suspensão, capotamento por severidade e retorno gradual implementados. F automático passou. Repetir F com R, Shift+F, Shift+K, K, X, V e combate livre conforme [T10 e T13](TESTES.md).
 
 ### P3.2 · Destruição após P3.1
 

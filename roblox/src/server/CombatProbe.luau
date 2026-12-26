@@ -71,13 +71,26 @@ function Probe.checkRoll(session, now)
     local demo = session.demo
     local target = demo.target
     if target.roll then
-        demo.inverted = demo.inverted or target.car.CFrame.UpVector.Y < -0.5
+        local up = target.car.CFrame.UpVector.Y
+        local side = math.abs(up) < 0.6
+        if target.roll.returnAt then
+            demo.back = demo.back or side
+            demo.returnAt = target.roll.returnAt
+        else
+            demo.tilt = demo.tilt or side
+            demo.inverted = demo.inverted or up < -0.9
+            if target.roll.landedAt then demo.turn = target.roll.landedAt - target.roll.at end
+        end
         demo.life = target.stats.life
         if target.ai then session.car:SetAttribute("Test","AZUL CAPOTOU") end
     elseif demo.life or now - demo.start > 6 then
-        local ok = demo.inverted and demo.life == 164 and target.stats.life == demo.life
+        local elapsed = if demo.returnAt then now - demo.returnAt else 0
+        local ok = demo.tilt and demo.inverted and demo.back and elapsed >= 0.8 and elapsed < 1.4
+            and demo.turn and demo.turn > 0.8 and demo.turn < 1.5
+            and demo.life == 164 and target.stats.life == demo.life
             and target.car.CFrame.UpVector.Y > 0.95
         local mode = if target.recoveredManually then "MANUAL" else "AUTO"
+        print("T13",mode,"roll",demo.turn,"return",elapsed,"tilt",demo.tilt,demo.inverted,demo.back)
         session.car:SetAttribute("Test",string.format("T13 %s   /   %s   %d",if ok then "OK" else "FALHA",mode,target.stats.life))
         session.demo = nil
     end

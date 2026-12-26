@@ -3,6 +3,21 @@ local v = Vector3.new
 local rgb = Color3.fromRGB
 local ink, paint, glass = rgb(22,25,33), rgb(255,78,21), rgb(35,58,75)
 
+-- The visible shell can flex independently of the axles and both colliders.
+local function pivot(body,name)
+    local root = Instance.new("Part")
+    root.Name = name .. "Pivot"
+    root.Size = v(0.2,0.2,0.2)
+    root.CFrame = body.CFrame
+    root.Transparency, root.Massless = 1, true
+    root.CanCollide, root.CanQuery, root.CanTouch = false, false, false
+    root.Parent = body
+    local joint = Instance.new("Motor6D")
+    joint.Name = name
+    joint.Part0, joint.Part1, joint.Parent = body, root, body
+    return root
+end
+
 function Vehicle.create(name, color)
     local body = Instance.new("Part")
     body.Name = name
@@ -11,11 +26,14 @@ function Vehicle.create(name, color)
     body.CustomPhysicalProperties = PhysicalProperties.new(1, 0, 0, 100, 100)
     body.CFrame = CFrame.new(0, 1.24, 120)
 
-    Vehicle.panels(body.CFrame, function(p)
+    local shell = pivot(body,"Suspension")
+    local axles = pivot(body,"Axles")
+    Vehicle.panels(body.CFrame, function(p,wheel)
         if color and p.Color == paint then p.Color = color end
         p.Parent = body
         local weld = Instance.new("WeldConstraint")
-        weld.Part0, weld.Part1 = body, p
+        weld.Part0 = if wheel then axles else shell
+        weld.Part1 = p
         weld.Parent = p
     end)
     -- A massless roof keeps the visible cabin above the ground when inverted.

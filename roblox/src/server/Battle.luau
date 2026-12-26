@@ -91,13 +91,12 @@ local function respond(car, outward, closing, centre, share, offset, eccentricit
     end
 end
 
-local function separateCars(a, b, normal, closing)
+local function separateCars(a, b, normal, closing, left, right)
     local flat = normal * Vector3.new(1,0,1)
     if flat.Magnitude < 0.1 then return end
     local axis = flat.Unit
     local fraction = a.AssemblyMass / (a.AssemblyMass + b.AssemblyMass)
     local centre = a.AssemblyLinearVelocity:Lerp(b.AssemblyLinearVelocity, 1 - fraction):Dot(axis)
-    local left, right = offsets(a,b,axis)
     local eccentricity = math.max(math.abs(left),math.abs(right))
     respond(a, -axis, closing, -centre, 1 - fraction, left, eccentricity)
     respond(b, axis, closing, centre, fraction, right, eccentricity)
@@ -166,8 +165,14 @@ function Battle:collide(now, pair, a, b, dt)
     end
     if not hit then return end
     if self.probe then self.probe.hits += 1 end
-    roll.begin(a,b,-normal,closing,now)
-    roll.begin(b,a,normal,closing,now)
+    local left, right = offsets(a.car,b.car,normal)
+    local severityA = roll.begin(a,b,-normal,closing,now,left)
+    local severityB = roll.begin(b,a,normal,closing,now,right)
+    local fa, fb = a.car.CFrame.LookVector:Dot(normal), b.car.CFrame.LookVector:Dot(-normal)
+    local strength = math.clamp(closing/80,0,1)
+    local pulse = game.ReplicatedStorage.BodyPulse
+    pulse:FireAllClients(a.car,fa,a.car.CFrame.RightVector:Dot(normal),strength,if a.roll then 0 else severityA)
+    pulse:FireAllClients(b.car,fb,-b.car.CFrame.RightVector:Dot(normal),strength,if b.roll then 0 else severityB)
     if a.roll or b.roll then
         -- Decelerate the striking car so it cannot wedge under the turning roof.
         local body = if a.roll then b.car else a.car
@@ -179,9 +184,8 @@ function Battle:collide(now, pair, a, b, dt)
             impact.apply(body,outward,-6,0,0.6)
         end
     else
-        separateCars(a.car,b.car,normal,closing)
+        separateCars(a.car,b.car,normal,closing,left,right)
     end
-    local fa, fb = a.car.CFrame.LookVector:Dot(normal), b.car.CFrame.LookVector:Dot(-normal)
     if a.ai then brain.engage(a.ai, fa, fb) end
     if b.ai then brain.engage(b.ai, fb, fa) end
     self.car:SetAttribute("Impact",combat.message(hit,a.name,b.name))
@@ -223,6 +227,7 @@ function Battle:step(now,dt,gas,steer,brake)
         driver.load, driver.pushing = 0, false
         local loss = roll.step(driver,now,pressure,dt)
         if loss > 0 then
+            game.ReplicatedStorage.BodyPulse:FireAllClients(driver.car,0,0,1,0)
             self.car:SetAttribute("Impact",string.format("QUEDA   •   %s  −%d",driver.name,loss))
             self.car:SetAttribute("HitTime",now)
             self:publish()
@@ -230,7 +235,10 @@ function Battle:step(now,dt,gas,steer,brake)
         if driver.roll then
             driver.gas, driver.steer, driver.brake = 0, 0, false
             if not driver.ai then
-                driver.warning = "CAPOTOU   /   R DESVIRAR"
+                driver.warning = if driver.roll.returnAt then "DESVIRANDO"
+                    elseif driver.roll.manual then "RECUPERAÇÃO SOLICITADA"
+                    elseif driver.roll.landed then "CAPOTOU   /   R DESVIRAR"
+                    else "CAPOTANDO"
             end
         end
     end

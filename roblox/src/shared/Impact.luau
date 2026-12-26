@@ -30,6 +30,19 @@ function Impact.recover(age, strength, spin)
     return remaining * strength, spin * remaining * remaining
 end
 
+-- A short suspension compression followed by a much smaller rebound.
+function Impact.pulse(age)
+    if age <= 0 or age >= 0.85 then return 0 end
+    return 1.69 * math.sin(16*age) * math.exp(-6*age)
+end
+
+function Impact.tilt(severity, age)
+    if age <= 0 or age >= 0.68 then return 0 end
+    local amount = math.clamp((severity-26)/17,0,1)
+    local phase = math.pi * (age / 0.68)^0.72
+    return math.rad(21) * amount^2 * math.sin(phase)^2
+end
+
 local active = setmetatable({}, {__mode = "k"})
 
 function Impact.clear(car)

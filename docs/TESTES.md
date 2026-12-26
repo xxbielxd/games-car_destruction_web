@@ -78,10 +78,14 @@ Na largada, V executa 1 s de repouso junto à parede, aceleração até 3,8 s e 
 
 ### T13 · Capotamento no Studio solo
 
+Comparar Shift+K e K com Shift+F. Em K, observar balanço e inclinação temporária do azul sem aviso de capotamento nem dano de queda. Em Shift+K a inclinação deve ser menor. Em X procurar compressão rápida seguida por acomodação, sem lançamento. Usar N e aguardar um segundo a cada troca.
+
 1. Na largada, F sem acelerar. Observar rodas no ar, carro invertido, horizonte estável e aviso de recuperação. A vida deve passar de 200 para 170 pelo impacto e para 164 pela queda. Esperar T13 OK / AUTO 164.
 2. N, aguardar um segundo e repetir F. Pressionar R enquanto estiver de teto. Confirmar T13 OK / MANUAL 164, sem retorno à largada.
 3. N e Shift+F após um segundo. Azul deve voltar às rodas com 164 e o jogador permanecer com 190. O ensaio usa controle do servidor e deixa a IA parada. Usar N e Enter para voltar ao combate e avaliar perseguição após recuperação.
 4. Repetir V para detectar regressões de prensagem. Em partida livre avaliar raspões, colisões de três carros, barreiras e frequência de capotamento com direção local.
+
+O ensaio F exige passagem pela lateral nos dois sentidos, inversão de teto, giro entre 0,8 e 1,5 s e retorno entre 0,8 e 1,4 s. Consultar a saída T13 para tempos e orientação. Repetir F pedindo R durante a subida e verificar se o comando aguarda a queda. Em Luau, rollover.test.luau rejeita um retorno instantâneo mesmo quando a vida e a posição final conferem.
 
 ### T00 · Sincronização ao vivo
 

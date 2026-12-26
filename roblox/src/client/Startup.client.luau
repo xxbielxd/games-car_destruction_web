@@ -7,11 +7,12 @@ local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
 local drive = require(shared:WaitForChild("Drive"))
 local simulate = require(shared:WaitForChild("Simulate"))
 local impact = require(shared:WaitForChild("Impact"))
-local rayStep, remote
+local rayStep, remote, resetMotion
 if car:IsA("Model") then
     rayStep = require(storage:WaitForChild("Raycer")).bindSolo(car)
     car = car:WaitForChild("DriveSeat")
 else
+    resetMotion = require(script.Parent:WaitForChild("BodyMotion"))
     remote = storage:WaitForChild("DriveInput")
     remote.OnClientEvent:Connect(function(outward, target, spin, strength)
         if car:GetAttribute("LocalDrive") and car:GetAttribute("Bots") then
@@ -204,7 +205,9 @@ run.PreSimulation:Connect(function(dt)
     end
     if pending then
         impact.clear(car)
-        wheel, yaw, cameraAngle = 0, 0, nil
+        if resetMotion and not car:GetAttribute("Rolling") then resetMotion(car) end
+        wheel, yaw = 0, 0
+        if not car:GetAttribute("Rolling") then cameraAngle = nil end
         if marks then marks(false, true) end
     end
     if rayStep then
@@ -224,11 +227,15 @@ run.PreSimulation:Connect(function(dt)
     end
 end)
 
+local cameraY
 run.RenderStepped:Connect(function(dt)
     yaw = if orbit then yaw - input:GetMouseDelta().X * 0.009 else yaw * math.exp(-7*dt)
-    local center = car.Position + Vector3.yAxis * 1.6
+    local rolling = car:GetAttribute("Rolling")
+    local height = if rolling then 1.2 + (car.Position.Y-1.2)*0.36 else car.Position.Y
+    cameraY = if cameraY then height + (cameraY-height)*math.exp(-8*dt) else height
+    local center = car.Position + Vector3.yAxis * (1.6 + cameraY-car.Position.Y)
     local heading = car.CFrame.LookVector
-    if car:GetAttribute("Rolling") and cameraAngle then
+    if rolling and cameraAngle then
         heading = CFrame.Angles(0,cameraAngle,0).LookVector
     end
     local target = math.atan2(-heading.X, -heading.Z)

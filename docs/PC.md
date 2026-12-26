@@ -90,6 +90,8 @@ Mantenha a frente do carro contra o rival e acelere na direção da barreira. Ob
 
 ## Capotar e voltar
 
-Na arena com bots, um golpe de frente contra a lateral com aproximação de pelo menos 78 studs/s pode capotar o alvo. Quando aparecer CAPOTOU, pressione **R** para desvirar perto do local da queda. O comando aguarda a aterrissagem. Sem intervenção, o carro volta às rodas após cerca de 3,5 s. A recuperação preserva a vida restante. Fora do capotamento, R mantém sua função de reposicionar.
+Na arena com bots, acerte o centro da porta de frente, em alta velocidade. A força transferida, o ângulo, o ponto de contato e o freio de mão do alvo influenciam o [capotamento](IMPACTOS.md). Compare **Shift+K**, **K** e **Shift+F**. A primeira batida é leve, a segunda pode levantar duas rodas e a última deve virar o azul.
+
+Durante o giro ou ao aparecer CAPOTOU, pressione **R** para desvirar perto do local da queda. O comando aguarda a aterrissagem. Sem intervenção, a volta começa após cerca de 3,5 s. A animação de retorno dura quase um segundo e preserva a vida restante. Fora do capotamento, R mantém sua função de reposicionar.
 
 Na largada solo, pressione **F** para receber a pancada ou **Shift+F** para atingir o azul. Após a demonstração, N restaura a partida. Aguarde um segundo entre reinícios e ensaios. Para combate com bots ativos, use Enter ou W na largada.

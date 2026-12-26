@@ -8,6 +8,9 @@ local vehicle = require(script.Parent.Vehicle)
 local input = Instance.new("RemoteEvent")
 input.Name = "DriveInput"
 input.Parent = storage
+local pulse = Instance.new("RemoteEvent")
+pulse.Name = "BodyPulse"
+pulse.Parent = storage
 local simulate = require(storage.Shared.Simulate)
 local Training = require(script.Parent.Training)
 local Battle = require(script.Parent.Battle)
@@ -57,7 +60,7 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
         return
     end
     if reset == true and d.session.player and d.session.player.roll and not d.session.finished then
-        d.session.player.roll.manual = true
+        if not d.session.player.roll.returnAt then d.session.player.roll.manual = true end
         return
     end
     local switch = reset == "mode"

@@ -37,4 +37,5 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P3.1-03 · D21. V mede pressão na largada. Ao alterar paredes, conferir limites de Pressure.luau e repetir T12.
 - 2026-12-26 · P3.1-04 · D22. F e Shift+F na largada testam capotamento e R desvira. Rever Rollover.luau ao trocar o piso plano por rampas.
 - 2026-12-26 · P3.1-05 · D24 no [registro](docs/REGISTRO.md). X e Z com ou sem Shift medem frente e traseira. Ver [impactos](docs/IMPACTOS.md) antes de mudar Combat, Impact ou a reação dos bots.
+- 2026-12-26 · P3.1-06 · D25 no [registro](docs/REGISTRO.md). Rollover controla a virada e a recuperação. BodyMotion anima a carroceria. Conferir os ensaios pendentes em [quadro](docs/QUADRO.md) após interrupção do PC.
 - 2026-12-26 · P0-05 · D23 no [registro](docs/REGISTRO.md). Usar Abrir Arena.cmd e Rojo local. Com o plugin conectado, parar só o teste com Shift+F5 e usar F5 após sincronizar. Conferir [guia do PC](docs/PC.md).

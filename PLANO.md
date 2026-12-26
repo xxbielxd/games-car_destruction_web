@@ -64,7 +64,7 @@ Depois dos dois bots, validar P3.1 e P3.2 em solo antes de retomar P3-02 e P3-03
 1. **Batida.** Comparar velocidade de aproximação, direção e região atingida. Uma frontal reduz o avanço de ambos, uma traseira impulsiona para a frente, uma lateral desloca e uma pancada na quina provoca giro. Raspões devem permitir continuar a manobra. Recuperar aderência progressivamente.
 2. **Arrasto.** Manter o acelerador contra a porta do rival deve empurrá-lo. Lado a lado, disputar espaço sem colar os veículos. Peso, tração, potência, freio de mão e rodas apoiadas determinam quem cede. Dar ré, virar ou soltar o acelerador permite romper o contato. Ensinar os bots a sustentar uma investida e escapar de bloqueios.
 3. **Prensagem.** Separar o dano único da pancada de eventual dano periódico limitado pelo servidor. Exigir esforço sustentado contra uma barreira, avisar a vítima e interromper ao aliviar a pressão. Encostar parado não causa dano.
-4. **Capotamento.** Escalonar balanço, duas rodas no ar, subida sobre outro carro e tombamento por impacto extremo ou obstáculo. Testar dano de aterrissagem sem cobrança repetida, câmera estável e recuperação manual ou automática sem curar nem conceder vantagem. Validar também nos bots.
+4. **Capotamento.** Escalonar balanço, duas rodas no ar e tombamento conforme a [severidade do impacto](docs/IMPACTOS.md). Usar retorno gradual com R ou automático, horizonte estável e dano único de aterrissagem. Validar também nos bots. Rever subida sobre outro carro, obstáculos e apoio ao criar rampas.
 
 ### P3.2 · Destruição visual e som
 
