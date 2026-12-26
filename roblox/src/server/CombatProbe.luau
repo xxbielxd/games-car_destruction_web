@@ -11,12 +11,14 @@ function Probe.allowed(key)
 end
 
 function Probe.isRound(key)
-    return key == "fragileBots" or key == "fragilePlayer" or key == "timer"
+    return key == "fragileBots" or key == "fragilePlayer" or key == "timer" or key == "T"
 end
 
 -- Change the starting conditions only. Use the full clock and live damage rules.
 function Probe.round(session,key)
-    if key == "fragileBots" then
+    if key == "T" then
+        require(script.Parent.SupplyProbe).start(session)
+    elseif key == "fragileBots" then
         for _,bot in session.bots do bot.stats.life = 1 end
     elseif key == "fragilePlayer" then
         session.player.stats.life = 1

@@ -4,6 +4,8 @@
 
 Para testar dois jogadores locais, escolha **Servidor e clientes** com **2** clientes e pressione F7. Espere aparecer DUELO. Use W ou Enter em uma janela. A outra controla o carro rival. Quem chegar no meio da partida assiste. Encerre a sessão e volte a **Teste** para jogar sozinho.
 
+**Pátio 07** · Cruze o centro pelas setas azuis para carregar nitro e use **Shift**. Os escudos verdes nas laterais absorvem até 20 pontos em 10 s. Caixas de madeira cedem a pancadas fortes. As ilhas de concreto permitem prensar o rival. Para explorar com os bots parados, use **Shift+V** antes da largada.
+
 Na largada, H permite empurrar um carro de lado e P demonstra o arrasto. V demonstra a prensagem. F capota seu carro e Shift+F capota o azul. R desvira durante o capotamento.
 
 1. [Leia o plano do jogo e do piloto](PLANO.md) para entender a partida e a ordem das entregas.

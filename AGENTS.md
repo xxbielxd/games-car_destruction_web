@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P4-01 · D34 no [registro](docs/REGISTRO.md). SupplyRound controla coletas e timers. Usar T e Shift no pátio para T07 e consultar [testes](docs/TESTES.md). O treino M mantém T01.
+
 - 2026-12-26 · P4-01 · D33 no [registro](docs/REGISTRO.md). B e Shift+B testam caixa e ilha no pátio. Conferir Obstacles, Roadblocks, Pressure e Rollover se mudar o traçado.
 
 - 2026-12-26 · P4-01 · D32 no [registro](docs/REGISTRO.md). Yard define altura e limites. G atravessa o pátio, Shift+G testa o teto no alto. Repetir T02, T12 e T13 ao mudar o piso.

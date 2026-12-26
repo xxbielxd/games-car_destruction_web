@@ -1,6 +1,7 @@
 local Roll = {threshold = 43, returnTime = 0.94}
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
 local obstacles = if script then require(game.ReplicatedStorage.Shared.Obstacles) else require("../shared/Obstacles")
+local supplies = if script then require(game.ReplicatedStorage.Shared.Supplies) else require("../shared/Supplies")
 
 local function flat(v)
     return v * Vector3.new(1,0,1)
@@ -78,13 +79,12 @@ function Roll.begin(driver, attacker, axis, speed, now, offset)
     return severity
 end
 
-function Roll.land(state, stats)
+function Roll.land(state, stats, now)
     if state.landed then return 0 end
     state.landed = true
-    local loss = math.min(stats.life,6)
-    stats.life -= loss
+    local loss,blocked = supplies.damage(stats,6,now)
     if loss > 0 and stats.life == 0 and state.attacker then state.attacker.stats.kills += 1 end
-    return loss
+    return loss,blocked
 end
 
 function Roll.ready(age, landed, manual, upright)
@@ -163,10 +163,10 @@ function Roll.step(driver, now, limits, dt)
         steerPose(car,target,flat(velocity)*math.exp(-2.2*dt),0.24*math.sin(angle)^2,dt)
         if age < state.duration then return 0 end
     end
-    local loss = 0
+    local loss,blocked = 0,0
     if not state.landed and age > 0.3 and car.Position.Y <= support(car.CFrame,car.Position)+0.18 and velocity.Y < 3 then
         state.landedAt = now
-        loss = Roll.land(state,driver.stats)
+        loss,blocked = Roll.land(state,driver.stats,now)
     end
     if state.landed then
         local drag = math.exp(-4*dt)
@@ -176,7 +176,7 @@ function Roll.step(driver, now, limits, dt)
     if driver.stats.life > 0 and ((settled and Roll.ready(age,true,state.manual,car.CFrame.UpVector.Y > 0.93)) or age >= 5) then
         startReturn(state,car,now,limits)
     end
-    return loss
+    return loss,blocked
 end
 
 return Roll

@@ -8,6 +8,7 @@ local drive = require(shared.Drive)
 local simulate = require(shared.Simulate)
 local battle = require(script.Parent.Battle)
 local roadblocks = require(script.Parent.Roadblocks)
+local Inventory = require(script.Parent.SupplyRound)
 local vehicle = require(script.Parent.Vehicle)
 
 local Duel = {collide=battle.collide,press=battle.press}
@@ -27,6 +28,7 @@ function Duel.new(first,second)
         d.car:SetAttribute("OrangeCar",first.car.Name)
         d.car:SetAttribute("BlueCar",second.car.Name)
     end
+    self.inventory = Inventory.new(workspace,self.drivers,self.car:GetAttribute("SessionId"))
     self:publish()
     return self
 end
@@ -55,6 +57,9 @@ function Duel:input(d,now,id,gas,steer,brake,action)
         id,gas,steer,brake,action) then return false end
     if now-d.last < 0.01 and action == nil then return false end
     d.last,d.gas,d.steer,d.brake = now,gas,steer,brake
+    if action == "nitro" then
+        return self.inventory:activate(d,now,self.phase=="live",gas,brake)
+    end
     if self.phase == "grid" and (action == "start" or gas > 0) then
         self.round = round.new(now)
         self.phase = "countdown"
@@ -69,6 +74,7 @@ end
 
 function Duel:finish(now,winner,reason)
     if self.phase == "result" then return end
+    self.inventory:stop()
     self.phase = "result"
     self.round.returnAt = now+round.results
     for _,d in self.drivers do

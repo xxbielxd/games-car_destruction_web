@@ -30,6 +30,7 @@ if fixture then require(fixture)(room,drivers) end
 local function updateOwner(player, d)
     local test = d.session.probe
     local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping
+        and not (d.session.round and d.session.round.supplyTest)
         and (not test or test.key == "localH") and not d.session.demo and not d.session.effectsTest
         and not d.car:GetAttribute("Rolling")
         and time() >= (d.session.contactUntil or 0)
@@ -75,6 +76,7 @@ local function restore(d,now,reset)
         d.session:reset()
     else
         d.session:separate()
+        if d.session.inventory then d.session.player.stats.boostEnd = nil end
         car:SetAttribute("Impact",nil)
     end
     if full then car:SetAttribute("SessionId",car:GetAttribute("SessionId")+1) end
@@ -103,6 +105,13 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset, sessionId
     if sessionId ~= d.car:GetAttribute("SessionId") or (now - d.last < 0.01 and reset == nil)
         or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
     d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
+    if reset == "nitro" then
+        if d.session.inventory then
+            local live = d.session.round and d.session.round.phase == "live"
+            d.session.inventory:activate(d.session.player,now,live,gas,brake)
+        end
+        return
+    end
     if d.session.bots and d.car:GetAttribute("Ready") then
         if reset == "start" or (reset == nil and gas > 0) then
             d.session:countdown(now)
@@ -145,6 +154,9 @@ run.PreSimulation:Connect(function(dt)
             continue
         end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
+        if d.session.round and d.session.round.supplyTest then
+            d.gas,d.steer,d.brake = 0,0,false
+        end
         if d.session.demo or d.session.effectsTest then d.gas, d.steer, d.brake = 0, 0, false end
         if d.session.effectsTest and d.session.player.stats.kills > 0 then d.brake = true end
         if d.session.probe and d.session.probe.key ~= "localH" then

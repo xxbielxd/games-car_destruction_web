@@ -7,6 +7,7 @@ local brain = require(shared.BotBrain)
 local yard = require(shared.Yard)
 local obstacles = require(shared.Obstacles)
 local roadblocks = require(script.Parent.Roadblocks)
+local Inventory = require(script.Parent.SupplyRound)
 local simulate = require(shared.Simulate)
 local contact = require(script.Parent.Contact)
 local vehicle = require(script.Parent.Vehicle)
@@ -26,6 +27,7 @@ function Battle.new(car)
 end
 
 function Battle:destroy()
+    if self.inventory then self.inventory:stop() end
     for _, bot in self.bots or {} do
         if bot.car then bot.car:Destroy() end
     end
@@ -63,6 +65,8 @@ function Battle:reset()
     self.finished = false
     self.rivalPair = {}
     self.entries = {self.player.stats,self.bots[1].stats,self.bots[2].stats}
+    self.drivers = {self.player,self.bots[1],self.bots[2]}
+    self.inventory = Inventory.new(workspace,self.drivers,self.car:GetAttribute("SessionId"))
     self:separate()
     self.car.Anchored = false
     self.car.CanCollide = true
@@ -111,6 +115,7 @@ function Battle:clock(now)
 end
 
 function Battle:finish(now,winner,reason)
+    self.inventory:stop()
     self.finished = true
     self.round.returnAt = now + round.results
     for _,bot in self.bots do
@@ -170,6 +175,11 @@ end
 
 local pressure = require(script.Parent.Pressure)
 
+local function damageNotice(kind,name,loss,blocked)
+    local detail = if blocked and blocked>0 then string.format("   BLIND. −%d",blocked) else ""
+    return string.format("%s   •   %s  −%d",kind,name,loss)..detail
+end
+
 local function constrain(source, victim, axis, load)
     if load >= 0.45 and load > (victim.pinLoad or 0) and pressure.pinned(victim.car,axis) then
         victim.pinLoad, victim.source = load, source
@@ -178,16 +188,16 @@ end
 
 function Battle:press(driver, now)
     local source = driver.source
-    local loss = pressure.step(driver,source,now)
+    local loss,blocked = pressure.step(driver,source,now)
     if driver.pinnedBy then
         driver.warning = "PRENSADO  /  TENTE SAIR"
         if not source.warning then source.warning = "PRENSANDO  /  " .. driver.name end
     end
-    if loss > 0 then
+    if loss > 0 or (blocked and blocked>0) then
         if driver.stats.life > 0 then
             game.ReplicatedStorage.CrashCue:FireAllClients("press",driver.car.Position,0.32)
         end
-        self.car:SetAttribute("Impact",string.format("PRESSÃO   •   %s  −%d",driver.name,loss))
+        self.car:SetAttribute("Impact",damageNotice("PRESSÃO",driver.name,loss,blocked))
         self.car:SetAttribute("HitTime",now)
         self:publish()
         if self.probe then self.probe.damage = (self.probe.damage or 0) + loss end
@@ -261,7 +271,7 @@ function Battle:collide(now, pair, a, b, dt)
     self:publish()
 end
 
-local function chase(bot, rival, playerCar, elapsed, dt)
+local function chase(bot, rival, playerCar, elapsed, dt, inventory,now)
     local car = bot.car
     local position = car.Position
     if not playerCar then
@@ -283,22 +293,26 @@ local function chase(bot, rival, playerCar, elapsed, dt)
     local speed = car.AssemblyLinearVelocity:Dot(car.CFrame.LookVector)
     local gas, steer, brake = brain.controls(bot.ai,dt,angle,speed,distance)
     bot.gas, bot.steer, bot.brake = gas, steer, brake
+    if bot.stats.charge and distance>42 and gas>0.5 and math.abs(angle)<0.16 then
+        inventory:activate(bot,now,true,gas,brake)
+    end
     bot.wheel = simulate(car,bot.wheel,gas,steer,brake,dt)
 end
 
 -- Both solo and versus resolve every pair once, before deciding the outcome.
 function Battle:contacts(drivers,now,dt)
+    if self.round then self.inventory:beforeContacts(now) end
     roadblocks.step(self,drivers,now,dt)
     for _, driver in drivers do
         driver.source, driver.pinLoad, driver.warning = nil, nil, nil
         driver.load, driver.pushing = 0, false
-        local loss = roll.step(driver,now,pressure,dt)
-        if loss > 0 then
+        local loss,blocked = roll.step(driver,now,pressure,dt)
+        if loss > 0 or (blocked and blocked>0) then
             game.ReplicatedStorage.BodyPulse:FireAllClients(driver.car,0,0,1,0)
             if driver.stats.life > 0 then
                 game.ReplicatedStorage.CrashCue:FireAllClients("roof",driver.car.Position,0.72)
             end
-            self.car:SetAttribute("Impact",string.format("QUEDA   •   %s  −%d",driver.name,loss))
+            self.car:SetAttribute("Impact",damageNotice("QUEDA",driver.name,loss,blocked))
             self.car:SetAttribute("HitTime",now)
             self:publish()
         end
@@ -318,6 +332,7 @@ function Battle:contacts(drivers,now,dt)
         self:collide(now,self.rivalPair,drivers[2],drivers[3],dt)
     end
     for _, driver in drivers do self:press(driver,now) end
+    if self.round then self.inventory:afterContacts(now) end
     for _,driver in drivers do
         if driver.car then publishPush(driver) end
     end
@@ -327,7 +342,10 @@ function Battle:step(now,dt,gas,steer,brake)
     if self.finished or not self.started then return end
     self.player.gas, self.player.steer, self.player.brake = gas, steer, brake
     if self.effectsTest then probe.effects(self,now) end
-    self:contacts({self.player,self.bots[1],self.bots[2]},now,dt)
+    self:contacts(self.drivers,now,dt)
+    if self.round and self.round.supplyTest then
+        require(script.Parent.SupplyProbe).check(self,now)
+    end
 
     if self.probe then
         local blue = self.bots[1]
@@ -384,7 +402,7 @@ function Battle:step(now,dt,gas,steer,brake)
     end
     for i, bot in self.bots do
         if bot.car and not bot.roll then
-            chase(bot,self.bots[3-i],if dead then nil else self.car,now-self.started,dt)
+            chase(bot,self.bots[3-i],if dead then nil else self.car,now-self.started,dt,self.inventory,now)
         end
     end
 end

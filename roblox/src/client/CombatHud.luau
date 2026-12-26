@@ -38,6 +38,9 @@ return function(gui, car)
     local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
     local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
     local notice = text(0,54,500)
+    notice.TextScaled = true
+    local fitNotice = Instance.new("UITextSizeConstraint")
+    fitNotice.MaxTextSize,fitNotice.Parent = 14,notice
     local timer = text(-252,54,82)
     timer.TextSize = 18
     local showRound = require(script.Parent:WaitForChild("RoundView"))(gui,car)

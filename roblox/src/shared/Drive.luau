@@ -1,6 +1,9 @@
 local Drive = {}
 
-function Drive.step(speed, throttle, brake, dt)
+function Drive.step(speed, throttle, brake, dt, boost)
+    if boost and not brake and throttle >= 0 and speed >= -3 then
+        return speed + math.clamp(132-speed,-42*dt,85*dt)
+    end
     local target = if brake then 0 elseif throttle < 0 then 28 * throttle else 96 * throttle
     local rate = if brake then 100 elseif throttle == 0 then 18 elseif speed * throttle < 0 then 65 else 42
     return speed + math.clamp(target - speed, -rate * dt, rate * dt)
@@ -30,11 +33,11 @@ function Drive.grip(lateral, brake, dt, speed)
     return lateral * math.exp(-rate * dt)
 end
 
-function Drive.corner(speed, lateral, gas, wheel, brake, dt)
+function Drive.corner(speed, lateral, gas, wheel, brake, dt, boost)
     local fast = speedFactor(speed)
     -- With the rear sliding, preserve momentum instead of stopping all four wheels.
     local pull = if brake then math.min(1, math.abs(wheel)*2) * math.sqrt(fast) else 0
-    local nextSpeed = Drive.step(speed, gas, brake, dt)
+    local nextSpeed = Drive.step(speed, gas, brake, dt, boost)
     if pull > 0 then
         local rolling = math.max(0, speed - (if gas > 0 then 15 else 30) * dt)
         nextSpeed += (rolling - nextSpeed) * pull

@@ -1,4 +1,5 @@
 local Combat = {maxLife = 200}
+local supplies = if script then require(script.Parent.Supplies) else require("./Supplies")
 
 -- Resistance divides the raw damage. Only the server chooses a car's profile.
 local standard = table.freeze({front = 3, rear = 5, side = 1})
@@ -15,8 +16,13 @@ function Combat.damage(closing, facing, armor)
 end
 
 function Combat.message(hit, first, second)
-    return string.format("%s  %s −%d    •    %s  %s −%d",
-        first, names[hit.zoneA], hit.a, second, names[hit.zoneB], hit.b)
+    local function side(name,zone,damage,blocked)
+        if blocked and blocked > 0 then
+            return string.format("%s  %s −%d  BLIND. −%d",name,names[zone],damage,blocked)
+        end
+        return string.format("%s  %s −%d",name,names[zone],damage)
+    end
+    return side(first,hit.zoneA,hit.a,hit.blockA).."    •    "..side(second,hit.zoneB,hit.b,hit.blockB)
 end
 
 -- A replicated collision can report reduced velocity before the hull reaches
@@ -54,15 +60,15 @@ function Combat.contact(pair, now, touching, a, b, closing, faceA, faceB)
     pair.touching = touching
     if not entered or a.life <= 0 or b.life <= 0 then return nil end
     if pair.last and now - pair.last < 0.5 then return nil end
-    local da = math.min(a.life, Combat.damage(closing, faceA, a.armor))
-    local db = math.min(b.life, Combat.damage(closing, faceB, b.armor))
+    local da = Combat.damage(closing, faceA, a.armor)
+    local db = Combat.damage(closing, faceB, b.armor)
     if da + db == 0 then return nil end
     pair.last = now
-    a.life -= da
-    b.life -= db
+    local paidA,blockedA = supplies.damage(a,da,now)
+    local paidB,blockedB = supplies.damage(b,db,now)
     if a.life == 0 then b.kills += 1 end
     if b.life == 0 then a.kills += 1 end
-    return {a = da, b = db, zoneA = Combat.zone(faceA), zoneB = Combat.zone(faceB),
+    return {a = paidA, b = paidB, blockA=blockedA, blockB=blockedB, zoneA = Combat.zone(faceA), zoneB = Combat.zone(faceB),
         draw = a.life == 0 and b.life == 0}
 end
 

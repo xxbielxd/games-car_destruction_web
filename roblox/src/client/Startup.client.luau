@@ -57,6 +57,7 @@ end
 
 local orange = Color3.fromRGB(255,161,61)
 local speed = label(0.5,-65,240,48,24,orange)
+local showItems = if not rayStep then require(script.Parent:WaitForChild("SupplyView"))(gui,car) else nil
 local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
 hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
 if not rayStep then
@@ -86,7 +87,7 @@ end)
 local key = Enum.KeyCode
 local watching = "AZUL"
 local viewSlot = 1
-local tests = {B=true, G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
+local tests = {T=true, B=true, G=true, E=true, F=true, V=true, H=true, P=true, Q=true, J=true, K=true, L=true, X=true, Y=true, Z=true}
 local roundTests = {E="fragilePlayer",Y="fragileBots",V="timer"}
 local slowTests = {J=true, K=true, L=true, X=true, Z=true}
 input.InputBegan:Connect(function(event, used)
@@ -197,6 +198,8 @@ run.PreSimulation:Connect(function(dt)
     local gas = axis(key.W, key.S)
     local steer = axis(key.D, key.A)
     local brake = (held[key.Space] or taps[key.Space]) == true
+    local boost = not rayStep and (taps[key.LeftShift] or taps[key.RightShift])
+        and car:GetAttribute("Phase")=="live" and car:GetAttribute("NitroCharge")
     if testInput then gas,steer,brake = testInput.gas,0,testInput.brake end
     table.clear(taps)
     timer += dt
@@ -286,8 +289,8 @@ run.PreSimulation:Connect(function(dt)
         wheel = 0
     end
     local changed = gas ~= lastGas or steer ~= lastSteer or brake ~= lastBrake
-    if pending or ((not localDrive or car:GetAttribute("Bots")) and (changed or timer >= 0.1)) then
-        remote:FireServer(gas, steer, brake, pending, car:GetAttribute("SessionId"))
+    if pending or boost or ((not localDrive or car:GetAttribute("Bots")) and (changed or timer >= 0.1)) then
+        remote:FireServer(gas, steer, brake, pending or (if boost then "nitro" else nil), car:GetAttribute("SessionId"))
         lastGas, lastSteer, lastBrake = gas, steer, brake
         timer, pending = 0, nil
     end
@@ -314,6 +317,7 @@ end
 
 run.RenderStepped:Connect(function(dt)
     local focus = subject()
+    if showItems then showItems(focus) end
     if focus ~= previousSubject then
         if previousSubject then transition = {from=camera.CFrame,t=0} end
         previousSubject,cameraY,cameraAngle,yaw = focus,nil,nil,0

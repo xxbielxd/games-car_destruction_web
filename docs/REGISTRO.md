@@ -18,6 +18,8 @@
 | [T06](../roblox/tests/studio/StudioDuel/init.luau), [Observer](../roblox/tests/studio/StudioDuel/Observer.luau) e [projeto de teste](../roblox/tests/t06.project.json) | Ensaio isolado de dois clientes com leitura dos painéis |
 | [Depot](../roblox/src/server/Depot.luau), [Yard](../roblox/src/shared/Yard.luau) e [Track](../roblox/src/server/Track.server.luau) | Pátio industrial, geometria das rampas, troca para pista plana |
 | [Obstacles](../roblox/src/shared/Obstacles.luau) e [Roadblocks](../roblox/src/server/Roadblocks.luau) | Geometria das ilhas e caixas, desvio dos bots, quebra e restauração |
+| [Supplies](../roblox/src/shared/Supplies.luau), [SupplyRound](../roblox/src/server/SupplyRound.luau) e [SupplyView](../roblox/src/client/SupplyView.luau) | Regras dos itens, arbitragem da coleta, contadores, indicadores e efeitos |
+| [SupplyProbe](../roblox/src/server/SupplyProbe.luau) e [suíte T07](../roblox/tests/supplies.test.luau) | Ensaio com Shift no Studio e regressões isoladas |
 | [Arquivo web](../legacy/) | Protótipo original, instruções antigas, dependências declaradas e testes |
 
 Em `roblox/`, setup.ps1 prepara ferramentas, build.ps1 testa e gera o lugar mapeado por default.project.json. src/server/Track.server.luau cria o circuito, src/client/Startup.client.luau confirma a carga e src/shared/Drive.luau calcula aceleração com testes em tests/drive.test.luau.
@@ -233,3 +235,11 @@ As 16 suítes e os três builds passaram. No Studio, G em CombatProbe e TrialInp
 Quatro ilhas de concreto separam o corredor central das laterais. Quatro caixas de madeira abrem caminho com aproximação normal de pelo menos 22 studs/s. Obstacles projeta o chassi e calcula desvios para os bots. Roadblocks resolve a quebra uma vez na sala e restaura em Battle.reset e Duel.new. R não reconstrói as caixas. Pressure reconhece a face pressionada da ilha e Rollover mantém a área de retorno livre. CrashView usa nove lascas locais e FadeWalls inclui as travessas. O último impacto controlado de StudioDuel mudou de Z ±30 para 121 e 61 para preservar a separação de 60 sobre piso plano.
 
 As 17 suítes, incluindo obstacles.test.luau e walls.test.luau, e os três builds passaram. Conferidos aproximação, raspão, saída, limiar, quina diagonal, desvio, pressão e recuperação em geometria isolada. Novo reinício inesperado registrado às 19h16. Causa não confirmada. Ensaios B e Shift+B pendentes no Studio. Próximo passo T07. Referência Git por P4-01.
+
+### 2026-12-26 · P4-01 · D34 · Recursos da rodada
+
+Mantidos os limites do plano. O centro é mais disputado, com nitro a cada 12 s. Cada lateral oferece um escudo a cada 15 s. Carga inicial vazia, máxima de 132 e aceleração de 85 studs/s² para que o ganho seja perceptível em 2 s. Shift dispara uma vez, inclusive parado. Espaço, ré, reposicionamento ou capotamento encerram o impulso. O servidor só aceita o pedido na fase ativa da sessão correta. Drive e Simulate aplicam a aceleração com apoio. Battle e Duel compartilham SupplyRound. O bot usa a carga em reta quando o alvo está distante. ArenaRoom encerra o estado ao trocar a formação.
+
+Supplies centraliza a absorção depois da resistência permanente em Combat, Pressure e Rollover. A blindagem não impede a resposta física, não recupera vida e limita desgaste ao dano pago. SupplyView apresenta itens, rastro, realce e indicadores do carro observado. Startup preserva os atalhos Shift na largada. SupplyProbe dirige o ensaio T07 em solo.
+
+As 18 suítes, o iniciador e os três builds passaram. supplies.test.luau cobre distância, empate, espera, reentrada, vida baixa, renovação, absorção de três fontes, estado inválido, limpeza e controle de 30 a 120 Hz. A medição no Studio tem roteiro próprio em docs/TESTES.md. Próximo passo T07 no Studio, depois repetir os ensaios de piso e obstáculos. Referência Git por P4-01.

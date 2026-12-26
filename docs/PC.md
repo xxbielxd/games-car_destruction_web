@@ -14,6 +14,10 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 ## Combate solo com dois bots
 
+No **Pátio 07**, acelere reto pela rampa azul. Quando o indicador à esquerda do velocímetro mostrar **SHIFT**, aperte Shift uma vez para disparar o nitro. Nas rotas por fora procure os escudos verdes. A blindagem entra na coleta e o medidor da direita mostra pontos e tempo. Para treinar sem perseguição use Shift+V antes da largada. N reinicia. Espere um segundo entre ensaios.
+
+Para testar os itens em sequência no Studio solo, pressione **T** na largada do pátio. Aguarde o aviso **PRESSIONE SHIFT**, toque Shift e solte. A demonstração posiciona o carro junto aos itens e mede a disputa, o impulso, o dano, a renovação e o fim da proteção. Use N para sair. No treino plano M, T continua medindo aceleração.
+
 Na largada do Pátio 07, G testa a travessia das rampas. Shift+G provoca uma capotagem na plataforma. N volta à largada. Com M você volta à pista plana e G continua testando a derrapagem.
 
 B testa uma caixa de madeira e Shift+B uma ilha de concreto. Fora dos ensaios, acerte a caixa a partir de 22 studs/s de aproximação para abrir passagem. As caixas reaparecem na próxima rodada. No treino plano B continua sendo a batida no alvo.

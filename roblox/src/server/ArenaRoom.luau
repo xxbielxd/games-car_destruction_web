@@ -77,6 +77,7 @@ function Room.new()
 end
 
 function Room:grid()
+    if self.duel then self.duel.inventory:stop() end
     self.duel = nil
     local first,second = self.roster[1],self.roster[2]
     if not first then return end

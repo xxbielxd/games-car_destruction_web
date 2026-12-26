@@ -13,7 +13,7 @@ return function(car, wheel, gas, steer, brake, dt)
     local supported = yard.grounded(car)
     wheel = drive.steering(wheel, steer, dt)
     local speed, lateral, yaw = drive.corner(
-        velocity:Dot(forward), velocity:Dot(right), gas, wheel, brake, dt
+        velocity:Dot(forward), velocity:Dot(right), gas, wheel, brake, dt, car:GetAttribute("NitroLeft")
     )
     local slip, spin = impact.step(car, dt)
     if slip > 0 then

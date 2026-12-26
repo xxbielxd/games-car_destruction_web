@@ -1,6 +1,7 @@
 -- Inner faces of the rectangular pilot track, shared with its builder.
 local yard = if script then require(game.ReplicatedStorage.Shared.Yard) else require("../shared/Yard")
 local obstacles = if script then require(game.ReplicatedStorage.Shared.Obstacles) else require("../shared/Obstacles")
+local supplies = if script then require(game.ReplicatedStorage.Shared.Supplies) else require("../shared/Supplies")
 local Pressure = {x = yard.x, z = yard.z}
 
 function Pressure.against(position, radius, limit, direction)
@@ -37,10 +38,9 @@ function Pressure.step(victim, source, now)
     end
     if now < victim.nextDamage then return 0 end
     victim.nextDamage = now + 0.5
-    local loss = math.min(4,victim.stats.life)
-    victim.stats.life -= loss
+    local loss,blocked = supplies.damage(victim.stats,4,now)
     if victim.stats.life == 0 then source.stats.kills += 1 end
-    return loss
+    return loss,blocked
 end
 
 return Pressure

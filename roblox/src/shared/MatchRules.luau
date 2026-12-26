@@ -18,7 +18,7 @@ end
 function Rules.intent(axis,slot,session,id,gas,steer,brake,action)
     if slot == 0 or not slot or session ~= id or not axis(gas) or not axis(steer)
         or type(brake) ~= "boolean" then return false end
-    return action == nil or action == "start" or action == true
+    return action == nil or action == "start" or action == "nitro" or action == true
 end
 
 function Rules.inputs(now,last,gas,steer,brake)
