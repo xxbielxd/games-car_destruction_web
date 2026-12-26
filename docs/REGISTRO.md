@@ -138,3 +138,7 @@ Conservar o contato físico do Roblox. Em roblox/src/shared, Push.luau estima es
 CombatProbe.luau organiza ensaios isolados no Studio solo. tests/push.test.luau cobre força, freio, liberação, IA e contato prolongado a 30/60/120 Hz. Suítes Luau e dois builds passaram. No Studio, P marcou T11 OK com 49,1 studs, 2,2 s sob pressão e uma cobrança. Vidas 199/196, separação em ré. J/K/L a 75 studs/s iniciais mediram 16,2 / 13,3 / 15,9 studs e +31° / 0° / −31,9°. Shift+K a 35 iniciais mediu 2,3 studs e 0°. Os ensaios rápidos permitem novos impactos após separação. N e Enter retomaram a disputa com os dois rivais.
 
 O ensaio manual O usa a direção local com os dois bots sem acelerar. Durante a tentativa de completar as duas quinas lentas, a automação do Studio deixou de responder. Falta confirmar O com W e S, as duas quinas lentas e a disputa lado a lado contra IA. Se houver um resultado na tela, pressionar N e aguardar um segundo antes do próximo ensaio.
+
+### 2026-12-26 · P3.1-02 · D20 · Atalho do treino livre
+
+Após recuperar o controle do Studio, Shift+J e Shift+L mostraram 2,4 studs e respectivamente +5,6° e −5,6°. O atalho O não abriu o treino em duas tentativas. Substituído por H em Startup.client.luau, CombatProbe.luau, push.test.luau e guias. Repetidos testes Luau e os dois builds com sucesso. No Studio, H posicionou o azul de lado, com TREINO LIVRE e três vidas em 200. O ensaio automático P confirmou o arrasto no servidor. Resta avaliar a sensação segurando W com direção local, a fuga em S e a disputa com IA em movimento.

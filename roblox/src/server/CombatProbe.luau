@@ -1,24 +1,24 @@
 -- Studio solo only. Use the same contact and driving steps as a live match.
 local Probe = {}
-local offsets = {O = 0, P = 0, J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
+local offsets = {H = 0, P = 0, J = -5, K = 0, L = 5, slowJ = -5, slowK = 0, slowL = 5}
 
 function Probe.allowed(key)
     return offsets[key] ~= nil
 end
 
 function Probe.speed(key)
-    if key == "P" or key == "O" then return 0 end
+    if key == "P" or key == "H" then return 0 end
     return if key:sub(1,4) == "slow" then 35 else 75
 end
 
 function Probe.start(session, key, now)
     local blue = session.bots[1].car
-    local z = if key == "P" or key == "O" then 109.4 else 100
+    local z = if key == "P" or key == "H" then 109.4 else 100
     blue.CFrame = CFrame.new(offsets[key],1.24,z) * CFrame.Angles(0,math.pi/2,0)
     blue.AssemblyLinearVelocity = Vector3.zero
     blue.AssemblyAngularVelocity = Vector3.zero
     session:start(now)
-    if key == "O" then
+    if key == "H" then
         session.practice = true
         session.car:SetAttribute("Test", "TREINO LIVRE   /   N SAIR")
         return

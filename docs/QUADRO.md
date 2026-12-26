@@ -30,7 +30,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ### P3.1 · Física de combate após P3-01
 
 - [ ] P3.1-01 · Deslocamento, giro pelo ponto atingido e recuperação de aderência. T10 parcial. Porta e quinas medidas. Completar a comparação de traseira em velocidades diferentes.
-- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Bots adaptados. T11 em andamento. Ensaio automático passou, conferir disputa ativa e fuga.
+- [ ] P3.1-02 · Empurrar, arrastar, disputar espaço e escapar. Bots adaptados. T11 em andamento. Ensaio automático passou. Conferir W e S no treino H, disputa ativa e fuga.
 - [ ] P3.1-03 · Detectar prensagem e limitar dano por pressão na parede. T12.
 - [ ] P3.1-04 · Levantar rodas, capotar, estabilizar câmera e recuperar jogador e bots. T02 e T13.
 

@@ -41,7 +41,7 @@ assert(probe.allowed("P") and not probe.allowed(nil) and not probe.allowed("new"
 assert(probe.controls({key="P"},1) == 1 and probe.controls({key="P"},3) == -1)
 local gas, brake = probe.controls({key="P"},4)
 assert(gas == 0 and brake)
-assert(probe.allowed("O") and probe.speed("O") == 0)
+assert(probe.allowed("H") and probe.speed("H") == 0)
 for _, key in {"J","K","L"} do
     assert(probe.allowed("slow"..key) and probe.speed("slow"..key) < probe.speed(key))
 end
