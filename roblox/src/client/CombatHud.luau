@@ -16,7 +16,7 @@ return function(gui, car)
         return label
     end
     local function meter(name,attr,x,color)
-        local label = text(x,12,172)
+        local label = text(x,12,150)
         local bar = Instance.new("Frame")
         bar.BorderSizePixel = 0
         bar.Position = UDim2.fromScale(0,1)
@@ -29,17 +29,29 @@ return function(gui, car)
         end
         car:GetAttributeChangedSignal(attr):Connect(refresh)
         refresh()
+        return label
     end
-    meter("VOCÊ","Life",-89,Color3.fromRGB(255,132,46))
-    meter("ALVO","TargetLife",89,Color3.fromRGB(35,165,255))
-    local notice = text(0,54,350)
+    local player = meter("VOCÊ","Life",-78,Color3.fromRGB(255,132,46))
+    local target = meter("ALVO","TargetLife",78,Color3.fromRGB(35,165,255))
+    local blue = meter("AZUL","BlueLife",0,Color3.fromRGB(35,165,255))
+    local red = meter("VERMELHO","RedLife",156,Color3.fromRGB(255,48,91))
+    local notice = text(0,54,370)
     local function message()
+        local bots = car:GetAttribute("Bots")
+        target.Visible = not bots
+        blue.Visible, red.Visible = bots == true, bots == true
+        player.Position = UDim2.new(0.5,if bots then -156 else -78,0,12)
         local result = car:GetAttribute("Result")
-        notice.Text = if result then result .. "   /   N   NOVO TREINO"
-            else car:GetAttribute("Impact") or "ACERTE A LATERAL DO CARRO AZUL"
+        local action = if bots then "N   REVANCHE" else "N   NOVO TREINO"
+        notice.Text = if result then result .. "   /   " .. action
+            elseif car:GetAttribute("Ready") then "ACELERE OU PRESSIONE ENTER PARA COMEÇAR"
+            elseif car:GetAttribute("Impact") then car:GetAttribute("Impact")
+            elseif bots then "ÚLTIMO CARRO COM VIDA VENCE"
+            else "ACERTE A LATERAL DO CARRO AZUL"
     end
-    car:GetAttributeChangedSignal("Result"):Connect(message)
-    car:GetAttributeChangedSignal("Impact"):Connect(message)
+    for _, attr in {"Bots","Ready","Result","Impact"} do
+        car:GetAttributeChangedSignal(attr):Connect(message)
+    end
     message()
     car:GetAttributeChangedSignal("HitTime"):Connect(function()
         notice.BackgroundColor3 = Color3.fromRGB(177,60,19)

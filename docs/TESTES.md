@@ -1,6 +1,6 @@
 # Validação do piloto
 
-Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio, pressione F5 e depois T para T01. O primeiro número no painel representa deriva e o segundo representa avanço. R volta à largada. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
+Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio, pressione F5, entre no treino com M e depois use T para T01. O primeiro número no painel representa deriva e o segundo representa avanço. R volta à largada. O resultado real de cada execução fica no [registro](REGISTRO.md), ligado à tarefa do [quadro](QUADRO.md). O [guia do PC](PC.md) explica como iniciar e parar cada modo.
 
 ## Camadas
 
@@ -43,4 +43,8 @@ Em Test solo na largada, use G com o carro parado. O teste acelera por 1,95 s, v
 
 ### T03 e T04 · Alvo fixo no Studio
 
-Abra Arena.rbxlx em Test solo. Use N e aguarde LOCAL. Pressione B sem tocar nas teclas de direção. A 96 studs/s, conferir 190 de vida no jogador, 170 no alvo e uma cobrança mesmo permanecendo encostado. Repita R e B. Esperar 180 e 140. No sétimo impacto, o alvo deve desaparecer com zero de vida, deixando o jogador com 130. N deve restaurar dois carros com 200, a largada e a mensagem inicial. Conferir também que uma aproximação lenta causa menos dano. Empate e crédito único são cobertos por combat.test.luau. O caso entre bots depende de P3.
+Abra Arena.rbxlx em Test solo. Pressione M, aguarde um segundo e use N e aguarde LOCAL. Pressione B sem tocar nas teclas de direção. A 96 studs/s, conferir 190 de vida no jogador, 170 no alvo e uma cobrança mesmo permanecendo encostado. Repita R e B. Esperar 180 e 140. No sétimo impacto, o alvo deve desaparecer com zero de vida, deixando o jogador com 130. N deve restaurar dois carros com 200, a largada e a mensagem inicial. Conferir também que uma aproximação lenta causa menos dano. Empate e crédito único são cobertos por combat.test.luau. Para contatos entre bots, siga o roteiro de combate abaixo.
+
+### T04 e T05 · Combate solo
+
+Na abertura, verificar três vidas em 200 e ausência de ataques até a largada. Pressionar Enter e observar os bots sem mover o jogador. Conferir aproximação, separação após cada batida, nova investida e mensagem de dano entre AZUL e VERMELHO. Alternar M para o treino e voltar após um segundo. Confirmar remoção dos carros anteriores. Reiniciar com N durante a disputa e verificar vidas, posições, contador e espera. No teste manual, mover-se entre os cones e encurralar um adversário para avaliar sua saída em ré. Cronômetro e espectador ficam em P3-02.

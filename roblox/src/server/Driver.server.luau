@@ -9,6 +9,7 @@ input.Name = "DriveInput"
 input.Parent = storage
 local simulate = require(storage.Shared.Simulate)
 local Training = require(script.Parent.Training)
+local Battle = require(script.Parent.Battle)
 local drivers = {}
 
 -- Only the solo Studio pilot delegates physics. The server owns resets and T01.
@@ -24,13 +25,13 @@ end
 local function join(player)
     if drivers[player] then return end
     local car = vehicle.create("Car_" .. player.UserId)
-    drivers[player] = {car = car, training = Training.new(car), last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
+    drivers[player] = {car = car, session = Battle.new(car), last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
 end
 players.PlayerAdded:Connect(join)
 for _, p in players:GetPlayers() do join(p) end
 players.PlayerRemoving:Connect(function(p)
     if drivers[p] then
-        drivers[p].training:destroy()
+        drivers[p].session:destroy()
         drivers[p].car:Destroy()
     end
     drivers[p] = nil
@@ -41,12 +42,22 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
     local now = time()
     if not d or (now - d.last < 0.01 and reset == nil) or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
     d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
-    if (reset == true or reset == "new" or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
-        if reset == "new" or d.car:GetAttribute("Result") then
-            d.training:reset()
+    if reset == "start" and d.car:GetAttribute("Bots") then
+        d.session:start(now)
+        return
+    end
+    local switch = reset == "mode"
+    if (switch or reset == true or reset == "new" or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
+        if switch then
+            local nextMode = if d.car:GetAttribute("Bots") then Training else Battle
+            d.session:destroy()
+            d.session = nextMode.new(d.car)
+            d.localDrive = nil
+        elseif reset == "new" or d.car:GetAttribute("Result") then
+            d.session:reset()
             d.localDrive = nil
         else
-            d.training:separate()
+            d.session:separate()
             d.car:SetAttribute("Impact", nil)
         end
         d.reset, d.origin, d.stopping = now, nil, false
@@ -67,7 +78,7 @@ end)
 run.PreSimulation:Connect(function(dt)
     for player, d in drivers do
         if d.car.Anchored then continue end
-        d.training:step(time())
+        d.session:step(time(),dt)
         if d.car.Anchored then
             d.car:SetAttribute("LocalDrive",false)
             d.localDrive = nil

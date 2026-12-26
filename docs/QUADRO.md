@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** P3-01 em andamento. Integrar as decisões dos bots à pista e validar os três pares de contato.
+**Última atualização em 26/12/2026.** P3-01 disponível para jogar. Colher feedback sobre a dificuldade e validar o fim de partida em P3-02.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T09 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -25,7 +25,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 ## P3 · Partida completa após P2
 
-- [ ] P3-01 · Criar dois bots usando os comandos do jogador e rotina de recuperação. T04 e T05.
+- [x] P3-01 · Criar dois bots usando os comandos do jogador e rotina de recuperação. T04 e T05.
 - [ ] P3-02 · Implementar fases da rodada, empate, espectador, placar e revanche. T05.
 - [ ] P3-03 · Testar dois clientes, autoridade do servidor, saída e entrada tardia. T06.
 

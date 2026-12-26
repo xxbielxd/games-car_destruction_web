@@ -1,5 +1,13 @@
 # Como acompanhar o jogo no Windows
 
+## Combate solo com dois bots
+
+Abra Arena.rbxlx em Test solo (F5). Clique na pista e acelere com W ou pressione Enter. Enquanto você não iniciar, os carros esperam. Você é o carro laranja. O azul persegue e o vermelho tenta antecipar a trajetória. Os dois podem disputar entre si. O painel mostra vida e último impacto. A rodada de teste termina quando você é eliminado ou os dois rivais são destruídos.
+
+- WASD dirige, espaço aciona o freio de mão e C alterna a câmera.
+- N reinicia a arena com três carros e 200 pontos de vida para cada um. R reposiciona o jogador e preserva a vida durante a disputa.
+- M alterna entre bots e treino fixo, reiniciando os carros. Use o treino para os ensaios B, T, U e G. Aguarde ao menos um segundo entre reinícios ou trocas.
+
 ## Preparar um novo PC
 
 Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox Studio**. O aplicativo Roblox Player sozinho não abre o projeto para desenvolvimento. Neste PC, o Studio já foi validado com a pista. O teste em Baseplate é opcional.
@@ -11,11 +19,11 @@ Para jogar as entregas locais, você precisa de uma conta Roblox e do **Roblox S
 
 ## Abrir uma entrega
 
-Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. T inicia o teste automático de cinco segundos e freia ao final. Este protótipo é solo.
+Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Arena.rbxlx`. Gere o arquivo conforme abaixo. No editor é normal ver apenas o piso. O carro e o circuito aparecem ao pressionar F5. Clique na pista para dar foco. Use W para acelerar, S para frear e dar ré, A/D para virar em movimento, espaço para frear, botão direito para olhar em volta e R para voltar à largada. No treino fixo (M), T inicia o teste automático de cinco segundos e freia ao final. Este protótipo é solo.
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
 - Para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
-- A partir de P3, escolha **Server & Clients**, selecione **2 clientes** e pressione **F7**. Aguarde o servidor e as duas janelas. Alterne o foco para controlar um carro de cada vez. Compare o placar e a vida. Encerre as sessões com **End Session**. Veja os [modos de teste oficiais](https://create.roblox.com/docs/studio/testing-modes).
+- Somente após P3-03, escolha **Server & Clients**, selecione **2 clientes** e pressione **F7**. Aguarde o servidor e as duas janelas. Alterne o foco para controlar um carro de cada vez. Compare o placar e a vida. Encerre as sessões com **End Session**. Veja os [modos de teste oficiais](https://create.roblox.com/docs/studio/testing-modes).
 
 ## Gerar no Windows x64
 
@@ -30,21 +38,21 @@ O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1)
 
 ## Comparar a direção
 
-No Studio solo, confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
+No Studio solo, pressione M para entrar no treino e confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
 
 ## Qual carro testar
 
-O mesmo build gera duas opções no diretório roblox/build. Abra Arena.rbxlx para a direção aprovada ou Arena-Raycer.rbxlx para a suspensão Raycer. Use F5 em Test solo e confira PISTA 01 ou RAYCER no painel. A cópia antiga Arena-Direcao.rbxlx deste PC corresponde à direção aprovada e não é recriada pelo build.
+O mesmo build gera duas opções no diretório roblox/build. Abra Arena.rbxlx para a direção aprovada ou Arena-Raycer.rbxlx para a suspensão Raycer. Use F5 em Test solo e confira ARENA ou RAYCER no painel. A cópia antiga Arena-Direcao.rbxlx deste PC corresponde à direção aprovada e não é recriada pelo build.
 
 Para comparar, mantenha a câmera SUAVE, use R e faça a mesma sequência entre os cones. Compare um toque leve em A/D, uma curva sustentada e a correção após soltar a tecla. Restaure com R antes de U. Espaço no Raycer é freio comum, sem função de derrapagem. T no Raycer usa simulação local.
 
 ## Freio de mão na versão principal
 
-Use Arena.rbxlx gerado pelo build atual. Arena-Drift.rbxlx é a cópia local aberta para esta avaliação. Em Test solo, acelere com W, entre na curva com A ou D e segure espaço por cerca de meio segundo. Solte espaço e alinhe o carro. Repita devagar e depois acima de 70 studs/s. Em reta, espaço freia. Para uma demonstração automática, pressione R, aguarde LOCAL e aperte G parado. WASD e espaço cancelam a demonstração. O Raycer continua com freio comum.
+Use Arena.rbxlx gerado pelo build atual. Use M para os ensaios automáticos no treino fixo. Em Test solo, acelere com W, entre na curva com A ou D e segure espaço por cerca de meio segundo. Solte espaço e alinhe o carro. Repita devagar e depois acima de 70 studs/s. Em reta, espaço freia. Para uma demonstração automática, pressione R, aguarde LOCAL e aperte G parado. WASD e espaço cancelam a demonstração. O Raycer continua com freio comum.
 
 ## Treino de impacto
 
-Abra Arena.rbxlx no Studio em Test solo. O alvo azul é fixo e fica atravessado no fim da reta. Ambos começam com 200 de vida. Acerte a lateral com a frente do carro laranja. O painel superior indica vida restante, velocidade de aproximação e pontos perdidos por carro.
+Abra Arena.rbxlx no Studio em Test solo e pressione M. O alvo azul é fixo e fica atravessado no fim da reta. Ambos começam com 200 de vida. Acerte a lateral com a frente do carro laranja. O painel superior indica vida restante, velocidade de aproximação e pontos perdidos por carro.
 
 - **B** inicia uma investida automática com o carro parado na largada. WASD e espaço interrompem o ensaio.
 - **R** recoloca o carro na largada mantendo as vidas durante o treino. Após um resultado final, R também reinicia as vidas.

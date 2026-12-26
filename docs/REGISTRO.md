@@ -105,3 +105,12 @@ Em roblox/src/server, Training.luau mede a separação dos chassis e decide o da
 ### 2026-12-26 · P3-01 · Decisões de direção dos bots
 
 D14 · Usar os controles contínuos de Simulate em vez de mover os bots diretamente. roblox/src/shared/BotBrain.luau calcula direção e aceleração, escolhe alvos e alterna ré e saída de bloqueios. roblox/tests/bots.test.luau passou a 30, 60 e 120 Hz e validou os três pares de contato. Todas as suítes e os dois builds passaram. Próximo passo — ligar os carros à pista.
+
+### 2026-12-26 · P3-01 · Combate solo no Studio
+
+D15 · O modo padrão agora coloca o jogador contra dois rivais que também podem se atacar. O azul persegue diretamente e o vermelho antecipa mais o movimento. Em roblox/src/server, Battle.luau controla a partida e os bots, Contact.luau mede os impactos também usados por Training.luau e Driver.server.luau alterna os modos. Em roblox/src/client, Startup.client.luau lê os atalhos e CombatHud.luau mostra vida, dano, abates e resultado.
+
+- T04 e T05 parciais no Studio · Houve dano nos três carros. O painel registrou 9 pontos perdidos pelo jogador e pelo vermelho no mesmo impacto. Os bots circulavam demais perto do alvo. Acrescentamos ré para realinhamento em BotBrain.luau e teste de regressão em bots.test.luau.
+- Após o ajuste, as vidas de jogador, azul e vermelho passaram de 181/135/169 para 181/69/120. Os bots podem duelar por algum tempo enquanto o jogador fica parado. Avaliar a frequência com o jogador dirigindo.
+- N restaurou os três carros com 200 de vida. M e B repetiram o ensaio contra o alvo fixo a 96 studs/s com vidas 190/170. M retornou à arena com três carros aguardando a largada.
+- Suítes Luau e builds padrão e Raycer passaram. Ainda falta observar a recuperação junto à parede no Studio e jogar até o fim para validar eliminações, crédito e resultado em P3-02.

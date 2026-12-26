@@ -1,6 +1,6 @@
 # Car Destruction Arena · Roblox
 
-**Fase atual — pista de testes.** Veja [como gerar o arquivo local](docs/PC.md) e abra `roblox/build/Arena.rbxlx` no Roblox Studio. Pressione F5 para iniciar.
+**Fase atual — combate solo contra dois bots.** Veja [como gerar o arquivo local](docs/PC.md) e abra `roblox/build/Arena.rbxlx` no Roblox Studio. Pressione F5 e acelere com W ou aperte Enter para começar. N reinicia o combate. M alterna entre os bots e o treino com alvo fixo.
 
 1. [Leia o plano do jogo e do piloto](PLANO.md) para entender a partida e a ordem das entregas.
 2. [Prepare o PC](docs/PC.md) para jogar localmente e acompanhar o desenvolvimento.

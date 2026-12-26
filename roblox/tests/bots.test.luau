@@ -34,3 +34,14 @@ assert(combat.contact(p3,1,true,blue,red,80,1,1))
 assert(not combat.contact(p3,3,true,blue,red,80,1,1))
 assert(player.life == 160 and blue.life == 160 and red.life == 180)
 print("Bots: pursuit, steering, recovery and three contact pairs OK")
+
+-- A moving car can orbit a stationary opponent without detecting a stall.
+for _, hz in {30,60,120} do
+    local bot = brain.new(1)
+    for _ = 1,hz do brain.controls(bot,1/hz,math.pi/2,24,26) end
+    local gas, steering = brain.controls(bot,1/hz,1,-16,29)
+    assert(gas == -1 and steering < 0)
+    brain.controls(bot,1/hz,0,-18,32)
+    assert(brain.controls(bot,1/hz,0,-18,32) > 0)
+end
+print("Bots: orbit recovery OK")

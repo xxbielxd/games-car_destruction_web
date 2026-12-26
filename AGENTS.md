@@ -29,3 +29,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P1-02 · D11 e D12 no registro. Arcade com máxima de 96 studs/s e freio de mão progressivo. G demonstra a derrapagem no Studio solo.
 - 2026-12-26 · P2-01 · Combat.luau contém as regras de vida e dano. Manter uma janela do Studio para o teste atual, fechar sessões de teste anteriores ao trocar de versão e preservar edições.
 - 2026-12-26 · P2-02 e P2-03 · Treino solo validado. B executa investida, R reposiciona e N renova o treino. Repetir T04 em P3 com bots.
+- 2026-12-26 · P3-01 · Arena solo com dois bots por padrão. W ou Enter inicia, N reinicia e M alterna o treino fixo. Ver D15 e os testes pendentes em [Registro](docs/REGISTRO.md).

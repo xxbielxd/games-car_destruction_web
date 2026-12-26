@@ -44,7 +44,13 @@ local speed = label(0.5,-65,240,48,24,orange)
 local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
 hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
 if not rayStep then
-    hint.Text = "WASD   DIRIGIR   /   ESPAÇO   FREIO DE MÃO   /   R   LARGADA   /   N   NOVO TREINO   /   B   BATIDA"
+    local function refreshHint()
+        hint.Text = if car:GetAttribute("Bots")
+            then "WASD   DIRIGIR   /   ESPAÇO   FREIO DE MÃO   /   R   LARGADA   /   N   REINICIAR   /   M   TREINO"
+            else "WASD   DIRIGIR   /   R   LARGADA   /   N   NOVO TREINO   /   B   BATIDA   /   M   BOTS"
+    end
+    car:GetAttributeChangedSignal("Bots"):Connect(refreshHint)
+    refreshHint()
 end
 local status = label(0.5,-116,300,32,15,orange)
 local held, taps = {}, {}
@@ -57,6 +63,15 @@ input.InputBegan:Connect(function(event, used)
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
     if event.KeyCode == key.N and not rayStep then pending = "new" end
+    if event.KeyCode == key.C then smooth = not smooth end
+    if event.KeyCode == key.M and not rayStep then pending = "mode" end
+    if car:GetAttribute("Bots") then
+        if event.KeyCode == key.Return and car:GetAttribute("Ready") then
+            remote:FireServer(0,0,false,"start")
+        end
+        if event.KeyCode == key.R then pending = true end
+        if event.UserInputType ~= Enum.UserInputType.MouseButton2 then return end
+    end
     if event.KeyCode == key.B and run:IsStudio() and not rayStep and car:GetAttribute("LocalDrive")
         and car.AssemblyLinearVelocity.Magnitude < 1 and not car:GetAttribute("Result") then
         trial = {impact = true, elapsed = 0, before = car:GetAttribute("TargetLife")}
@@ -70,7 +85,7 @@ input.InputBegan:Connect(function(event, used)
         trial = {start = car.CFrame, elapsed = 0}
         trialResult = "T02  /  CURVA LOCAL"
     end
-    if event.KeyCode == key.C then smooth = not smooth end
+
     if event.KeyCode == key.R then pending = true end
     if event.KeyCode == key.T and run:IsStudio() then
         if rayStep then
@@ -208,6 +223,10 @@ run.RenderStepped:Connect(function(dt)
     local sliding = marks ~= nil and car.Position.Y < 1.5 and drive.sliding(
         velocity:Dot(car.CFrame.LookVector), velocity:Dot(car.CFrame.RightVector))
     if marks then marks(sliding, false) end
+    if car:GetAttribute("Bots") then
+        status.Text = if sliding then "DERRAPANDO" else string.format("ARENA    /    ABATES   %d",car:GetAttribute("Kills") or 0)
+        return
+    end
     local mode = if smooth then "SUAVE" else "FIXA"
     status.Text = (if sliding then "DERRAPANDO" else nil) or trialResult or car:GetAttribute("Test") or ((if rayStep then "RAYCER  /  " else "PISTA 01  /  ") .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
 end)
