@@ -7,12 +7,23 @@ local vehicle = require(script.Parent.Vehicle)
 local input = Instance.new("RemoteEvent")
 input.Name = "DriveInput"
 input.Parent = storage
+local simulate = require(storage.Shared.Simulate)
 local drivers = {}
+
+-- Only the solo Studio pilot delegates physics. The server owns resets and T01.
+local function updateOwner(player, d)
+    local solo = run:IsStudio() and #players:GetPlayers() == 1 and not d.testStart and not d.stopping
+    if time() - d.reset < 0.15 then solo = false end
+    if d.localDrive == solo then return end
+    d.localDrive, d.wheel = solo, 0
+    d.car:SetNetworkOwner(if solo then player else nil)
+    d.car:SetAttribute("LocalDrive", solo)
+end
 
 local function join(player)
     if drivers[player] then return end
     local car = vehicle.create("Car_" .. player.UserId)
-    drivers[player] = {car = car, last = -1, reset = -2, gas = 0, steer = 0, brake = false}
+    drivers[player] = {car = car, last = -1, wheel = 0, reset = -2, gas = 0, steer = 0, brake = false}
 end
 players.PlayerAdded:Connect(join)
 for _, p in players:GetPlayers() do join(p) end
@@ -24,11 +35,17 @@ end)
 input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
     local d = drivers[player]
     local now = time()
-    if not d or now - d.last < 0.02 or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
+    if not d or (now - d.last < 0.01 and reset == nil) or not drive.axis(gas) or not drive.axis(steer) or type(brake) ~= "boolean" then return end
     d.last, d.gas, d.steer, d.brake = now, gas, steer, brake
     if (reset == true or (reset == "T01" and run:IsStudio())) and now - d.reset >= 1 then
         d.reset, d.origin, d.stopping = now, nil, false
         d.testStart = if reset == "T01" then now else nil
+        if d.localDrive then
+            d.localDrive = false
+            d.car:SetNetworkOwner(nil)
+            d.car:SetAttribute("LocalDrive", false)
+        end
+        d.wheel = 0
         d.car:SetAttribute("Test", if d.testStart then "T01  /  REPOUSO" else nil)
         d.car.CFrame = CFrame.new(0,1.24,120)
         d.car.AssemblyLinearVelocity = Vector3.zero
@@ -37,7 +54,9 @@ input.OnServerEvent:Connect(function(player, gas, steer, brake, reset)
 end)
 
 run.PreSimulation:Connect(function(dt)
-    for _, d in drivers do
+    for player, d in drivers do
+        updateOwner(player, d)
+        if d.localDrive then continue end
         if time() - d.last > 0.35 then d.gas, d.steer, d.brake = 0, 0, true end
         local car = d.car
         if d.testStart then
@@ -64,11 +83,6 @@ run.PreSimulation:Connect(function(dt)
             d.gas, d.steer, d.brake = 0, 0, true
             d.stopping = velocity.Magnitude > 0.5
         end
-        local forward = car.CFrame.LookVector * Vector3.new(1,0,1)
-        if forward.Magnitude < 0.1 then continue end
-        forward = forward.Unit
-        local speed = drive.step(velocity:Dot(forward), d.gas, d.brake, dt)
-        car.AssemblyLinearVelocity = forward * speed + Vector3.yAxis * velocity.Y
-        car.AssemblyAngularVelocity = Vector3.yAxis * drive.turn(speed, d.steer)
+        d.wheel = simulate(car, d.wheel, d.gas, d.steer, d.brake, dt)
     end
 end)

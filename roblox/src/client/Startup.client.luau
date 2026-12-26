@@ -3,6 +3,9 @@ local input = game:GetService("UserInputService")
 local run = game:GetService("RunService")
 local remote = game:GetService("ReplicatedStorage"):WaitForChild("DriveInput")
 local car = workspace:WaitForChild("Car_" .. player.UserId)
+local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local drive = require(shared:WaitForChild("Drive"))
+local simulate = require(shared:WaitForChild("Simulate"))
 local camera = workspace.CurrentCamera
 local gui = Instance.new("ScreenGui")
 gui.Name = "Cockpit"
@@ -27,16 +30,23 @@ end
 
 local orange = Color3.fromRGB(255,161,61)
 local speed = label(0.5,-65,240,48,24,orange)
-local hint = label(0.5,-22,558,40,14,Color3.new(1,1,1))
-hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     T   TESTE"
+local hint = label(0.5,-22,640,40,14,Color3.new(1,1,1))
+hint.Text = "WASD   DIRIGIR     /     ESPAÇO   FREAR     /     R   REINICIAR     /     C   CÂMERA     /     T   TESTE"
 local status = label(0.5,-116,300,32,15,orange)
 local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
+local smooth, cameraAngle = true, nil
+local trial, trialResult
 local key = Enum.KeyCode
 input.InputBegan:Connect(function(event, used)
     if used then return end
     held[event.KeyCode] = true
     taps[event.KeyCode] = true
+    if event.KeyCode == key.U and run:IsStudio() and car:GetAttribute("LocalDrive") and car.AssemblyLinearVelocity.Magnitude < 1 then
+        trial = {start = car.CFrame, elapsed = 0}
+        trialResult = "T02  /  CURVA LOCAL"
+    end
+    if event.KeyCode == key.C then smooth = not smooth end
     if event.KeyCode == key.R then pending = true end
     if event.KeyCode == key.T and run:IsStudio() then pending = "T01" end
     if event.UserInputType == Enum.UserInputType.MouseButton2 then
@@ -55,29 +65,70 @@ end)
 input.WindowFocusReleased:Connect(function()
     table.clear(held)
     table.clear(taps)
-    pending = nil
+    pending, trial, trialResult = nil, nil, nil
     release()
 end)
 local function axis(a,b)
     return (if held[a] or taps[a] then 1 else 0) - (if held[b] or taps[b] then 1 else 0)
 end
-local timer = 0
-run.RenderStepped:Connect(function(dt)
+local timer, wheel = 0, 0
+local lastGas, lastSteer, lastBrake
+run.PreSimulation:Connect(function(dt)
+    local gas = axis(key.W, key.S)
+    local steer = axis(key.D, key.A)
+    local brake = (held[key.Space] or taps[key.Space]) == true
+    table.clear(taps)
     timer += dt
-    if timer >= 0.05 then
-        remote:FireServer(axis(key.W,key.S), axis(key.D,key.A), (held[key.Space] or taps[key.Space]) == true, pending)
-        table.clear(taps)
+    local localDrive = car:GetAttribute("LocalDrive")
+    if pending or not localDrive or gas ~= 0 or steer ~= 0 or brake then
+        trial, trialResult = nil, nil
+    end
+    if trial then
+        trial.elapsed += dt
+        local t = trial.elapsed
+        gas = if t < 1.8 then 1 else 0
+        steer = if t >= 1 and t < 1.5 then 1 else 0
+        brake = t >= 1.8
+        if t >= 2.8 then
+            local delta = trial.start:PointToObjectSpace(car.Position)
+            local ok = delta.X > 3 and -delta.Z > 20 and car.AssemblyLinearVelocity.Magnitude < 1
+            trialResult = string.format("T02  /  %s   X %.1f   Z %.1f", if ok then "OK" else "FALHA", delta.X, -delta.Z)
+            print(trialResult)
+            trial = nil
+        end
+    end
+    if pending then
+        wheel, yaw, cameraAngle = 0, 0, nil
+    elseif localDrive then
+        wheel = simulate(car, wheel, gas, steer, brake, dt)
+    else
+        wheel = 0
+    end
+    local changed = gas ~= lastGas or steer ~= lastSteer or brake ~= lastBrake
+    if pending or (not localDrive and (changed or timer >= 0.1)) then
+        remote:FireServer(gas, steer, brake, pending)
+        lastGas, lastSteer, lastBrake = gas, steer, brake
         timer, pending = 0, nil
     end
+end)
+
+run.RenderStepped:Connect(function(dt)
     yaw = if orbit then yaw - input:GetMouseDelta().X * 0.009 else yaw * math.exp(-7*dt)
     local center = car.Position + Vector3.yAxis * 1.6
-    local heading = car.CFrame.LookVector * Vector3.new(1,0,1)
-    if heading.Magnitude < 0.01 then return end
-    local view = CFrame.lookAt(center,center + heading) * CFrame.Angles(0,yaw,0)
+    local heading = car.CFrame.LookVector
+    local target = math.atan2(-heading.X, -heading.Z)
+    cameraAngle = if smooth and cameraAngle then drive.follow(cameraAngle, target, dt) else target
+    local view = CFrame.new(center) * CFrame.Angles(0, cameraAngle + yaw, 0)
+    local eye = view * (if smooth then Vector3.new(0,8,21) else Vector3.new(0,7,19))
+    local aim = view * Vector3.new(0,0,-6)
+    if smooth then
+        aim = aim:Lerp(center + heading * 7, math.exp(-math.abs(yaw) * 3))
+    end
     camera.CameraType = Enum.CameraType.Scriptable
-    camera.CFrame = CFrame.lookAt(view * Vector3.new(0,7,19), view * Vector3.new(0,0,-6))
+    camera.CFrame = CFrame.lookAt(eye, aim)
     camera.Focus = CFrame.new(center)
     speed.Text = string.format("%03d   STUDS/S", math.round(car.AssemblyLinearVelocity.Magnitude))
-    status.Text = car:GetAttribute("Test") or "ARENA    /    PISTA 01"
+    local mode = if smooth then "SUAVE" else "FIXA"
+    status.Text = trialResult or car:GetAttribute("Test") or ("PISTA 01  /  " .. mode .. (if car:GetAttribute("LocalDrive") then "  /  LOCAL" else "  /  SERVIDOR"))
 end)
 print("[Arena] Cliente pronto")

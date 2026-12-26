@@ -28,3 +28,7 @@ Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. No Studio,
 Em cada execução registrar data, ID, revisão ou arquivos testados, modo, passos, esperado, observado, resultado e link da captura ou trecho do Output quando útil. Usar **passou**, **falhou**, **bloqueado** ou **não executado**. Em falha, criar item no quadro, registrar reprodução mínima, escrever o teste de regressão, corrigir e repetir o cenário e a suíte. Em mudanças apenas de documentação, validar links, IDs, diff e preservação do arquivo web.
 
 Para avaliar a direção, responder depois da volta de teste se foi possível mirar em uma lateral, corrigir uma curva sem perder o carro e entender por que perdeu vida. Registrar o problema mais incômodo antes de escolher o próximo ajuste.
+
+### T02 · Comparação de direção
+
+Na largada, pressione U em Studio solo com LOCAL no painel. A rotina acelera, vira à direita por meio segundo e freia. Aprova deslocamento local à direita acima de 3 studs, avanço acima de 20 e velocidade final abaixo de 1 stud/s. Repita manualmente com A/D a 40 e a 80 studs/s, alternando C. Observe correções pequenas e retorno após soltar a tecla. O ensaio U não cobre latência de teclado nem substitui a avaliação manual. O teste handling.test.luau verifica giro, aderência, retorno, amortecimento na passagem por 180 graus e consistência entre taxas de atualização.

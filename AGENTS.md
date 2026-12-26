@@ -24,3 +24,4 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 - 2026-12-26 · P0-01 e P0-02 · Arquivo web e planejamento inicial. [Registro](docs/REGISTRO.md).
 - 2026-12-26 · P0-04 · Execute .\roblox\build.ps1 para testes e geração. Em clone novo, primeiro .\roblox\setup.ps1. [Ambiente](docs/PC.md).
 - 2026-12-26 · P1-01 e P1-02 · T inicia medição no Studio, R restaura a largada. Validar T02 antes do combate.
+- 2026-12-26 · P1-02 · C compara câmeras e U testa curva no Studio solo. Consultar D08 e D09 antes de mudar a propriedade de rede ou o chassi.

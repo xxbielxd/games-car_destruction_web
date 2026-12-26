@@ -27,3 +27,7 @@ Na raiz do clone atualizado, use PowerShell. Na primeira vez, execute setup. Nas
 ```
 
 O setup baixa [Rojo 7.8.1](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1) e [Luau 0.751](https://github.com/luau-lang/luau/releases/tag/0.751) para roblox/.tools e verifica SHA256 antes de extrair. O build roda os testes, compila os scripts e gera roblox/build/Arena.rbxlx. Só abra se o build terminar com sucesso. As duas pastas geradas ficam fora do Git. O Studio não exige plugin para abrir o arquivo.
+
+## Comparar a direção
+
+No Studio solo, confirme LOCAL no painel. C alterna SUAVE e FIXA durante a volta. Faça a mesma passagem entre cones em cada câmera. Para repetir a curva automática, pressione R, aguarde LOCAL e aperte U com o carro parado. WASD ou espaço interrompem a manobra. T continua sendo o ensaio em linha reta no servidor. Se o Studio já estava aberto ao gerar a versão nova, reabra o arquivo atualizado sem sobrescrever o build com a sessão antiga.
