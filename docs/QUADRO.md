@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
+**Última atualização em 26/12/2026.** Prioridade para o bairro em P5-02 e P5-03. Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T21 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -59,7 +59,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P5 · Estudo e proposta de cidade
 
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [proposta](CIDADE.md) e D43. Somente o planejamento foi concluído.
-- [ ] P5-02 · Após P4-05 e P5-01, prototipar coleção por sessão, retirada segura e estacionamento em dois clientes. T18.
+- [ ] P5-02 · Em andamento por pedido do jogador antes da curva de P4-05. Reservas cobertas em Luau. Integrar garagem à cidade e testar vagas ocupadas no Studio com dois clientes. T18.
 - [x] P5-06 · Abrir o centro do cais atual, calçadas e becos a pé e de carro. T19 no cais em F5 e F7, D44. Para reconhecer esta versão, ver [Cais 07 no PC](PC.md#cais-07).
 - [ ] P5-03 · Após P5-02 e P5-06, ampliar o bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19 no bairro ampliado.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.

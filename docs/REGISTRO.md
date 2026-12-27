@@ -334,3 +334,9 @@ No segundo ensaio com dois clientes, T16 OK pelo botão Levantar e pela tecla 6,
 O jogador relatou que o teste parecia abrir a versão anterior. Em docs/PC.md registrei os sinais que distinguem o Cais 07 com circulação livre, o combate e a proposta de nove quadras. Em docs/QUADRO.md incluí a referência no item da circulação. O desenho do bairro com cinema ainda não corresponde ao lugar gerado nesta revisão.
 
 Conferi a janela única de Arena.rbxlx, o servidor local e o plugin com roblox/dev.ps1 -Check. O arquivo gerado inclui QuayTrial, Cruzar a praça e a medição T19. No F5 observei o piloto a pé no cais, as três fachadas e a faixa com a calçada livre. Deixei o jogador no controle. Esta verificação não repete o percurso de D44 nem comprova a curva manual de T16. Sem mudança em Luau. Vínculos locais, IDs, T00 a T21 e integridade de legacy conferidos. Retomar pelo quadro. Referência Git por P5-06.
+
+### 2026-12-26 · P5-02 · D47 · Reserva de vagas
+
+O jogador pediu a cidade da prévia no Roblox. Antecipamos a entrega de P5 sem dar por concluída a curva manual de P4-05. Em roblox/src/server/Parking.luau cada pedido tem identidade, dono, prazo e vaga. Separar a reserva curta da ocupação física permite reutilizar a vaga assim que o carro sai, mantendo a proteção entre escolha e colocação. Em docs/CIDADE.md consta o caminho do módulo.
+
+Em roblox/tests/parking.test.luau simulei disputa da última vaga, dono incorreto, obstrução após a reserva, expiração, repetição, falha de montagem e resposta atrasada. Iniciador, 25 suítes, compilação e três builds passaram. O módulo ainda não altera a partida. Integrar consulta física, coleção e nova planta e conferir T18 no Studio. Referência Git por P5-02.

@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P5-02 · D47 no [registro](docs/REGISTRO.md). Parking reserva por identidade de pedido. Revalidar o espaço antes de colocar o carro sem suspender a execução do servidor. Ver T18.
+
 - 2026-12-26 · P4-05 · D45 no [registro](docs/REGISTRO.md). Separar a remoção da solda e o reposicionamento do piloto no café. Repetir T16 com 6 e Levantar na fila. Conferir a altura no Studio.
 
 - 2026-12-26 · P5-06 · D44 no [registro](docs/REGISTRO.md). Calçadas e praça abertas. U no Studio mede T19. Preservar os grupos CaisPilot e CaisCar, o piso contínuo e o limite externo compartilhado. Repetir em F7 com um piloto parado na chegada.
