@@ -84,6 +84,7 @@ end
 
 local function clearMotion(d)
     d.wheel,d.gas,d.steer,d.brake,d.last,d.lap=0,0,0,false,-1,nil
+    d.car:SetAttribute("Tour",nil)
     d.car:SetAttribute("Lap",nil)
 end
 
@@ -352,6 +353,7 @@ function Pool:input(d,now,gas,steer,brake,reset)
     d.last,d.gas,d.steer,d.brake=now,gas,steer,brake
     if gas~=0 or steer~=0 or brake then
         d.lap=nil
+        d.car:SetAttribute("Tour",nil)
         d.car:SetAttribute("Lap",nil)
     end
 end
@@ -363,6 +365,8 @@ function Pool:tour(d,now,coast)
     d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
     d.car.CFrame=frame
     d.lap=tour.new(coast,now)
+    d.tourNumber=(d.tourNumber or 0)+1
+    d.car:SetAttribute("Tour",d.lap.name.." #"..d.tourNumber)
     d.car:SetAttribute("Lap","CINE 07    /    VIA "..d.lap.name)
 end
 
@@ -450,6 +454,7 @@ function Pool:step(d,now,dt)
         local waiting,result=d.lap.waiting,nil
         g,s,b,result=tour.step(d.lap,now,p.X-h.origin,p.Z,f.X,f.Z,speed,traffic(car,d.lap,speed))
         if result then
+            car:SetAttribute("Tour",nil)
             car:SetAttribute("Lap","CINE 07  /  "..d.lap.name.."  /  "..result)
             d.lap=nil
         elseif waiting~=d.lap.waiting then

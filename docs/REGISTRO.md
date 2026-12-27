@@ -13,6 +13,7 @@
 | [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras e mapa com destino e veículo estacionado |
 | [MotorPool](../roblox/src/server/MotorPool.luau), [Parking](../roblox/src/server/Parking.luau) e [teste](../roblox/tests/parking.test.luau) | Carros urbanos, portas e reservas. checkLayout testa recuperação de montagem e checkLast disputa a última vaga em F7 |
 | [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas até o cinema, velocidade de aproximação e frenagem diante de outro carro |
+| [CityMetrics](../roblox/src/client/CityMetrics.luau) e [teste](../roblox/tests/citymetrics.test.luau) | Leitura de desempenho do cliente, câmera e apoio no piso durante T19 no Studio |
 | [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
 | [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
@@ -368,3 +369,20 @@ Atualizei AGENTS, o mapa, o quadro e T18. O iniciador, as 26 suítes, a compila�
 Em F7, T percorreu 75,5 studs. E deixou o primeiro piloto ao lado do carro. O passeio L do segundo bateu no carro parado, continuou acelerando e terminou em FALHA aos 36 s. MotorPool agora consulta o espaço à frente do para-choque nos passeios. CityTour considera a distância de frenagem e dá três segundos para a passagem liberar. Se a via continuar ocupada, interrompe o passeio com o carro parado. O motorista pode assumir a qualquer momento. A consulta só considera carros urbanos. Direção livre, travessia a pé e combate seguem iguais. A primeira reta da orla agora permite atingir 96 studs/s para a medição de T19.
 
 Na repetição, o primeiro piloto permaneceu em pé. O segundo freou com espaço visível, mostrou AGUARDANDO VIA e depois VIA OCUPADA. Após G no primeiro e novo L no segundo, o painel confirmou ORLA OK no Cine 07. A retomada antes do limite ficou coberta pela simulação. tour.test verifica as duas rotas, as paradas a três distâncias e a velocidade da reta em 30, 60 e 120 Hz. Atualizei o mapa, AGENTS, PC, T19 e quadro. Próximo passo, medir quadro, memória e continuidade do piso durante os passeios. Referência Git por P5-03.
+
+### 2026-12-26 · P5-03 · D51 · Medição local dos passeios
+
+MotorPool identifica cada viagem separadamente e limpa a identificação ao cancelar, reposicionar, descer ou terminar. Startup conecta CityMetrics apenas no Studio da Arena padrão. O cliente registra duração e intervalos entre quadros, pico de velocidade, trocas de câmera e ausência de asfalto sob o centro do chassi. A memória e a contagem de instâncias são lidas só nas extremidades da amostra. As leituras ficam na Saída local. A suíte citymetrics.test cobre percentil, quadro lento, mudança de câmera, ausência de piso, amostras inválidas e dados de memória indisponíveis.
+
+Em F5 no Brasa GT, quatro viagens consecutivas registraram 60,0 FPS em média cada, zero quadros sem piso e p95 entre 17,6 e 17,8 ms. A orla durou 17,18 e 17,80 s e a praça 22,53 e 22,95 s. O uso total de memória aumentou 28,6, 29,1, 25,8 e 16,4 MB durante essas viagens. Em outras duas saídas pela reta, toques de A e D interromperam L em movimento com pico de 96,1 studs/s e deslocamento para lados opostos. Uma volta completa no teclado segue como teste separado.
+
+Reiniciei o teste para também medir a memória do Luau e a quantidade de instâncias. Confirmei os dois destinos no painel. Todos os trechos seguintes tiveram 60,0 FPS e zero quadros sem piso.
+
+| Trecho | Tempo | p95 / pior quadro | Memória total em MB | Luau em MB | Instâncias |
+|---|---|---|---|---|---|
+| Embarque | 1,38 s | 17,8 / 18,7 ms | 2924,7 → 2925,4 | 2,7 → 2,8 | 67153 → 67183 |
+| Orla, duas trocas de câmera, 96,0 studs/s | 17,28 s | 17,7 / 18,6 ms | 2925,6 → 2930,1 | 2,3 → 2,6 | 67183 → 67183 |
+| Praça, 64,9 studs/s | 22,25 s | 17,7 / 18,8 ms | 2930,1 → 2959,7 | 2,9 → 2,4 | 67183 → 67180 |
+| Desembarque após cerca de 26 s parado | 1,42 s | 18,3 / 19,3 ms | 2976,5 → 2977,1 | 3,1 → 3,2 | 67182 → 67209 |
+
+O total subiu inclusive em repouso. A amostra curta não permite atribuir a variação a uma causa nem estimar capacidade. Repetir com T09. Atualizei o mapa, T19, AGENTS e o quadro. Conferidos o inicializador, as 27 suítes, compilação, três builds, links, IDs, sessões e legacy. Próximo passo, aproximar o carro de uma mesa ocupada na varanda. Referência Git por P5-03.

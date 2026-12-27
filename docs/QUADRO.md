@@ -61,7 +61,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [cidade](CIDADE.md) e D43.
 - [x] P5-02 · Coleção por sessão, 24 vagas e T18 em D47 a D49. Validados obstrução, falha de montagem, lotação com R, dois pedidos na mesma atualização e reuso da A12 após desconexão em F7.
 - [x] P5-06 · Abrir o centro do cais, calçadas e becos a pé e de carro. T19 no cais inicial em F5 e F7, D44. Para reconhecer a cidade de D48, ver [Cais 07 no PC](PC.md#cais-07).
-- [ ] P5-03 · Em andamento. Nove quadras, café e rotas ao cinema em D48. Bloqueio na avenida e nova tentativa em F7 validados em D50. Em T19 faltam volta manual com A/D, medidas de desempenho e aproximação da varanda com dois clientes.
+- [ ] P5-03 · Em andamento. Nove quadras e café em D48, bloqueio em F7 em D50, medições de quadro, memória, piso e câmera em D51. Em T19 faltam aproximar o carro da varanda em F7 e completar uma volta manual com A/D. Repetir a medição de memória em sessões longas com T09.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 

@@ -79,6 +79,7 @@ local club=if not rayStep and storage:FindFirstChild("Club") then require(script
 local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
+local cityMetrics=if club and run:IsStudio() then require(script.Parent:WaitForChild("CityMetrics")).attach(car) else nil
 local trial, trialResult
 local waitPush = false
 car:GetAttributeChangedSignal("LocalPush"):Connect(function()
@@ -318,6 +319,7 @@ local function subject()
 end
 
 run.RenderStepped:Connect(function(dt)
+    if cityMetrics then cityMetrics(dt,smooth) end
     if club and club.step(camera) then
         marks(false)
         feedback.step(dt,false,0,car)

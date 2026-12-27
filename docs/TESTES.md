@@ -94,6 +94,12 @@ Antes da chegada dos pilotos, o Studio executa MotorPool.checkLayout e marca Par
 
 ### T19 · Cidade e segurança dos pedestres
 
+**Leitura no cliente.** Em F5, abrir Janela → Saída e procurar T19. Usar 4, aguardar a porta fechar, iniciar L e alternar C duas vezes durante a viagem. Aguardar ORLA OK. Repetir com P até PRAÇA OK, depois E. Conferir os registros de embarque, das duas viagens e de desembarque. Cada viagem deve indicar zero quadros sem piso. A reta livre de L deve chegar perto de 96 studs/s. Uma rota interrompida também gera uma leitura, por isso conferir o destino no painel.
+
+Registrar duração, FPS médio, tempo abaixo do qual ficaram 95% dos quadros (p95), pior quadro e quantidade de mudanças de câmera com C. O teste procura o asfalto contínuo a até dois studs sob o centro do chassi a cada quadro. Não mede o apoio individual dos pneus.
+
+Comparar repetições no mesmo modo com o jogo em primeiro plano. A memória total inclui o Studio. Os campos Luau e instâncias mostram a memória da máquina virtual do cliente e a contagem geral de instâncias no começo e no fim. Observar os três números também após deixar o carro parado. Uma diferença isolada não basta para concluir que há vazamento.
+
 **Avenida ocupada.** Em F7, usar 4, T e esperar T16 OK no primeiro cliente. Descer com E e ficar junto ao carro. No segundo usar 4 e L. Exigir espaço entre os carros, pedestre em pé e mensagem AGUARDANDO VIA. Se o primeiro guardar o carro com G antes de três segundos de bloqueio, o passeio deve prosseguir. Com bloqueio prolongado, exigir VIA OCUPADA e controle manual. Guardar o carro do primeiro e repetir L até ORLA OK. A suíte tour.test simula também aproximações a diferentes velocidades e separações a 30, 60 e 120 Hz.
 
 **Travessia.** Em F5, pressionar U a pé na chegada e conferir se o piloto chega ao asfalto sem reaparecer na praça. Pressionar 4, esperar a transição e usar U sem acelerar. O servidor conduz três trajetos e só posiciona o carro no começo de cada trecho. Esperado T19 OK com 211 a 242 studs na praça, 165 a 195 na avenida leste e 38 a 41 na aproximação da parede fechada do café. O desvio lateral máximo é 1,5 stud. Dirigir ou frear interrompe a demonstração. Repetir T para testar a reta anterior.
