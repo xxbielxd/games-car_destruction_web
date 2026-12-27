@@ -52,7 +52,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
 - [ ] P4-05 · Em andamento. Em T16, caminhada, assento, animações de entrada e saída, reta e retorno do solo conferidos. Botão e tecla 6 mantêm a fila. Em D52, saída com e sem carro atrás da cadeira. D51 confirmou toques de A e D. Falta a curva contínua ao volante em direção livre.
-- [ ] P4-06 · Em andamento. T17 passou em D53. T06 teve desconexão em D54, entrada tardia e resultado em D55. D56 corrigiu câmera e volta após eliminação. Falta a batida pela Arena padrão.
+- [ ] P4-06 · Em andamento. T17 e T06 passaram na fila e na sala em D53 a D57, inclusive frontal, espectador e desconexão. Impedir que uma reserva solo sem largada bloqueie a próxima partida pronta. Repetir T17.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 
@@ -62,7 +62,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P5-02 · Coleção por sessão, 24 vagas e T18 em D47 a D49. Validados obstrução, falha de montagem, lotação com R, dois pedidos na mesma atualização e reuso da A12 após desconexão em F7.
 - [x] P5-06 · Abrir o centro do cais, calçadas e becos a pé e de carro. T19 no cais inicial em F5 e F7, D44. Para reconhecer a cidade de D48, ver [Cais 07 no PC](PC.md#cais-07).
 - [ ] P5-03 · Em andamento. Nove quadras e café em D48, via ocupada em F7 em D50, desempenho, piso e câmera em D51, varanda com dois jogadores em D52. Em T19 falta completar uma volta manual com A/D. Repetir a medição de memória em sessões longas com T09.
-- [ ] P5-04 · Em andamento. D53 a D56 cobrem fila em movimento, prazos, salas, terminais, garagem, estacionamento, telão e retorno de espectadores. Concluir o contato após a fila em T06 com P4-06.
+- [x] P5-04 · D53 a D57. T20 em F7 com fila ao volante, prazo, aceite, cancelamento, convite, terminais, garagem, café, estacionamento, cinema e retorno. Duelo com terceiro cliente no telão e na transmissão.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 
 ## Depois do piloto · propostas sem data

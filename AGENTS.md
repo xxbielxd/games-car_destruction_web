@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-27 · P4-06 e P5-04 · D57 no [registro](docs/REGISTRO.md). Club prepara os dois pilotos antes de ArenaRoom.joinPair publicar o placar. No Studio em F7, 2 e F em ambos. Após a contagem, T nos dois pilotos testa a frontal em T06.
+
 - 2026-12-27 · P4-06 · D56 no [registro](docs/REGISTRO.md). CrashView restaura a carroceria ao sair da arena. CameraArm usa os limites de Yard para manter piloto e espectador dentro do perímetro visual. Repetir T06 junto ao portão e aos contêineres.
 
 - 2026-12-27 · P5-04 · D55 no [registro](docs/REGISTRO.md). E imediato nos sete destinos atendidos e no veículo. Marquee informa o estado das fachadas e do Cine 07. Repetir T20 e T06.

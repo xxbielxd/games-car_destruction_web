@@ -93,6 +93,15 @@ function Room:grid()
     for i = 3,#self.roster do watch(self.roster[i],first.car) end
 end
 
+-- A confirmed pair enters a free arena together, without spawning a solo grid first.
+function Room:joinPair(orange,blue)
+    assert(#self.roster==0 and orange~=blue,"A dupla precisa de uma arena livre")
+    local first,second={car=orange},{car=blue}
+    self.roster={first,second}
+    self:grid()
+    return first,second
+end
+
 function Room:join(car)
     local d = {car=car}
     table.insert(self.roster,d)

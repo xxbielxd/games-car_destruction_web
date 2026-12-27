@@ -251,6 +251,12 @@ return function(car,cockpit)
     local function command(code)
         local mode=car:GetAttribute("Hub")
         if (mode=="Walk" or mode=="Drive") and code==key.M then toggleMap() return true end
+        if mode=="Match" and run:IsStudio() and code==key.T and car:GetAttribute("Versus") then
+            if car:GetAttribute("Phase")=="live" and car:GetAttribute("Slot")~=0 then
+                send("Frontal",car:GetAttribute("SessionId"))
+            end
+            return true
+        end
         if mode=="Walk" and run:IsStudio() and code==key.U then send("Cross") return true end
         if mode=="Walk" and run:IsStudio() and code==key.J then send("LastBay") return true end
         if mode=="Walk" and (code==key.Space or code==key.Six) and player:GetAttribute("CafeSeat") then

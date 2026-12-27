@@ -1,5 +1,6 @@
 local storage=game:GetService("ReplicatedStorage")
 local studio=game:GetService("RunService"):IsStudio()
+local frontal=studio and require(storage.Shared.StudioFrontal)
 local h=require(storage.Shared.Harbor)
 local Lineup=require(script.Parent.Lineup)
 local marquee=require(script.Parent.Marquee)
@@ -39,7 +40,7 @@ local function park(d)
     car.AssemblyLinearVelocity,car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
     car.CFrame=CFrame.new(h.origin,-45,0)
     for _,key in {"Bots","Ready","LocalDrive","Slot","Versus","Phase","Impact","Winner","Watching",
-        "Rolling","Test","Result","PushLoad","Duel","Reason","LocalPush","Lap","Bay"} do
+        "Rolling","Test","Result","PushLoad","Duel","Reason","LocalPush","Lap","Bay","FrontalAt"} do
         car:SetAttribute(key,nil)
     end
     vehicle.repair(car)
@@ -246,13 +247,33 @@ function Club:leave(player)
     self:refresh()
 end
 
-function Club:admit(d)
+function Club:prepare(d)
     self.pool:release(d)
     stow(d)
     d.player.ReplicationFocus=d.car
     d.mode="Match"
-    self.drivers[d.player]=self.room:join(d.car)
     d.car:SetAttribute("Hub","Match")
+end
+
+function Club:admit(d,other)
+    self:prepare(d)
+    if not other then
+        self.drivers[d.player]=self.room:join(d.car)
+        return
+    end
+    -- Duel publishes both life totals immediately. Both cars must have left the city.
+    self:prepare(other)
+    local first,second=self.room:joinPair(d.car,other.car)
+    self.drivers[d.player],self.drivers[other.player]=first,second
+    if studio then
+        for i,driver in {first,second} do
+            local car=driver.car
+            assert(driver.slot==i and not driver.session and not car:GetNetworkOwner(),"T06 largada")
+            assert(car:GetAttribute("OrangeLife")==first.stats.life
+                and car:GetAttribute("BlueLife")==second.stats.life,"T06 placar inicial")
+        end
+    end
+    self.room.duel:input(first,time(),first.car:GetAttribute("SessionId"),0,0,false,"start")
 end
 
 function Club:dispatch()
@@ -272,11 +293,7 @@ function Club:dispatch()
     -- A door may still be opening. Never consume half a party.
     local group=self.line:take(clock,function(id) return inCity(self.people[id]) end)
     if not group then return end
-    for _,id in group do self:admit(self.people[id]) end
-    if #group==2 then
-        local lead=self.room.roster[1]
-        self.room.duel:input(lead,time(),lead.car:GetAttribute("SessionId"),0,0,false,"start")
-    end
+    self:admit(self.people[group[1]],self.people[group[2]])
 end
 
 function Club:queue(d,key,arg,now)
@@ -314,6 +331,10 @@ function Club:action(p,key,arg)
     if key=="Back" and d.mode=="Match" then
         self:withdraw(d)
         onFoot(d)
+    elseif key=="Frontal" and studio and d.mode=="Match" then
+        local message=frontal.request(self.room.duel,self.drivers[p],arg,workspace:GetServerTimeNow())
+        if message then tell(message) end
+        return
     elseif queueActions[key] and inCity(d) then
         self:queue(d,key,arg,now)
     elseif key=="Back" and d.mode=="Drive" then

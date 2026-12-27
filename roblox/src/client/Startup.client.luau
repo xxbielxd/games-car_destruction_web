@@ -81,6 +81,8 @@ local held, taps = {}, {}
 local pending, orbit, yaw = nil, false, 0
 local smooth, cameraAngle = true, nil
 local cityMetrics=if club and run:IsStudio() then require(script.Parent:WaitForChild("CityMetrics")).attach(car) else nil
+local frontal=club and run:IsStudio() and require(shared:WaitForChild("StudioFrontal"))
+local cancelledAt
 local trial, trialResult
 local waitPush = false
 car:GetAttributeChangedSignal("LocalPush"):Connect(function()
@@ -204,6 +206,15 @@ run.PreSimulation:Connect(function(dt)
     local boost = not rayStep and (taps[key.LeftShift] or taps[key.RightShift])
         and car:GetAttribute("Phase")=="live" and car:GetAttribute("NitroCharge")
     if testInput then gas,steer,brake = testInput.gas,0,testInput.brake end
+    local start=frontal and car:GetAttribute("FrontalAt")
+    if start and start~=cancelledAt and car:GetAttribute("Phase")=="live" then
+        local now=workspace:GetServerTimeNow()
+        local manual=gas~=0 or steer~=0 or brake or pending~=nil or boost
+        local full=car:GetAttribute("OrangeLife")==200 and car:GetAttribute("BlueLife")==200
+        local throttle,slow=frontal.control(start,now,full,manual)
+        if manual or now>=start+3.6 then cancelledAt=start end
+        if throttle then gas,brake=throttle,slow end
+    end
     table.clear(taps)
     timer += dt
     local localDrive = car:GetAttribute("LocalDrive")
