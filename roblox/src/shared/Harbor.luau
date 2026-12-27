@@ -50,10 +50,13 @@ function H.near(x,y,z,tx,tz)
     return y>-2 and y<10 and (tx-x)^2+(tz-z)^2<=12^2
 end
 
--- Move behind the chair, clear of both the backrest and automatic reseating.
-function H.stand(x,z,frontX,frontZ)
+-- Prefer the back of the chair. Step sideways when a parked car blocks it.
+function H.stand(x,z,frontX,frontZ,clear)
     local px,pz=x-frontX*4.15,z-frontZ*4.15
-    if H.inBounds(px,pz) then return px,pz end
+    for _,offset in {0,6.5,-6.5,10,-10} do
+        local sx,sz=px-frontZ*offset,pz+frontX*offset
+        if H.inBounds(sx,sz) and (not clear or clear(sx,sz)) then return sx,sz end
+    end
 end
 
 -- The R6 root rests three studs above the pavement when both feet are down.

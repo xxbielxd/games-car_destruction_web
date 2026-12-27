@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P5-03 e P4-05 · D52 no [registro](docs/REGISTRO.md). Em F7, 6 em um cliente e 4 e U no outro testam a varanda. Repetir 6 com o carro junto ao encosto. Conferir T16 com espaço livre, além de altura e posição.
+
 - 2026-12-26 · P5-03 · D51 no [registro](docs/REGISTRO.md). CityMetrics mede 4, P, L e E no Studio. Em T19, verificar na Saída se houve quadros sem piso e conferir o resultado de cada rota na tela.
 
 - 2026-12-26 · P5-03 · D50 no [registro](docs/REGISTRO.md). Em T19, a reta inicial de L chega à velocidade máxima. Para bloquear o passeio em F7, usar 4, T e E em um cliente e 4 e L no outro. A frenagem automática vale só para P e L.

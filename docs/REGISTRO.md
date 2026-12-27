@@ -9,7 +9,7 @@
 | [Cidade](CIDADE.md) | Proposta de bairro, regras de estacionamento, viabilidade, hipótese de público e negócio |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
-| [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Travessia da praça, avenida leste, fachada e verificação do pedestre em T19 |
+| [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Praça, avenida leste, fachada, pedestre e aproximação da varanda ocupada em T19 |
 | [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras e mapa com destino e veículo estacionado |
 | [MotorPool](../roblox/src/server/MotorPool.luau), [Parking](../roblox/src/server/Parking.luau) e [teste](../roblox/tests/parking.test.luau) | Carros urbanos, portas e reservas. checkLayout testa recuperação de montagem e checkLast disputa a última vaga em F7 |
 | [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas até o cinema, velocidade de aproximação e frenagem diante de outro carro |
@@ -386,3 +386,13 @@ Reiniciei o teste para também medir a memória do Luau e a quantidade de instâ
 | Desembarque após cerca de 26 s parado | 1,42 s | 18,3 / 19,3 ms | 2976,5 → 2977,1 | 3,1 → 3,2 | 67182 → 67209 |
 
 O total subiu inclusive em repouso. A amostra curta não permite atribuir a variação a uma causa nem estimar capacidade. Repetir com T09. Atualizei o mapa, T19, AGENTS e o quadro. Conferidos o inicializador, as 27 suítes, compilação, três builds, links, IDs, sessões e legacy. Próximo passo, aproximar o carro de uma mesa ocupada na varanda. Referência Git por P5-03.
+
+### 2026-12-26 · P5-03 e P4-05 · D52 · Saída do café com um carro junto ao encosto
+
+Em F7, com o primeiro piloto na chegada, U confirmou T19 com 228,2, 184,7 e 39,5 studs e PÉ 0,00. Adicionei ao mesmo atalho no Studio uma aproximação da varanda em QuayTrial, Club e MotorPool. Com o piloto na mesa, o carro percorreu 52,9 studs e parou junto ao encosto. O piloto permaneceu sentado na mesma cadeira com a vida intacta e deslocamento de 0,00. Ao levantar com 6, apareceu dentro do capô, embora T16 indicasse OK em X -156,5, Y 3,0 e Z 163,0. O diagnóstico verificava a posição e a altura sem medir o espaço ocupado pelo carro.
+
+Harbor.stand procura a saída atrás da cadeira e, se necessário, nas laterais a 6,5 e 10 studs. Club consulta um volume de 4,6 × 5,6 × 4,6 studs antes de soltar o piloto e de novo ao reposicionar, ignorando apenas o próprio personagem. Quando falta espaço, avisa o jogador. T16 agora exige o entorno livre. Em harbor.test, simulei os dois lados livres separadamente e todas as saídas ocupadas nas quatro orientações. Em quay.test, medi as aproximações de ambos os lados da varanda nas três fileiras a 30, 60 e 120 Hz.
+
+Na repetição com dois clientes, T19 registrou VARANDA 52,9 e Δ 0,00. O primeiro piloto levantou pela lateral, fora do carro, com T16 OK em X -156,5, Y 3,0 e Z 156,5. Encerrei os clientes e restaurei o modo Teste. Em F5, com o espaço livre, usei 6, 2 e o botão Levantar. T16 confirmou a posição original em Z 163,0 e FILA 1 permaneceu visível.
+
+Atualizei AGENTS, mapa de arquivos, quadro, guia do PC e T16/T19. Conferi o iniciador, 27 suítes, compilação, três builds, links, IDs, histórico e legacy. Próximo passo em T16 e T19, retirar o carro com 4 e dar uma volta manual sustentando as curvas com A e D, passando pela praça e voltando ao estacionamento. Referência Git por P5-03.

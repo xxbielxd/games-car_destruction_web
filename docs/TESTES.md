@@ -94,6 +94,8 @@ Antes da chegada dos pilotos, o Studio executa MotorPool.checkLayout e marca Par
 
 ### T19 · Cidade e segurança dos pedestres
 
+**Varanda ocupada.** Em F7 com dois clientes, usar 6 na chegada do primeiro e aguardar LEVANTAR. No outro, usar 4 e então U. A aproximação começa a 60 studs do assento e deve terminar em T19 OK, VARANDA com 51,5 a 54 studs e Δ inferior a 0,5. Exigir o mesmo piloto, assento e vida. Manter o carro encostado, pressionar 6 no primeiro e verificar T16 OK, com o piloto ao lado, sem atravessar o capô. Repetir com o carro fora do caminho. O atalho U continua cobrindo a travessia original quando o outro piloto fica na praça.
+
 **Leitura no cliente.** Em F5, abrir Janela → Saída e procurar T19. Usar 4, aguardar a porta fechar, iniciar L e alternar C duas vezes durante a viagem. Aguardar ORLA OK. Repetir com P até PRAÇA OK, depois E. Conferir os registros de embarque, das duas viagens e de desembarque. Cada viagem deve indicar zero quadros sem piso. A reta livre de L deve chegar perto de 96 studs/s. Uma rota interrompida também gera uma leitura, por isso conferir o destino no painel.
 
 Registrar duração, FPS médio, tempo abaixo do qual ficaram 95% dos quadros (p95), pior quadro e quantidade de mudanças de câmera com C. O teste procura o asfalto contínuo a até dois studs sob o centro do chassi a cada quadro. Não mede o apoio individual dos pneus.
@@ -119,6 +121,8 @@ Comparar a versão de D42 com a proposta, alternando qual aparece primeiro para 
 Se o grupo de combate demorar mais por causa da navegação, rever atalhos e sinalização. Se os visitantes só entrarem no café ou cinema após instrução, testar outro motivo para voltar antes de acrescentar ruas. Interesse por itens gratuitos não comprova intenção de compra.
 
 ## T16 · A pé e ao volante
+
+Com um carro bloqueando o encosto, o servidor deve procurar uma lateral livre antes de soltar o piloto e conferir o espaço de novo antes de movê-lo. Com todas as saídas ocupadas, deve avisar e preservar o assento. O teste automático verifica também o espaço livre ao redor do piloto em pé. Ver T19 para reproduzir em dupla.
 
 Em F5, conferir piloto com capacete e membros visíveis, mapa de nove quadras e dois carros de exposição com rodas e teto alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Em ambas as saídas aguardar um segundo sem andar. Exigir T16 OK, Y próximo de 3, pés no chão atrás do encosto e a mesma posição na fila. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída da vaga. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro em vaga livre. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
 

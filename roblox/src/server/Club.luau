@@ -4,6 +4,7 @@ local h=require(storage.Shared.Harbor)
 local Lineup=require(script.Parent.Lineup)
 local promenade=require(script.Parent.Promenade)
 local Pool=require(script.Parent.MotorPool)
+local trial=require(script.Parent.QuayTrial)
 local pilot=require(script.Parent.Pilot)
 local vehicle=require(script.Parent.Vehicle)
 local Club={}
@@ -246,13 +247,22 @@ function Club:action(p,key,arg)
                 for _,other in self.people do
                     if other.mode=="Walk" and alive(other) then
                         local pos=other.root.Position
+                        local seat=other.hum.SeatPart
                         if math.abs(pos.X-h.origin)<10 and math.abs(pos.Z-h.crossing)<3 then
                             walker={root=other.root,origin=pos,hum=other.hum,life=other.hum.Health}
                             break
+                        elseif seat and seat:HasTag("CafeSeat") and seat.Occupant==other.hum then
+                            local route=trial.terrace(h,seat.Position.X-h.origin,seat.Position.Z,
+                                math.round(seat.CFrame.LookVector.X))
+                            if route then
+                                walker={root=other.root,origin=pos,hum=other.hum,life=other.hum.Health,
+                                    seat=seat,route=route}
+                                break
+                            end
                         end
                     end
                 end
-                if not walker then tell("Deixe o outro piloto a pé na chegada") return end
+                if not walker then tell("Outro piloto na chegada ou sentado no café") return end
             end
             self.pool:cross(d,now,walker)
         elseif d.mode=="Walk" and not d.hum.Sit then
@@ -265,18 +275,36 @@ function Club:action(p,key,arg)
         local seat=d.hum.SeatPart
         if not seat or seat.Occupant~=d.hum or not seat:IsDescendantOf(workspace.Cais07) then return end
         local center,f=seat.Position,seat.CFrame.LookVector
-        local x,z=h.stand(center.X-h.origin,center.Z,f.X,f.Z)
-        if not x then return end
+        -- The default query sees other pilots and cars even though they cannot collide.
+        local query=OverlapParams.new()
+        query.FilterDescendantsInstances={d.root.Parent}
+        query.MaxParts=1
+        local function clear(x,z)
+            local frame=CFrame.new(h.origin+x,3.2,z)
+            return #workspace:GetPartBoundsInBox(frame,Vector3.new(4.6,5.6,4.6),query)==0
+        end
+        local function exitPoint()
+            local x,z=h.stand(center.X-h.origin,center.Z,f.X,f.Z,clear)
+            return if x then Vector3.new(h.origin+x,3.2,z) else nil
+        end
+        local pos=exitPoint()
+        if not pos then tell("Saída bloqueada. Aguarde espaço para levantar.") return end
         leaveSeat(d)
         -- Let the client detach from the seat before sending the new position.
         local root,hum=d.root,d.hum
-        local pos=Vector3.new(h.origin+x,3.2,z)
         root.Anchored=true
         local function walking()
             return self.people[id]==d and d.mode=="Walk" and d.root==root and alive(d)
         end
         task.delay(0.09,function()
             if not walking() then return end
+            pos=exitPoint()
+            if not pos then
+                root.Anchored=false
+                if seat.Parent and not seat.Occupant then seat:Sit(hum) end
+                tell("A saída foi ocupada. Tente novamente.")
+                return
+            end
             root.Parent:PivotTo(CFrame.lookAt(pos,pos+f))
             root.AssemblyLinearVelocity,root.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
             hum:MoveTo(pos)
@@ -286,10 +314,10 @@ function Club:action(p,key,arg)
         end)
         if studio then
             task.delay(0.7,function()
-                if not walking() or d.lastAction~=now or hum.MoveDirection.Magnitude>0 then return end
+                if not pos or not walking() or d.lastAction~=now or hum.MoveDirection.Magnitude>0 then return end
                 local at=root.Position
                 local ok=not root.Anchored and not hum.SeatPart and not hum.Sit
-                    and h.standing(at.X-pos.X,at.Y,at.Z-pos.Z)
+                    and h.standing(at.X-pos.X,at.Y,at.Z-pos.Z) and clear(at.X-h.origin,at.Z)
                 tell(string.format("T16 %s   /   X %.1f   Y %.1f   Z %.1f",if ok then "OK" else "FALHA",
                     at.X-h.origin,at.Y,at.Z))
             end)

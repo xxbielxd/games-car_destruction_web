@@ -10,6 +10,13 @@ function Q.routes(h)
     }
 end
 
+-- Drive in from the street towards the back of the occupied chair.
+function Q.terrace(h,x,z,front)
+    local start=x-front*60
+    if math.abs(front)~=1 or not h.inBounds(start,z) then return nil end
+    return {name="VARANDA",x=start,z=z,dx=front,dz=0,brake=42,min=51.5,max=54,limit=4}
+end
+
 function Q.step(route,trial,age,x,z,speed)
     local a,b=x-route.x,z-route.z
     local dist=a*route.dx+b*route.dz

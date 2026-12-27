@@ -39,6 +39,15 @@ for _,x in {-274,-166} do
             local px,pz=h.stand(sx,sz,dx,dz)
             assert(h.inBounds(px,pz) and (px-sx)*dx+(pz-sz)*dz < -4)
             assert((px-x)^2+(pz-z)^2>9^2)
+            for _,side in {1,-1} do
+                local function open(cx,cz)
+                    local lateral=(cz-pz)*dx-(cx-px)*dz
+                    return lateral*side>6
+                end
+                local ax,az=h.stand(sx,sz,dx,dz,open)
+                assert(open(ax,az) and math.abs((ax-px)^2+(az-pz)^2-6.5^2)<0.01)
+            end
+            assert(not h.stand(sx,sz,dx,dz,function() return false end))
             assert(not h.standing(sx-px,4.88,sz-pz)) -- on top of the seat
             assert(not h.standing(sx-px,3,sz-pz))
         end

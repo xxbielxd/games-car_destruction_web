@@ -7,6 +7,15 @@ assert(trial.walkerOk(0.05,100,100,true))
 assert(not trial.walkerOk(0.5,100,100,true))
 assert(not trial.walkerOk(0,99,100,true))
 assert(not trial.walkerOk(0,100,100,false))
+assert(not trial.terrace(h,-160,163,0) and not trial.terrace(h,310,163,-1))
+for _,z in h.tables do
+    for _,dir in {-1,1} do
+        local x=-220-dir*59.35
+        local route=trial.terrace(h,x,z,dir)
+        assert(math.abs(route.x+60*route.dx-x)<0.01 and route.z==z)
+        table.insert(routes,route)
+    end
+end
 for i,route in routes do
     assert(trial.step(route,{},0,route.x,route.z,0)=="gas")
     assert(trial.step(route,{},5.5,route.x,route.z,0)=="fail")
@@ -26,9 +35,9 @@ for i,route in routes do
                 t+=1/hz
             end
         end
-        assert(check(if i==3 then 39.5 else nil)=="pass")
+        assert(check(if i==3 then 39.5 elseif i>3 then 52.9 else nil)=="pass")
         assert(check(10)=="fail")
-        if i==3 then assert(check(nil)=="fail") end
+        if i>=3 then assert(check(nil)=="fail") end
     end
 end
-print("T19: plaza, alley and closed facade, blocked route, overshoot, drift and timeout OK")
+print("T19: plaza, avenue, cafe wall and six terrace seats, obstruction, overshoot, drift and timeout OK")

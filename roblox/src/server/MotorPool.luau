@@ -383,19 +383,19 @@ end
 function Pool:cross(d,now,walker,index,results)
     clearMotion(d)
     index=index or 1
-    local route=routes[index]
+    local route=(walker and walker.route) or routes[index]
     local start=Vector3.new(h.origin+route.x,1.24,route.z)
     local face=CFrame.lookAt(start,start+Vector3.new(route.dx,0,route.dz))
     if not freeCar(d,face) then self.tell(d,"Início do trajeto ocupado.") return end
     d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
     d.car.CFrame=face
-    d.lap={start=now,index=index,results=results or {},walker=walker}
+    d.lap={start=now,index=index,route=route,results=results or {},walker=walker}
     d.car:SetAttribute("Lap","T19   /   "..route.name)
 end
 
 local function crossing(self,d,now)
     local lap,car=d.lap,d.car
-    local route,p=routes[lap.index],car.Position
+    local route,p=lap.route,car.Position
     local state,distance=trial.step(route,lap,now-lap.start,p.X-h.origin,p.Z,car.AssemblyLinearVelocity.Magnitude)
     local walker=lap.walker
     if walker and lap.index==1 then
@@ -404,7 +404,10 @@ local function crossing(self,d,now)
         else
             local pos=walker.root.Position
             walker.peak=math.max(walker.peak or 0,(pos-walker.origin).Magnitude)
-            if math.abs(p.X-pos.X)<4 and math.abs(p.Z-pos.Z)<3 then walker.crossed=true end
+            if walker.seat then
+                if walker.hum.SeatPart~=walker.seat or walker.seat.Occupant~=walker.hum then state="fail" end
+                walker.crossed=distance>=route.min
+            elseif math.abs(p.X-pos.X)<4 and math.abs(p.Z-pos.Z)<3 then walker.crossed=true end
             if state=="pass" and not trial.walkerOk(walker.peak,walker.hum.Health,walker.life,walker.crossed) then
                 state="fail"
             end
@@ -418,7 +421,10 @@ local function crossing(self,d,now)
         d.lap=nil
     else
         table.insert(lap.results,string.format("%.1f",distance))
-        if lap.index<#routes then
+        if walker and walker.seat then
+            car:SetAttribute("Lap",string.format("T19 OK  /  VARANDA %.1f  /  Δ %.2f",distance,walker.peak))
+            d.lap=nil
+        elseif lap.index<#routes then
             self:cross(d,now,walker,lap.index+1,lap.results)
         else
             local suffix=if walker then string.format("  /  PÉ %.2f",walker.peak) else ""
