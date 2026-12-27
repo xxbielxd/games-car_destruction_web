@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-27 · P4-06 e P5-04 · D53 no [registro](docs/REGISTRO.md). Em F7 com dois clientes, 2 nos dois ou 3 e convite local aceito com F. Em seguida, ambos confirmam a largada com F em 20 s. T06, T17 e T20. Só liberar o carro urbano na admissão.
+
 - 2026-12-26 · P5-03 e P4-05 · D52 no [registro](docs/REGISTRO.md). Em F7, 6 em um cliente e 4 e U no outro testam a varanda. Repetir 6 com o carro junto ao encosto. Conferir T16 com espaço livre, além de altura e posição.
 
 - 2026-12-26 · P5-03 · D51 no [registro](docs/REGISTRO.md). CityMetrics mede 4, P, L e E no Studio. Em T19, verificar na Saída se houve quadros sem piso e conferir o resultado de cada rota na tela.

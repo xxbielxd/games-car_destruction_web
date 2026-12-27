@@ -4,7 +4,7 @@
 
 **1 · Solo** abre a largada. Segure W ou aperte Enter para começar a contagem contra dois bots. Vence quem sobreviver ou chegar ao fim dos três minutos com mais vida. Após a eliminação, A acompanha o azul e D acompanha o vermelho. Durante o solo, N volta à largada e M alterna o treino com alvo fixo. O placar final fica por oito segundos e devolve o piloto ao cais.
 
-Para testar dois jogadores locais, escolha **Servidor e clientes** com **2** clientes e pressione F7. Use **2 · Duelo** nas duas janelas ou **3 · Amigos** em uma, escolha o rival e aceite com **F** na outra. A dupla inicia a contagem automaticamente. **5 · Assistir** aparece durante a disputa. Backspace cancela a fila ou volta ao cais. Encerre a sessão e volte a **Teste** para jogar sozinho.
+Para testar dois jogadores locais, escolha **Servidor e clientes** com **2** clientes e pressione F7. Use **2 · Duelo** nas duas janelas, mesmo dirigindo. Para uma sala privada, use **3 · Amigos**, escolha o rival e aceite o convite com **F** na outra janela. Quando aparecer **Duelo encontrado**, os dois têm 20 s para confirmar com **F**. Só então começa a contagem. **5 · Assistir** aparece a pé durante a disputa. Backspace cancela a fila ou volta ao cais. Encerre a sessão e volte a **Teste** para jogar sozinho.
 
 **Pátio 07** · Cruze o centro pelas setas azuis para carregar nitro e use **Shift**. Os escudos verdes nas laterais absorvem até 20 pontos em 10 s. Caixas de madeira cedem a pancadas fortes. As ilhas de concreto permitem prensar o rival. Para explorar com os bots parados, use **Shift+V** antes da largada.
 

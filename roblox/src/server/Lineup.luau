@@ -29,6 +29,7 @@ end
 function Lineup:cancel(id)
     local e = self.entries[id]
     if not e then return false end
+    if self.check and table.find(self.check.ids,id) then self.check=nil end
     self.entries[id] = nil
     if e.other then
         self.entries[e.other] = nil
@@ -38,14 +39,22 @@ function Lineup:cancel(id)
 end
 
 function Lineup:expire(now)
-    local changed = false
+    local expired = {}
     for id,e in self.entries do
         if e.kind=="Offered" and now>=e.expires then
             self:cancel(id)
-            changed = true
+            expired[id],expired[e.other]="invite","invite"
         end
     end
-    return changed
+    local c=self.check
+    if c and now>=c.deadline and not self:complete() then
+        self.check=nil
+        for _,id in c.ids do
+            if self.entries[id] and not c.yes[id] then self:cancel(id) end
+            expired[id]="confirm"
+        end
+    end
+    return if next(expired) then expired else false
 end
 
 function Lineup:accept(id,token,now)
@@ -57,7 +66,57 @@ function Lineup:accept(id,token,now)
     return true
 end
 
-function Lineup:take()
+-- Waiting players keep their original entries until the track is actually assigned.
+function Lineup:position(id)
+    local e=self.entries[id]
+    if not e or e.kind~="Public" then return nil end
+    local rank=1
+    for _,other in self.entries do
+        if other.kind=="Public" and other.order<e.order then rank+=1 end
+    end
+    return rank
+end
+
+function Lineup:status(id)
+    local c=self.check
+    local i=c and table.find(c.ids,id)
+    if i then return c.ids[3-i],c.token,c.yes[id]==true,c.deadline end
+    local e=self.entries[id]
+    if e then return e.other,e.token or e.order,nil,e.expires end
+end
+
+function Lineup:complete()
+    local c=self.check
+    return c and c.yes[c.ids[1]] and c.yes[c.ids[2]]
+end
+
+function Lineup:confirm(id,token,now)
+    local c=self.check
+    if not c or token~=c.token or now>=c.deadline or c.yes[id] or not table.find(c.ids,id) then
+        return false
+    end
+    c.yes[id]=true
+    return true
+end
+
+local function available(ids,canEnter)
+    if canEnter then
+        for _,id in ids do
+            if not canEnter(id) then return false end
+        end
+    end
+    return true
+end
+
+-- Called only when the arena is free, after expiring old offers.
+function Lineup:take(now,canEnter)
+    if self.check then
+        local ids=self.check.ids
+        if not self:complete() or not available(ids,canEnter) then return nil end
+        self.check=nil
+        for _,id in ids do self.entries[id]=nil end
+        return ids
+    end
     local first,second
     local winner,order = nil,math.huge
     for id,e in self.entries do
@@ -72,10 +131,13 @@ function Lineup:take()
         end
     end
     if second and self.entries[second].order<order then winner={first,second} end
-    if winner then
-        for _,id in winner do self.entries[id]=nil end
+    if not winner or not available(winner,canEnter) then return nil end
+    if #winner==1 then
+        self.entries[winner[1]]=nil
+        return winner
     end
-    return winner
+    self.check={ids=winner,token=self:ticket(),deadline=now+20,yes={}}
+    return nil
 end
 
 return Lineup

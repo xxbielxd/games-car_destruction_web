@@ -15,9 +15,9 @@ A [cidade](CIDADE.md) tem nove quadras e prédios próprios para garagem e parti
 ## Fluxo do piloto
 
 1. Andar, conversar e sentar com o piloto do jogo. O macacão e o capacete usam peças locais. O [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) controla o personagem R6 e [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D) articula os membros e a porta do carro. Isso evita depender de malhas ou animações remotas para enxergar o piloto no Studio. Quem anda a pé e quem dirige compartilham ruas, calçadas e praça. As avenidas têm 48 studs de largura. O carro de passeio atravessa a posição de um pedestre sem empurrá-lo. A garagem exibe o Brasa GT e o Maré SUV. A porta abre no próprio veículo na vaga ou na rua. A física de direção é a do Pátio 07.
-2. Escolher treino contra bots, fila pública 1×1, sala por convite ou assistir à disputa em andamento. Quem ainda procura um rival pode circular pela praça. A fila pode ser cancelada.
+2. Escolher treino contra bots, fila pública 1×1, sala por convite ou assistir à disputa em andamento. Quem ainda procura um rival pode circular pela praça, ir ao café, retirar o carro e dirigir. A fila pode ser cancelada.
 3. Uma única pista de combate por servidor. O primeiro par público que ficar completo ocupa uma vaga na ordem das partidas prontas. Um piloto sozinho na fila pública não bloqueia um treino ou uma dupla privada. Convites duram 30 s e não tiram o convidado da praça. A saída ou o cancelamento desfaz a reserva.
-4. A contagem do duelo inicia com os dois pilotos. Em solo, a largada preserva W, Enter e os ensaios do Studio. Depois do placar, devolver os avatares ao cais e liberar o Pátio para o próximo grupo.
+4. Quando a pista estiver disponível, os dois pilotos têm 20 s para confirmar com F. A decisão é independente do aceite do convite. Antes disso ninguém deixa a cidade. Uma recusa ou expiração mantém a ordem de quem confirmou na fila pública. A dupla privada se desfaz sem substituir o convidado. Os dois aceites iniciam a contagem assim que as animações das portas terminarem. Em solo, a largada preserva W, Enter e os ensaios do Studio. Depois do placar, devolver os avatares ao cais e liberar o Pátio para o próximo grupo.
 
 ## Onde experimentar
 

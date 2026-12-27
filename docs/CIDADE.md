@@ -32,7 +32,7 @@ São **24 vagas numeradas** em duas fileiras de 12. A capacidade precisa ser med
 
 ## Partidas e vida social
 
-Os três prédios usam os mesmos serviços de partida dos atalhos 1, 2 e 3. No piloto a fila funciona a pé. A evolução em P5-04 é permitir dirigir na fila, pedir confirmação aos dois e preservar a prioridade quando alguém recusa.
+Os três prédios usam os mesmos serviços dos atalhos 1, 2 e 3. Em D53, a fila pública e a sala por convite funcionam a pé e ao volante. O painel mostra a posição na fila e permite cancelar ou responder sem parar. O convite dura 30 s. Quando a pista fica livre, os dois têm mais 20 s para confirmar a largada. Se um deles recusar ou perder o prazo, quem confirmou preserva o lugar na fila pública. Ao iniciar, a arena reutiliza o chassi, com a configuração de combate. O modelo urbano escolhido fica disponível na volta.
 
 **Cinema.** O telão do Cine 07 indica o estado da arena e pode mostrar o resultado da rodada. A evolução é reconstruir uma colisão com posições gravadas no próprio jogo.
 
@@ -44,7 +44,7 @@ Os três prédios usam os mesmos serviços de partida dos atalhos 1, 2 e 3. No p
 |---|---|
 | [Harbor](../roblox/src/shared/Harbor.luau) alimenta [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau). As calçadas são niveladas. | Ao abrir interiores só para pedestres, limitar o bloqueio de veículos ao vão. |
 | [MotorPool](../roblox/src/server/MotorPool.luau) cuida dos dois modelos, da ocupação física e das portas do carro na rua. | Medir uso simultâneo e projetar uma coleção persistente. |
-| [Club](../roblox/src/server/Club.luau) admite jogadores a pé. [Lineup](../roblox/src/server/Lineup.luau) entrega a dupla pronta. | Separar modo de locomoção e estado da fila. Reservar o par até o aceite e limpar o carro na transição para [ArenaRoom](../roblox/src/server/ArenaRoom.luau). |
+| [Club](../roblox/src/server/Club.luau) separa locomoção e fila. [Lineup](../roblox/src/server/Lineup.luau) reserva a próxima dupla e confere os dois aceites antes da entrada em [ArenaRoom](../roblox/src/server/ArenaRoom.luau). | Medir tempo de espera por rival e por pista antes de ampliar a capacidade. |
 | [Startup](../roblox/src/client/Startup.client.luau) aguarda o carro do jogador na cena. | Antes de ampliar a distância, testar [carregamento por proximidade](https://create.roblox.com/docs/workspace/streaming) em deslocamento rápido e ao assistir a uma partida distante. Separar os dados da interface das peças que podem sair da memória do cliente. |
 
 ## Público e negócio

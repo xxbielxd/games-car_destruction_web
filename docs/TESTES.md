@@ -78,7 +78,7 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 
 ## Cidade · ensaios de P5
 
-T18 e T19 cobrem a [cidade](CIDADE.md). T20 e T21 tratam das próximas etapas. Os comandos do piloto atual continuam em T16 e T17.
+T18 a T20 cobrem a [cidade](CIDADE.md). T21 avalia o interesse pelo bairro. Conferir os fluxos em T16 e T17.
 
 ### T18 · Coleção e vagas
 
@@ -112,7 +112,9 @@ Em F7 com dois clientes na Arena padrão, deixar um piloto parado no ponto inici
 
 ### T20 · Entrada em partida durante o passeio
 
-Com dois clientes, um na fila dirigindo e outro no prédio de duelo, testar recusa, fim do prazo e aceite dos dois. Repetir com convite entre amigos. Antes do aceite duplo, não remover carros nem perder a prioridade de quem aceitou. Após confirmar, verificar um único combate, ausência de carros duplicados e retorno com a coleção intacta. Conferir atalhos, espectador e sala ocupada. Repetir T06 e T17.
+1. Em F7 com dois clientes, escolher o Maré SUV com G. Entrar com 2, usar 4 e, após fechar a porta, iniciar L. No segundo cliente usar 2. Conferir o nome do rival e 20 s de prazo. Confirmar com F no SUV e recusar com Backspace no outro. O carro deve seguir o passeio e o primeiro piloto deve permanecer em FILA #1. Descer com E e voltar com 4 mantendo a fila.
+2. Repetir 2 no segundo cliente e confirmar só nesse cliente. Ao expirar o tempo, exigir o segundo na posição 1 e o primeiro livre, ainda com o carro. Reentrar com 2 ao volante. Confirmar com F nas duas janelas. Conferir uma única contagem, ausência de carros duplicados, resultado e retorno com a coleção intacta. Testar entrada pelo prédio de duelo com o rival dirigindo.
+3. Criar uma sala por 3, escolher o motorista na lista e aguardar F para aceitar o convite. Confirmar separadamente a largada nos dois clientes. Testar também o fim do prazo e a recusa. Não completar uma dupla privada com um piloto aleatório. Se a arena estiver ocupada, esperar a vez sem disparar a confirmação antecipadamente. Repetir T06 e T17.
 
 ### T21 · Interesse pelo bairro
 
@@ -128,13 +130,13 @@ Em F5, conferir piloto com capacete e membros visíveis, mapa de nove quadras e 
 
 ## T17 · Fila e convite
 
-Na Arena padrão, F7 com dois clientes. Entrar com 2, caminhar, cancelar e conferir fila zero. Em 3 escolher o outro piloto. Recusar, repetir e aguardar expiração de 30 s. Refazer, aceitar com F e verificar os dois carros, a contagem e a liberação do cais após desistência. Repetir com 2 em ambos. Com uma partida solo em curso, testar 5 no segundo cliente e conferir a saída do espectador. Não enviar convites reais no teste local.
+Na Arena padrão, F7 com dois clientes. Entrar com 2, caminhar, cancelar e conferir fila zero. Em 3 escolher o outro piloto. Recusar, repetir e aguardar expiração de 30 s. Refazer, aceitar com F, confirmar a largada com F nos dois clientes e verificar os dois carros, a contagem e a liberação do cais após desistência. Repetir com 2 e F em ambos. Com uma partida solo em curso, testar 5 no segundo cliente e conferir a saída do espectador. Não enviar convites reais no teste local.
 
 ## T06 · Duelo local
 
-1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Use 2 nos dois clientes e aguarde a contagem com ambos a 200 de vida. Acelere com W. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
+1. Em Arena.rbxlx, escolha Servidor e clientes com 2 jogadores e use F7. Use 2 nos dois clientes e confirme com F em cada janela. Aguarde a contagem com ambos a 200 de vida. Acelere com W. Confira a mesma vida nas duas telas após a batida. M e N não trocam a partida e R só desvira.
 2. Feche a janela do piloto laranja durante o duelo. Confira vitória azul, vencedor no topo, indicação SAIU e retorno ao cais após 8 s. Encerre a sessão pelo botão vermelho.
-3. Repita com 1 cliente. Inicie com 1 e W e use o monitor com + para adicionar 1 jogador durante a rodada. No segundo cliente escolha 5 para assistir. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Confira retorno ao cais e escolha 2 nos dois clientes para formar o duelo.
+3. Repita com 1 cliente. Inicie com 1 e W e use o monitor com + para adicionar 1 jogador durante a rodada. No segundo cliente escolha 5 para assistir. Compare vida, relógio e resultado. Use A/D para mudar de alvo e S para seguir o vermelho. Confira retorno ao cais e escolha 2 e F nos dois clientes para formar o duelo.
 4. Para a regressão controlada, gere e abra `roblox/build/Arena-T06.rbxlx` sem conectar o Rojo. F7 com 2 clientes. [StudioDuel](../roblox/tests/studio/StudioDuel/init.luau) atrasa o registro do segundo piloto, injeta comandos inválidos e mede contato, empurrão, itens de T07, empate e revanche. Deixe os dois clientes abertos durante a validade da blindagem e o placar de empate. Só ao ver **T06 - fechar apenas o cliente AZUL** na revanche, feche a janela que indica **VOCÊ / AZUL** em até 40 s. Confira vitória laranja por saída e depois **T06 OK**, dono do nitro e três carros na largada. Este ensaio complementa a entrada real do passo 3.
 5. Encerre a sessão, feche o diagnóstico e volte ao modo Teste da Arena padrão. F5 deve abrir o cais. Use 1 para o solo. Não publicar os arquivos de teste.
 

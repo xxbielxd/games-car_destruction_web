@@ -14,6 +14,10 @@ local function alive(d)
     return d and d.root and d.root.Parent and d.hum and d.hum.Health>0
 end
 
+local function inCity(d)
+    return alive(d) and (d.mode=="Walk" or d.mode=="Drive")
+end
+
 local function park(d)
     local car=d.car
     d.cafe=nil
@@ -97,20 +101,25 @@ function Club:refresh()
         if e and e.kind=="Public" then public+=1 end
         if d.mode~="Match" then count+=1 end
         local p=d.player
-        local other=e and self.people[e.other]
+        local partner,token,ready,deadline=self.line:status(id)
+        local other=self.people[partner]
         p:SetAttribute("Queue",e and e.kind)
         p:SetAttribute("Partner",other and other.player.Name)
-        p:SetAttribute("Offer",e and e.token)
-        p:SetAttribute("AtClub",d.mode=="Walk")
+        p:SetAttribute("Offer",token)
+        p:SetAttribute("Confirm",ready)
+        p:SetAttribute("Deadline",deadline)
+        p:SetAttribute("PositionInLine",self.line:position(id))
+        p:SetAttribute("AtClub",inCity(d))
     end
     local occupied=#self.room.roster>0
+    self.remote:SetAttribute("Checking",self.line.check~=nil)
     local lead=self.room.roster[1]
     local watch=occupied and lead.car:GetAttribute("Phase")=="live"
     self.remote:SetAttribute("Count",count)
     self.remote:SetAttribute("Public",public)
     self.remote:SetAttribute("Busy",occupied)
     self.remote:SetAttribute("Watch",watch)
-    local label=if occupied then "EM DISPUTA" else "LIVRE"
+    local label=if occupied then "EM DISPUTA" elseif self.line.check then "CONFIRMANDO" else "LIVRE"
     self.screen.Text=if occupied then "AO VIVO    •    PÁTIO 07    /    "..#self.room.roster.." NO JOGO"
         else self.lastShow or "PRÓXIMA SESSÃO     •     DUELO 1 × 1"
     self.board.Text=string.format("PÁTIO  07    /    %s     •     FILA  %d",label,public)
@@ -133,9 +142,19 @@ function Club:finish()
     self:refresh()
 end
 
+function Club:cancel(id)
+    local other=self.line:status(id)
+    self.line:cancel(id)
+    local partner=other and self.people[other]
+    if partner then
+        self.pool.tell(partner,if self.line:position(other) then "Rival saiu. Você manteve seu lugar na fila."
+            else "Convite ou dupla encerrada.")
+    end
+end
+
 function Club:withdraw(d)
     if self.waitingBay then self.waitingBay=nil end
-    self.line:cancel(d.player.UserId)
+    self:cancel(d.player.UserId)
     self.pool:release(d)
     local active=self.drivers[d.player]
     if active then
@@ -209,20 +228,53 @@ function Club:admit(d)
 end
 
 function Club:dispatch()
-    if #self.room.roster>0 then return end
-    local group=self.line:take()
-    if not group then return end
-    for _,id in group do
-        local d=self.people[id]
-        if not alive(d) or d.mode~="Walk" then self:refresh() return end
+    local clock=workspace:GetServerTimeNow()
+    local expired=self.line:expire(clock)
+    if expired then
+        for id,kind in expired do
+            local d=self.people[id]
+            if d then
+                self.pool.tell(d,if kind=="invite" then "Convite expirado."
+                    elseif self.line:position(id) then "Tempo esgotado. Seu lugar na fila foi mantido."
+                    else "Confirmação expirada. Duelo cancelado.")
+            end
+        end
     end
+    if #self.room.roster>0 then return end
+    -- A door may still be opening. Never consume half a party.
+    local group=self.line:take(clock,function(id) return inCity(self.people[id]) end)
+    if not group then return end
     for _,id in group do self:admit(self.people[id]) end
     if #group==2 then
         local lead=self.room.roster[1]
         self.room.duel:input(lead,time(),lead.car:GetAttribute("SessionId"),0,0,false,"start")
     end
-    self:refresh()
 end
+
+function Club:queue(d,key,arg,now)
+    local id=d.player.UserId
+    local line=self.line
+    local clock=workspace:GetServerTimeNow()
+    local function tell(message) self.pool.tell(d,message) end
+    if key=="Cancel" then
+        local _,token=line:status(id)
+        if token and token==arg then self:cancel(id) end
+    elseif key=="Confirm" then
+        if not line:confirm(id,arg,clock) then tell("Esta confirmação já terminou.") end
+    elseif key=="Invite" then
+        if now-d.lastOffer<4 then tell("Aguarde antes de convidar de novo") return end
+        if not inCity(self.people[arg]) or not line:invite(id,arg,clock) then
+            tell("Piloto indisponível") return
+        end
+        d.lastOffer=now
+    elseif key=="Accept" then
+        if not line:accept(id,arg,clock) then tell("Convite expirado") end
+    elseif not line:enter(id,key) then
+        tell("Saia da fila ou da sala primeiro")
+    end
+end
+
+local queueActions={Cancel=true,Confirm=true,Invite=true,Accept=true,Host=true,Public=true,Solo=true}
 
 function Club:action(p,key,arg)
     local id,now=p.UserId,time()
@@ -234,6 +286,8 @@ function Club:action(p,key,arg)
     if key=="Back" and d.mode=="Match" then
         self:withdraw(d)
         onFoot(d)
+    elseif queueActions[key] and inCity(d) then
+        self:queue(d,key,arg,now)
     elseif key=="Back" and d.mode=="Drive" then
         self.pool:transition(d,true,onFoot)
     elseif key=="Tour" and d.mode=="Drive" and studio then
@@ -345,24 +399,6 @@ function Club:action(p,key,arg)
             end
         end)
         return
-    elseif key=="Cancel" then
-        local e=self.line.entries[id]
-        if e and e.kind=="Offered" and e.token~=arg then return end
-        if e and e.other and self.people[e.other] then
-            self.remote:FireClient(self.people[e.other].player,"Convite ou dupla encerrada")
-        end
-        self.line:cancel(id)
-    elseif key=="Invite" then
-        local other=self.people[arg]
-        if now-d.lastOffer<4 then tell("Aguarde antes de convidar de novo") return end
-        if not alive(other) or other.mode~="Walk" or not self.line:invite(id,arg,now) then
-            tell("Piloto indisponível") return
-        end
-        d.lastOffer=now
-    elseif key=="Accept" then
-        if not self.line:accept(id,arg,now) then tell("Convite expirado") end
-    elseif self.line.entries[id] then
-        tell("Saia da fila ou da sala primeiro") return
     elseif key=="LastBay" and studio then
         if #game.Players:GetPlayers()~=2 then tell("T18 precisa de dois clientes locais.") return end
         for uid,other in self.people do
@@ -397,11 +433,12 @@ function Club:action(p,key,arg)
         park(d)
         tell("Carro guardado na garagem.")
     elseif key=="Watch" then
+        if self.line.entries[id] then tell("Saia da fila ou da sala primeiro") return end
         local lead=self.room.roster[1]
         if lead and lead.car:GetAttribute("Phase")=="live" then self:admit(d) else tell("Aguarde a largada") end
-    elseif not self.line:enter(id,key) then return end
-    self:refresh()
+    else return end
     self:dispatch()
+    self:refresh()
 end
 
 function Club:step(now,dt)
@@ -426,7 +463,6 @@ function Club:step(now,dt)
     end
     if tick then
         self.nextCheck=now+0.45
-        self.line:expire(now)
         self:dispatch()
         self:refresh()
     end

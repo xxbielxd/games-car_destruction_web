@@ -15,7 +15,7 @@
 | [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas até o cinema, velocidade de aproximação e frenagem diante de outro carro |
 | [CityMetrics](../roblox/src/client/CityMetrics.luau) e [teste](../roblox/tests/citymetrics.test.luau) | Leitura de desempenho do cliente, câmera e apoio no piso durante T19 no Studio |
 | [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
-| [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
+| [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, confirmação da dupla e circulação. [Fila](../roblox/tests/lineup.test.luau) e [confirmação](../roblox/tests/ready.test.luau) cobrem prioridade, prazo e identidade da proposta |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
 | [Quadro](QUADRO.md) | Única lista de tarefas, estado e próxima ação |
 | [PC](PC.md) e [Testes](TESTES.md) | Instalação, execução e critérios de aceite |
@@ -396,3 +396,15 @@ Harbor.stand procura a saída atrás da cadeira e, se necessário, nas laterais 
 Na repetição com dois clientes, T19 registrou VARANDA 52,9 e Δ 0,00. O primeiro piloto levantou pela lateral, fora do carro, com T16 OK em X -156,5, Y 3,0 e Z 156,5. Encerrei os clientes e restaurei o modo Teste. Em F5, com o espaço livre, usei 6, 2 e o botão Levantar. T16 confirmou a posição original em Z 163,0 e FILA 1 permaneceu visível.
 
 Atualizei AGENTS, mapa de arquivos, quadro, guia do PC e T16/T19. Conferi o iniciador, 27 suítes, compilação, três builds, links, IDs, histórico e legacy. Próximo passo em T16 e T19, retirar o carro com 4 e dar uma volta manual sustentando as curvas com A e D, passando pela praça e voltando ao estacionamento. Referência Git por P5-03.
+
+### 2026-12-27 · P4-06 e P5-04 · D53 · Confirmação da dupla na cidade
+
+Antecipei a integração a pedido do responsável, mantendo a volta manual de P5-03 no quadro. O primeiro teste de ready.test falhou ao exigir que a dupla aguardasse. D53 atualiza D40 e D41. Lineup reserva a dupla quando a pista fica livre. Escolhi 20 s para responder, além dos 30 s do convite. O prazo vem do servidor. Cada proposta tem uma identidade própria para rejeitar respostas antigas. Uma recusa conserva a posição pública do outro piloto. Ao expirar, só fica na fila pública quem confirmou. Uma dupla privada nunca recebe substituto. O solo continua disponível se houver apenas um piloto procurando rival.
+
+Club trata fila e sala separadamente do deslocamento. Somente depois das confirmações e do fim das animações de porta o servidor entrega a dupla à arena. ClubView mantém a direção e mostra rival, posição, prazo e resposta. Ajustei lineup.test para exigir duas confirmações em cada dupla, mantendo as verificações de ordem com cem participantes. ready.test cobre desistências, identidade, prazo, espera pela porta e isolamento de sala.
+
+Em F7 com dois clientes, 2, U e Backspace permitiram caminhar até a faixa e voltar à fila zero. Com G, 2 e 4, o Maré SUV saiu em A12 na posição 1. Em L vi a oferta na orla, confirmei dirigindo e recusei no outro cliente. O SUV chegou a ORLA OK no cinema e continuou em primeiro. Repeti confirmando só o segundo. Após 20 s ele virou o primeiro e o carro do piloto sem resposta permaneceu no cinema. Com novo 2 e dois F, contagem a 200/200, laranja e azul nas telas certas. M e N não trocaram o duelo. O azul saiu por Backspace e voltou com Maré selecionado. O laranja viu vitória por saída e voltou ao cais.
+
+Em 3, testei recusa, expiração de 30 s e novo convite para o motorista. Ele aceitou e confirmou pelo botão. O anfitrião confirmou na mesa com F. A dupla iniciou a contagem. Após a saída do laranja, 1 aguardou o placar e abriu o solo com os bots. Com a disputa em curso, 5 mostrou a vida e a câmera do laranja, S seguiu o vermelho e Backspace devolveu o espectador à cidade com o treino ainda em curso. T17 passou. O toque curto em W não comprovou a batida de T06. O diagnóstico T06 isolado ficou fora dessa sessão. Encerrei os clientes temporários.
+
+Conferidos inicializador, 28 suítes, compilação e três builds, vínculos, IDs, histórico e legacy. Atualizei o plano, README, guias, mapa de arquivos, testes, quadro e AGENTS. Próximo passo em T20, chegar ao prédio pelo mapa e verificar o mesmo fluxo no terminal com outro piloto ao volante. Referência Git por P5-04.

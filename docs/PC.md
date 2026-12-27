@@ -20,8 +20,9 @@ Se aparecerem os três boxes antigos e o café ao lado dos terminais, pare com S
 
 Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
 
-- **1** abre a largada contra os bots. **2** procura um rival neste servidor. Enquanto aguarda, você pode andar, conversar e sentar. Backspace cancela a espera.
-- **3** cria uma sala. Escolha um piloto disponível. Ele tem 30 s para aceitar com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.
+- **1** abre a largada contra os bots. **2** procura um rival neste servidor, a pé ou ao volante. Enquanto aguarda, você pode andar, conversar, sentar, retirar e dirigir seu carro. Backspace ou **Sair da fila** cancela a busca. Use E para descer sem sair da fila.
+- **3** cria uma sala. Escolha um piloto disponível, inclusive ao volante. Ele tem 30 s para aceitar o convite com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.
+- **Duelo encontrado** aparece nos dois modos quando a pista fica livre. Cada piloto tem 20 s para confirmar com **F** ou recusar com Backspace. Quem aceitou o convite também confirma a largada. A fila pública preserva o lugar de quem confirmou se o outro piloto desistir ou deixar o prazo acabar. Uma dupla privada desfeita não recebe um rival aleatório. Os carros da cidade ficam com os pilotos até as duas confirmações.
 - **G** alterna Brasa GT e Maré SUV. **4** chama o modelo selecionado, coloca o carro em uma vaga livre e embarca o piloto. Também é possível escolher nos expositores da garagem com E. O aviso indica a vaga inicial, por exemplo A12. Use WASD, Espaço para o freio de mão e R para retornar a uma vaga livre.
 - **E** desce ao lado do carro. Um P marca a posição dele no mapa. **4** retorna ao mesmo carro de qualquer ponto. De perto, segure E no veículo. **G** a pé guarda o carro estacionado. Depois use G novamente para trocar. Entrar em partida guarda o veículo urbano e mantém o modelo escolhido.
 - **P** e **L** ao volante no Studio iniciam passeios automáticos da rua da garagem até o Cine 07, pela praça ou pela orla. Solte WASD e Espaço. Aguarde cerca de 20 segundos. Dirigir ou frear interrompe o passeio. Se outro carro bloquear o caminho, o seu freia e espera até três segundos. Com **VIA OCUPADA**, assuma o volante ou repita a rota quando a rua liberar. **T** testa a reta.
@@ -68,7 +69,7 @@ Neste PC o arquivo é `C:\git\pessoal\games-car_destruction_web\roblox\build\Are
 
 - Abra o arquivo local pelo Studio. Use **Test / F5** para jogar. **Run / F8** simula sem inserir seu avatar e não serve para validar os controles do motorista.
 - Sem sincronização, para uma nova versão gerada em disco, pare o teste e reabra o arquivo atualizado. Não salve mudanças manuais sobre a cópia gerada. Informe os ajustes desejados para que entrem no código.
-- Para o duelo na Arena padrão, escolha **Servidor e clientes** com **2 clientes** e pressione **F7**. Escolha 2 nas duas janelas e aguarde a contagem com ambos a 200 de vida. Alterne o foco entre os pilotos. R só desvira e N e M ficam desativados. Quem escolher 5 durante a disputa observa com A/D e, se houver bot vermelho, S. As janelas extras são temporárias. Use **End Session** no botão vermelho e volte a **Teste** para F5. Veja [T06](TESTES.md) e os [modos oficiais](https://create.roblox.com/docs/studio/testing-modes).
+- Para o duelo na Arena padrão, escolha **Servidor e clientes** com **2 clientes** e pressione **F7**. Escolha 2 nas duas janelas, confirme com F nas duas e aguarde a contagem com ambos a 200 de vida. Alterne o foco entre os pilotos. R só desvira e N e M ficam desativados. Quem escolher 5 durante a disputa observa com A/D e, se houver bot vermelho, S. As janelas extras são temporárias. Use **End Session** no botão vermelho e volte a **Teste** para F5. Veja [T06](TESTES.md) e os [modos oficiais](https://create.roblox.com/docs/studio/testing-modes).
 
 ## Gerar no Windows x64
 

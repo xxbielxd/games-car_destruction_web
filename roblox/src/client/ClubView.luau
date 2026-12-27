@@ -49,7 +49,17 @@ return function(car,cockpit)
     local hint=text(foot,10,5,644,27,"",14,soft)
     local controls=Instance.new("Frame")
     controls.Size,controls.BackgroundTransparency,controls.Parent=UDim2.fromScale(1,1),1,foot
-    local invite=block(376,208,-122)
+    local queue=block(664,72,-121)
+    local stripe=text(queue,0,0,5,72,"",1,ink,aqua)
+    local title=text(queue,18,7,283,26,"",16,aqua)
+    local detail=text(queue,18,32,358,28,"",14,soft)
+    title.TextXAlignment,detail.TextXAlignment=Enum.TextXAlignment.Left,Enum.TextXAlignment.Left
+    local timer=text(queue,312,7,58,26,"",16,orange)
+    local bar=text(queue,0,69,664,3,"",1,ink,orange)
+    local choices=Instance.new("Frame")
+    choices.Size,choices.BackgroundTransparency,choices.Parent=UDim2.fromScale(1,1),1,queue
+    local deadline,duration
+    local invite=block(376,208,-201)
     text(invite,14,5,348,35,"CONVIDAR PARA UM DUELO",16,white)
     local list=Instance.new("ScrollingFrame")
     list.Size,list.Position=UDim2.fromOffset(348,111),UDim2.fromOffset(14,41)
@@ -116,10 +126,14 @@ return function(car,cockpit)
         header.Visible=mode=="Walk" or mode=="Drive"
         foot.Visible=mode~="Match"
         exit.Visible=mode=="Match"
-        invite.Visible=mode=="Walk" and state=="Host"
+        queue.Visible=state~=nil and header.Visible
+        invite.Visible=queue.Visible and state=="Host"
+        local ready=player:GetAttribute("Confirm")
+        local checking=remote:GetAttribute("Checking")
         activity.Text=string.format("%d NO CAIS    /    FILA %d    /    %s",remote:GetAttribute("Count") or 1,public,
-            if busy then "EM JOGO" else "LIVRE")
+            if busy then "EM JOGO" elseif checking then "RESERVADO" else "LIVRE")
         controls:ClearAllChildren()
+        choices:ClearAllChildren()
         active={}
         local actions={}
         local function button(shortcut,title,action,arg,color)
@@ -127,7 +141,45 @@ return function(car,cockpit)
             active[shortcut]=fn
             table.insert(actions,{title,fn,color})
         end
-        local function cancel(label) button(key.Backspace,label or "CANCELAR","Cancel",offer) end
+        if queue.Visible then
+            local rank=player:GetAttribute("PositionInLine") or 1
+            deadline=player:GetAttribute("Deadline")
+            duration=if ready~=nil then 20 else 30
+            bar.Visible=deadline~=nil
+            timer.Text=""
+            local reply,cancel=nil,"CANCELAR"
+            if ready~=nil then
+                title.Text=if ready then "VOCÊ CONFIRMOU" else "DUELO ENCONTRADO"
+                detail.Text=if ready then "Aguardando "..partner else "Contra "..partner.."   •   Pátio 07"
+                if not ready then reply="Confirm" end
+                cancel=if ready then "DESISTIR" else "RECUSAR"
+            elseif state=="Host" then
+                title.Text,detail.Text="SALA DE AMIGOS","Escolha um piloto para o duelo"
+                candidates()
+                cancel="FECHAR SALA"
+            elseif state=="Sent" then
+                title.Text,detail.Text="CONVITE ENVIADO","Aguardando "..partner
+            elseif state=="Offered" then
+                title.Text,detail.Text="CONVITE PARA DUELO",partner.." quer jogar com você"
+                reply,cancel="Accept","RECUSAR"
+            elseif state=="Public" then
+                title.Text="DUELO  1 × 1    /    FILA  #"..rank
+                detail.Text=if public<2 then "Procurando rival neste servidor…" else "Aguardando a liberação da pista"
+                cancel="SAIR DA FILA"
+            elseif state=="Solo" then
+                title.Text,detail.Text="TREINO SOLO","Aguardando a liberação da pista"
+            else
+                title.Text,detail.Text="DUPLA RESERVADA",partner.."   •   Aguardando a pista"
+            end
+            local accent=if reply then orange else aqua
+            stripe.BackgroundColor3,title.TextColor3=accent,accent
+            if reply then
+                active[key.F]=function() send(reply,offer) end
+                text(choices,380,13,142,44,if reply=="Confirm" then "F   CONFIRMAR" else "F   ACEITAR",14,ink,aqua,active[key.F])
+            end
+            active[key.Backspace]=function() send("Cancel",offer) end
+            text(choices,528,13,125,44,cancel,13,white,steel,active[key.Backspace])
+        end
         local function cafe()
             if player:GetAttribute("CafeSeat") then
                 button(key.Six,"6   LEVANTAR","Stand",nil,aqua)
@@ -138,43 +190,35 @@ return function(car,cockpit)
         if mode=="Drive" then
             hint.Text="WASD   DIRIGIR     /     ESPAÇO   FREIO DE MÃO     /     R   REPOSICIONAR"
             button(key.E,"E     DESCER","Back",nil,aqua)
+            if not state then
+                button(key.Two,"2    DUELO  1×1","Public",nil,orange)
+                button(key.Three,"3    AMIGOS","Host")
+            end
             if run:IsStudio() then
-                button(key.T,"T    RETA","Lap")
-                button(key.U,"U    PRAÇA","Cross")
+                if state then
+                    button(key.T,"T    RETA","Lap")
+                    button(key.U,"U    PRAÇA","Cross")
+                else
+                    active[key.T]=function() send("Lap") end
+                    active[key.U]=function() send("Cross") end
+                end
                 button(key.P,"P   CINE · PRAÇA","Tour",1)
                 button(key.L,"L   CINE · ORLA","Tour",2)
             end
         elseif mode=="Walk" then
+            local parked=car:GetAttribute("Urban")
+            local model=h.models[car:GetAttribute("ModelIndex") or 1]
+            hint.Text=if parked then model.."     /     4 volta ao carro estacionado     •     M mapa"
+                else model.."     /     G troca o modelo     •     4 retira o carro     •     M mapa"
             if not state then
-                local parked=car:GetAttribute("Urban")
-                local model=h.models[car:GetAttribute("ModelIndex") or 1]
-                hint.Text=if parked then model.."     /     4 volta ao carro estacionado     •     M mapa"
-                    else model.."     /     G troca o modelo     •     4 retira o carro     •     M mapa"
                 button(key.One,"1     SOLO","Solo",nil,orange)
                 button(key.Two,"2     DUELO  1×1","Public",nil,aqua)
                 button(key.Three,"3     AMIGOS","Host")
-                button(key.Four,if parked then "4   VOLTAR" else "4   DIRIGIR","Drive",nil,aqua)
-                if parked then button(key.G,"G   GUARDAR","Store") else button(key.G,"G   TROCAR","Model") end
                 if remote:GetAttribute("Watch") then button(key.Five,"5     ASSISTIR","Watch") end
-                cafe()
-            elseif state=="Host" then
-                candidates()
-                hint.Text="Sala por convite    /    escolha alguém no cais"
-                cancel("FECHAR SALA")
-            elseif state=="Sent" then
-                hint.Text="Convite enviado para "..partner.."    /    aguarde até 30 s"
-                cancel()
-            elseif state=="Offered" then
-                hint.Text=partner.." convidou você para um duelo"
-                button(key.F,"F     ACEITAR","Accept",offer,aqua)
-                cancel("RECUSAR")
-            else
-                hint.Text=if state=="Public" and public<2 then "Procurando adversário neste servidor..."
-                    elseif state=="Solo" then "Treino reservado. Aguarde o fim da partida."
-                    else "Duelo reservado. Aguarde a liberação do Pátio."
-                cancel("SAIR DA FILA")
-                cafe()
             end
+            button(key.Four,if parked then "4   VOLTAR" else "4   DIRIGIR","Drive",nil,aqua)
+            if parked then button(key.G,"G   GUARDAR","Store") else button(key.G,"G   TROCAR","Model") end
+            cafe()
         else
             hint.Text="OFICINA    /    CAIS 07"
             text(controls,4,36,656,48,if mode=="In" then "ENTRANDO NO CARRO" elseif mode=="Out" then "SAINDO DO CARRO" else "CHEGANDO AO CAIS",18,aqua)
@@ -187,7 +231,7 @@ return function(car,cockpit)
             end
         end
     end
-    for _,attr in {"Queue","Partner","Offer","CafeSeat"} do player:GetAttributeChangedSignal(attr):Connect(update) end
+    for _,attr in {"Queue","Partner","Offer","CafeSeat","Confirm","Deadline","PositionInLine"} do player:GetAttributeChangedSignal(attr):Connect(update) end
     remote.AttributeChanged:Connect(update)
     local prev
     for _,attr in {"Hub","Urban","ModelIndex"} do car:GetAttributeChangedSignal(attr):Connect(update) end
@@ -205,11 +249,16 @@ return function(car,cockpit)
             send("Back")
             return true
         end
-        if code==key.Backspace and (mode=="Match" or mode=="Drive") then send("Back") return true end
         if active[code] then active[code]() return true end
+        if code==key.Backspace and (mode=="Match" or mode=="Drive") then send("Back") return true end
         return mode~="Match" and mode~="Drive"
     end
     local function step(camera)
+        if queue.Visible and deadline then
+            local left=math.clamp(deadline-workspace:GetServerTimeNow(),0,duration)
+            timer.Text=math.ceil(left).." s"
+            bar.Size=UDim2.new(left/duration,0,0,3)
+        end
         updateMap(camera,car:GetAttribute("Hub"),player.Character and player.Character:FindFirstChild("HumanoidRootPart"))
         local mode=car:GetAttribute("Hub")
         if mode=="Walk" then
