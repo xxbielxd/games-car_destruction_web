@@ -24,6 +24,11 @@ for site,v in h.entries do
 end
 assert(h.entries[2].action=="Solo" and h.entries[3].action=="Public" and h.entries[6].action=="Host")
 assert(h.entries[7].south)
+for site,terminal in {[1]={h.bays[1],1.31,-188},[4]={-160,7,-55},[7]={-220,2,198},[9]={220,1.7,228}} do
+    local x,z,dir=h.approach(site,free)
+    assert((terminal[1]-x)^2+(terminal[2]-3)^2+(terminal[3]-z)^2<=10^2)
+    assert((terminal[3]-z)*dir>0)
+end
 for k,point in {{0,10},{-10,10},{-10,0},{-10,-10},{0,-10},{10,-10},{10,0},{10,10}} do
     local _,arrow=h.route(5,point[1],24+point[2],0,-1)
     assert(k==arrow)

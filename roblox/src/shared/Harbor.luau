@@ -36,7 +36,7 @@ H.entries={
     {x=220,z=11,tip="Criar sala",action="Host"},
     {x=-220,z=190,tip="Sentar na varanda",south=true},
     {x=0,z=238,tip="Encontro na orla"},
-    {x=199,z=235,tip="Assistir à arena"},
+    {x=220,z=236,tip="Assistir à arena"},
 }
 
 function H.approach(index,clear)

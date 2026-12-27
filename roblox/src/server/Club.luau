@@ -2,6 +2,8 @@ local storage=game:GetService("ReplicatedStorage")
 local studio=game:GetService("RunService"):IsStudio()
 local h=require(storage.Shared.Harbor)
 local Lineup=require(script.Parent.Lineup)
+local marquee=require(script.Parent.Marquee)
+local timeText=require(storage.Shared.Round).time
 local promenade=require(script.Parent.Promenade)
 local Pool=require(script.Parent.MotorPool)
 local trial=require(script.Parent.QuayTrial)
@@ -90,15 +92,29 @@ function Club.new(room,drivers)
     remote.Name,remote.Parent="Club",storage
     self.remote=remote
     local function action(p,key,index) self:action(p,key,index) end
-    local board,prompt,screen=promenade(action)
-    self.board=board
-    self.screen=screen
+    local signs,prompt=promenade(action)
+    self.signs=signs
     self.pool=Pool.new(prompt,action,function(d,msg) remote:FireClient(d.player,msg) end)
     if studio then
         self.pool:checkLayout()
         local clear=spaceFor()
+        local terminals={}
+        for _,p in workspace:GetDescendants() do
+            if p:IsA("ProximityPrompt") and p.Parent:IsA("BasePart") then
+                local pos=p.Parent.Position
+                local index=h.district(pos.X-h.origin,pos.Z)
+                local entry=h.entries[index]
+                local distance=(pos-Vector3.new(h.origin+entry.x,3,entry.z)).Magnitude
+                if p.Enabled and distance<=p.MaxActivationDistance and p.HoldDuration==0 then
+                    terminals[index]=true
+                end
+            end
+        end
         for index,entry in h.entries do
             assert(clear(entry.x,entry.z),"T20 entrada bloqueada em "..h.destinations[index][1])
+            if index~=5 and index~=8 then
+                assert(terminals[index],"T20 terminal fora de alcance em "..h.destinations[index][1])
+            end
         end
     end
     room.onComplete=function() self:finish() end
@@ -112,10 +128,11 @@ function Club.new(room,drivers)
 end
 
 function Club:refresh()
-    local count,public=0,0
+    local count,public,available=0,0,0
     for id,d in self.people do
         local e=self.line.entries[id]
         if e and e.kind=="Public" then public+=1 end
+        if not e and inCity(d) then available+=1 end
         if d.mode~="Match" then count+=1 end
         local p=d.player
         local partner,token,ready,deadline=self.line:status(id)
@@ -130,25 +147,19 @@ function Club:refresh()
     end
     local occupied=#self.room.roster>0
     self.remote:SetAttribute("Checking",self.line.check~=nil)
-    local lead=self.room.roster[1]
-    local watch=occupied and lead.car:GetAttribute("Phase")=="live"
+    local show=marquee.read(self.room.roster,public,self.line.check,self.lastShow,timeText)
     self.remote:SetAttribute("Count",count)
     self.remote:SetAttribute("Public",public)
     self.remote:SetAttribute("Busy",occupied)
-    self.remote:SetAttribute("Watch",watch)
-    local label=if occupied then "EM DISPUTA" elseif self.line.check then "CONFIRMANDO" else "LIVRE"
-    self.screen.Text=if occupied then "AO VIVO    •    PÁTIO 07    /    "..#self.room.roster.." NO JOGO"
-        else self.lastShow or "PRÓXIMA SESSÃO     •     DUELO 1 × 1"
-    self.board.Text=string.format("PÁTIO  07    /    %s     •     FILA  %d",label,public)
+    self.remote:SetAttribute("Watch",show.watch)
+    self.signs(show,public,available)
 end
 
 function Club:finish()
     local lead=self.room.roster[1]
     if lead then
         local winner=lead.car:GetAttribute("Winner")
-        self.lastShow=if winner==0 then "ÚLTIMA RODADA    /    EMPATE"
-            elseif winner then "ÚLTIMA VITÓRIA    /    "..({"LARANJA","AZUL","VERMELHO"})[winner]
-            else "FIM DA SESSÃO    •    PÁTIO 07"
+        self.lastShow=marquee.result(winner) or self.lastShow
     end
     self.room:clear()
     for player in self.drivers do
@@ -455,10 +466,14 @@ function Club:action(p,key,arg)
         self.pool:release(d)
         park(d)
         tell("Carro guardado na garagem.")
-    elseif key=="Watch" then
+    elseif key=="Watch" or key=="Cinema" then
         if self.line.entries[id] then tell("Saia da fila ou da sala primeiro") return end
-        local lead=self.room.roster[1]
-        if lead and lead.car:GetAttribute("Phase")=="live" then self:admit(d) else tell("Aguarde a largada") end
+        local show=marquee.read(self.room.roster,self.remote:GetAttribute("Public") or 0,self.line.check,self.lastShow,timeText)
+        if show.watch then
+            self:admit(d)
+        else
+            tell(show.hint or show.detail)
+        end
     else return end
     self:dispatch()
     self:refresh()

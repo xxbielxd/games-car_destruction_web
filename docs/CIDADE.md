@@ -34,7 +34,7 @@ São **24 vagas numeradas** em duas fileiras de 12. A capacidade precisa ser med
 
 Os três prédios usam os mesmos serviços dos atalhos 1, 2 e 3. Em D53, a fila pública e a sala por convite funcionam a pé e ao volante. O painel mostra a posição na fila e permite cancelar ou responder sem parar. O convite dura 30 s. Quando a pista fica livre, os dois têm mais 20 s para confirmar a largada. Se um deles recusar ou perder o prazo, quem confirmou preserva o lugar na fila pública. Ao iniciar, a arena reutiliza o chassi, com a configuração de combate. O modelo urbano escolhido fica disponível na volta.
 
-**Cinema.** O telão do Cine 07 indica o estado da arena e pode mostrar o resultado da rodada. A evolução é reconstruir uma colisão com posições gravadas no próprio jogo.
+**Cinema.** O telão do Cine 07 mostra modo, relógio, vida por cor e contagens separadas de pilotos e espectadores. Na bilheteria, E abre a câmera de uma partida ao vivo. Entre rodadas, o painel informa o último resultado, a procura de rival ou a confirmação da dupla. Os prédios Solo, Duelo e Clube indicam a situação do pátio, a fila e o total de pilotos livres, respectivamente. A evolução é reconstruir uma colisão com posições gravadas no próprio jogo.
 
 **Café.** A varanda tem seis mesas. O atalho 6 aproxima o piloto da varanda se estiver longe e o faz caminhar até uma cadeira. Outra pressão levanta. Encontros em comboio e fotos no mirante são ideias futuras.
 

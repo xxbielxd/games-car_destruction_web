@@ -1,5 +1,6 @@
 -- Cais 07. Local +Z faces the visitors arriving from the south promenade.
 local harbor = require(game.ReplicatedStorage.Shared.Harbor)
+local maxLife = require(game.ReplicatedStorage.Shared.Combat).maxLife
 local rgb,v,at,rot = Color3.fromRGB,Vector3.new,CFrame.new,CFrame.Angles
 local steel,ink,slate,glass = rgb(49,65,79),rgb(18,29,43),rgb(83,100,112),rgb(40,81,100)
 local paper,aqua,orange,gold = rgb(241,237,214),rgb(43,230,207),rgb(246,81,34),rgb(255,179,65)
@@ -46,8 +47,8 @@ end
 local function prompt(part,caption,object,fn)
     local p = Instance.new("ProximityPrompt")
     p.ObjectText,p.ActionText = object,caption
-    p.RequiresLineOfSight,p.MaxActivationDistance,p.HoldDuration = false,10,0.17
-    p.UIOffset=Vector2.new(0,-85)
+    p.RequiresLineOfSight,p.MaxActivationDistance,p.HoldDuration = false,10,0
+    p.UIOffset=Vector2.new(0,112)
     p.Parent = part
     p.Triggered:Connect(function(player)
         local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -271,7 +272,7 @@ local function club(action,site,accent,title,caption)
     local pad=box(0,1.7,24,8,3.4,4,ink,true)
     box(0,3.5,24,8.2,0.36,4.3,accent,false,light)
     sign(0,2,26.2,7,2,"ENTRAR",accent,ink)
-    prompt(pad,caption,title,function(p) action(p,kind) end).HoldDuration=0
+    prompt(pad,caption,title,function(p) action(p,kind) end)
     for s=-1,1,2 do
         for j=0,6 do
             box(s*20,0.11,32+j*4,19,0.08,1.8,accent)
@@ -291,8 +292,18 @@ local function club(action,site,accent,title,caption)
             bench(20*s,14)
         end
     end
-    sign(0,11.7,5,42,4.5,caption,paper,ink)
-    if kind=="Solo" then return sign(0,top-8,32,60,5,"PÁTIO  07",paper,ink) end
+    for _,s in {-1,1} do
+        box(21.35*s,11.7,5,0.45,4.5,0.5,accent,false,light)
+        for i=1,3 do
+            piece(v(1.2,4.5,0.28),at((22+i*2)*s,11.7,5)*rot(0,0,0.34),if i==1 then accent else slate)
+        end
+        box(s*5.5,0.12,24,0.24,0.12,8,accent)
+    end
+    local status=sign(0,11.7,5,42,4.5,caption,paper,ink)
+    local facade=sign(0,top-7.5,32,60,5,"PÁTIO  07",paper,ink)
+    return function(label)
+        status.Text,facade.Text=label,label
+    end
 end
 
 local function cafe(action)
@@ -304,7 +315,7 @@ local function cafe(action)
         box(i*6,9,40,6,2.5,0.75,color)
     end
     local counter=box(0,2,6,70,4,5,wood,true,plank)
-    prompt(counter,"Sentar na varanda","Café do Cais",function(p) action(p,"Cafe") end).HoldDuration=0
+    prompt(counter,"Sentar na varanda","Café do Cais",function(p) action(p,"Cafe") end)
     box(0,4.3,6,71,0.65,6,paper,true)
     for i=-4,4 do
         disk(i*7,5.2,6,0.8,1.2,paper)
@@ -325,6 +336,49 @@ local function cafe(action)
             end
             disk(x,6,z,0.12,6,ink)
             for j=0,3 do disk(x,9+j*0.45,z,7-j*1.6,0.5,if j%2==0 then gold else paper) end
+        end
+    end
+end
+
+-- The center of the drive-in screen stays clear of the status bar above it.
+local function cinema(action)
+    box(0,13.8,3,76,22,3,ink,true)
+    box(0,13.8,4.58,74,20,0.4,gold)
+    box(0,13.8,5,73,19,0.55,ink)
+    sign(-27,20.6,5.45,14,3.3,"CINE  07",ink,gold)
+    local signal=sign(27,20.6,5.45,14,3.3,"AO VIVO",paper,red)
+    local headline=sign(0,13.95,5.45,61,4.1,"",paper,ink)
+    local detail=sign(0,6.5,5.45,58,2.7,"",paper,ink)
+    local colors={orange,rgb(57,161,255),red}
+    local cells={}
+    for i=1,3 do
+        local label=sign((i-2)*22,10,5.45,20,2.6,"",paper,ink)
+        local line=box(0,8.35,5.45,20,0.34,0.2,colors[i])
+        cells[i]={label=label,line=line}
+    end
+    local base=origin
+    local booth=box(0,1.7,24,7,3.4,3,ink,true)
+    box(0,3.5,24,7.3,0.28,3.3,red,false,light)
+    sign(0,2,25.7,6.5,2,"ASSISTIR",paper,red)
+    local tickets=prompt(booth,"Assistir à arena","Cine 07",function(p) action(p,"Cinema") end)
+    tickets.UIOffset=Vector2.zero
+    return function(show)
+        signal.Text=show.state
+        signal.Parent.Parent.Color=if show.watch then red else slate
+        headline.Text,detail.Text=show.title,show.detail
+        tickets.ActionText=if show.watch then "Assistir à arena" else "Ver programação"
+        for i,cell in cells do
+            local life=show.life[i]
+            local x=(i-(#show.life+1)*0.5)*22
+            local width=if life then math.clamp(20*life.value/maxLife,0,20) else 0
+            cell.label.Text=if life then life.name.."    "..life.value else ""
+            cell.label.Parent.Parent.Transparency=if life then 0 else 1
+            if life then cell.label.Parent.Parent.CFrame=base*at(x,10,5.45) end
+            cell.line.Transparency=if width>0 then 0 else 1
+            if width>0 then
+                cell.line.Size=v(width,0.34,0.2)
+                cell.line.CFrame=base*at(x-10+width/2,8.35,5.45)
+            end
         end
     end
 end
@@ -350,15 +404,7 @@ local function waterfront(action)
 
     origin=city*at(220,0,204)
     hall(106,34,red,"★     C I N E     0 7     ★")
-    box(0,20,3,88,23,3,ink,true)
-    box(0,20,4.58,86,21,0.4,gold)
-    box(0,20,5,85,20,0.55,ink)
-    sign(0,25,5.4,68,6,"CAR  DESTRUCTION  ARENA",gold,ink)
-    local screen=sign(0,16,5.4,76,6,"SESSÃO     /     PÁTIO  07",paper,ink)
-    local booth=box(-21,1.7,24,7,3.4,3,ink,true)
-    box(-21,3.5,24,7.3,0.28,3.3,red,false,light)
-    sign(-21,2,25.7,6.5,2,"ASSISTIR",paper,red)
-    prompt(booth,"Assistir à arena","Cine 07",function(p) action(p,"Watch") end).HoldDuration=0
+    local screen=cinema(action)
     for s=-1,1,2 do
         box(s*46,15,8,3,30,3,red,true)
         for j=1,7 do disk(s*46,j*4,8,2.7,1,gold,false,light) end
@@ -383,11 +429,17 @@ return function(action)
     streets()
     plaza()
     garage(action)
-    local status=club(action,2,gold,"SOLO    /    PÁTIO  07","Treinar com bots")
-    club(action,3,orange,"DUELO    /    1  ×  1","Entrar na fila")
-    club(action,6,aqua,"CLUBE    /    AMIGOS","Criar sala")
+    local solo=club(action,2,gold,"SOLO    /    PÁTIO  07","Treinar com bots")
+    local duel=club(action,3,orange,"DUELO    /    1  ×  1","Entrar na fila")
+    local friends=club(action,6,aqua,"CLUBE    /    AMIGOS","Criar sala")
     cafe(action)
     local screen=waterfront(action)
     origin=city
-    return status,prompt,screen
+    local function update(show,public,available)
+        solo("PÁTIO 07    /    "..show.state)
+        duel("DUELO    /    FILA  "..public.."    •    "..show.state)
+        friends("CLUBE    /    "..available..(if available==1 then " DISPONÍVEL" else " DISPONÍVEIS"))
+        screen(show)
+    end
+    return update,prompt
 end

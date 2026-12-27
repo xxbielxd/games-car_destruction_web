@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-27 · P5-04 · D55 no [registro](docs/REGISTRO.md). E imediato nos sete destinos atendidos e no veículo. Marquee informa o estado das fachadas e do Cine 07. Repetir T20 e T06.
+
 - 2026-12-27 · P5-04 · D54 no [registro](docs/REGISTRO.md). O mapa aponta para as entradas definidas em Harbor. A pé, marcar a quadra e usar Ir à entrada. E aciona o terminal. T20 exige duas chegadas ao mesmo local e preservação da fila.
 
 - 2026-12-27 · P4-06 e P5-04 · D53 no [registro](docs/REGISTRO.md). Em F7 com dois clientes, 2 nos dois ou 3 e convite local aceito com F. Em seguida, ambos confirmam a largada com F em 20 s. T06, T17 e T20. Só liberar o carro urbano na admissão.
