@@ -59,7 +59,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 ## P5 · Cidade e garagem
 
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [cidade](CIDADE.md) e D43.
-- [ ] P5-02 · Em andamento. D47 e D48. Coleção por sessão, 24 vagas, duas retiradas em F7 e obstrução no Studio validadas. Em T18 falta repetir a disputa da última vaga com dois jogadores reais, desconexão e troca de dono da vaga.
+- [x] P5-02 · Coleção por sessão, 24 vagas e T18 em D47 a D49. Validados obstrução, falha de montagem, lotação com R, dois pedidos na mesma atualização e reuso da A12 após desconexão em F7.
 - [x] P5-06 · Abrir o centro do cais, calçadas e becos a pé e de carro. T19 no cais inicial em F5 e F7, D44. Para reconhecer a cidade de D48, ver [Cais 07 no PC](PC.md#cais-07).
 - [ ] P5-03 · Em andamento. Antecipado com P5-02 a pedido do jogador. Cidade de nove quadras jogável, P e L até o cinema, café e retorno ao veículo validados em D48. Em T19 faltam volta manual com A/D, medir desempenho e repetir bloqueios em circulação com dois clientes.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.

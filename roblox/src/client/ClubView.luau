@@ -196,6 +196,7 @@ return function(car,cockpit)
         local mode=car:GetAttribute("Hub")
         if (mode=="Walk" or mode=="Drive") and code==key.M then toggleMap() return true end
         if mode=="Walk" and run:IsStudio() and code==key.U then send("Cross") return true end
+        if mode=="Walk" and run:IsStudio() and code==key.J then send("LastBay") return true end
         if mode=="Walk" and (code==key.Space or code==key.Six) and player:GetAttribute("CafeSeat") then
             send("Stand")
             return true

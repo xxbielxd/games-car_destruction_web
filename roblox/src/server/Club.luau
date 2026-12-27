@@ -133,6 +133,7 @@ function Club:finish()
 end
 
 function Club:withdraw(d)
+    if self.waitingBay then self.waitingBay=nil end
     self.line:cancel(d.player.UserId)
     self.pool:release(d)
     local active=self.drivers[d.player]
@@ -226,6 +227,7 @@ function Club:action(p,key,arg)
     local id,now=p.UserId,time()
     local d=self.people[id]
     if not alive(d) or now-d.lastAction<0.18 then return end
+    if key~="LastBay" and self.waitingBay and self.waitingBay.driver==d then self.waitingBay=nil end
     d.lastAction=now
     local function tell(message) self.remote:FireClient(p,message) end
     if key=="Back" and d.mode=="Match" then
@@ -333,10 +335,30 @@ function Club:action(p,key,arg)
         if not self.line:accept(id,arg,now) then tell("Convite expirado") end
     elseif self.line.entries[id] then
         tell("Saia da fila ou da sala primeiro") return
+    elseif key=="LastBay" and studio then
+        if #game.Players:GetPlayers()~=2 then tell("T18 precisa de dois clientes locais.") return end
+        for uid,other in self.people do
+            if not alive(other) or other.mode~="Walk" or self.line.entries[uid]
+                or other.hum.Sit or other.cafe or other.urban then
+                tell("T18 requer dois pilotos a pé e sem carro.") return
+            end
+        end
+        local first=self.waitingBay
+        self.waitingBay=nil
+        if first and first.driver==d and first.untilTime>now then tell("T18 cancelado.") return end
+        if not first or first.untilTime<=now then
+            self.waitingBay={driver=d,untilTime=now+60}
+            tell("T18    /    Use J no outro cliente em até 60 s.")
+            return
+        end
+        local ok=self.pool:checkLast(first.driver,d)
+        self.pool.tell(first.driver,if ok then "T18    /    Única vaga A12. Saia deste cliente." else "T18 falhou.")
+        tell(if ok then "T18    /    Lotado. Após a saída do rival, use 4." else "T18 falhou.")
     elseif key=="Drive" then
         if d.hum.SeatPart then tell("Levante com 6 para dirigir") return end
         d.cafe=nil
-        self.pool:enter(d,arg or d.selected)
+        local result,err=self.pool:enter(d,arg or d.selected)
+        if result=="failed" then warn("Garagem: "..tostring(err)) end
     elseif key=="Model" then
         if d.urban then tell("Guarde o carro para trocar de modelo.") return end
         d.selected=d.selected%#h.models+1

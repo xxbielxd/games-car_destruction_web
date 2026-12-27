@@ -82,6 +82,10 @@ T18 e T19 cobrem a [cidade](CIDADE.md). T20 e T21 tratam das próximas etapas. O
 
 ### T18 · Coleção e vagas
 
+**Última vaga em F7.** Comece com dois pilotos a pé, fora da fila e sem carro. No primeiro cliente use J. No outro use G para selecionar o SUV e depois J em até 60 s. Repetir J no primeiro antes da confirmação cancela. O servidor ocupa temporariamente 23 vagas, executa os dois pedidos na mesma atualização e remove os volumes. Exigir uma única A12 no registro do servidor, Brasa GT no primeiro e aviso de lotação no segundo, ainda a pé. Sem mover o Brasa, feche pelo X somente o primeiro cliente. Aguarde “1 NO CAIS” e pressione 4. Exigir Maré SUV em A12, sem o Brasa. Encerre a sessão completa e volte a Teste.
+
+**Falha de montagem.** No início, a inspeção também força um erro após a criação da carroceria do SUV. Exige chassi fora da rua, acessórios removidos, seleção anterior intacta e A12 disponível em nova tentativa. Ao ocupar também A12 com um volume de pedestre, R deve preservar o carro onde está.
+
 Antes da chegada dos pilotos, o Studio executa MotorPool.checkLayout e marca ParkingChecked no Cais07 quando passa. A rotina usa volumes reais descartáveis para disputar a última vaga, obstruir depois do pedido, verificar saída parcial, lotação e as duas portas. A inspeção complementa os dois clientes abaixo. Em F7, 4 no primeiro cliente deve mostrar A12 quando o estacionamento começa vazio. Deixe o carro ali e use 4 no outro. Espere B12. Desça com E, use G para guardar, G para trocar e 4 de novo. A12 deve continuar ocupada pelo primeiro.
 
 1. Em Luau, controlar relógio e ordem de chegada. Simular dois pedidos para a última vaga, repetição do mesmo pedido, tentativa de chamar carro alheio, falha ao montar o veículo, prazo vencido e resposta atrasada. Exigir no máximo uma reserva válida por vaga, um veículo urbano por dono e nenhuma remoção da reserva seguinte.

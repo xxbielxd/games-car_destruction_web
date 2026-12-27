@@ -184,9 +184,33 @@ function Pool:checkLayout()
         local function free(spot) return freeCar(test,frameFor(spot)) end
         local ticket=self.lot:reserve(1,0,free)
         assert(ticket and not self.lot:reserve(2,0,free),"última vaga")
-        block(first,v(2,4,2),"CaisPilot")
+        local late=block(first,v(2,4,2),"CaisPilot")
         assert(not self.lot:place(1,ticket,0,free,function() error("vaga ocupada") end))
         assert(not self.lot:reserve(2,0,free),"estacionamento cheio")
+        -- Force a failure after adding the SUV parts, before the pilot boards.
+        late:Destroy()
+        car.Parent=nil
+        assert(freeCar(test,first),"A12 ocupada antes da montagem")
+        local base=at(h.origin,-45,0)
+        local body=vehicle.create("T18",nil,base)
+        table.insert(obstacles,body)
+        body.CanCollide,body.RoofCollider.CanCollide=false,false
+        local guest={car=body,player={UserId=3},mode="Walk",selected=1}
+        local attempted=false
+        local broken=setmetatable({lot=self.lot,tell=function() end,
+            prompt=function() attempted=true error("T18 montagem interrompida") end},Pool)
+        local result,reason=broken:enter(guest,2)
+        assert(attempted,"montagem não iniciada")
+        assert(not guest.urban and not body:GetAttribute("Urban") and not body:GetAttribute("Bay")
+            and not body:FindFirstChild("Touring") and freeCar(test,first),"carro órfão após falha")
+        assert(result=="failed" and string.find(reason,"montagem interrompida",1,true)
+            and guest.selected==1 and not self.lot.byOwner[3],"montagem")
+        assert(self:parkInLot(guest) and body:GetAttribute("Bay")==h.spots[1].id,"nova tentativa")
+        local parked=body.CFrame
+        block(first*at(5,1,0),v(2,4,2),"CaisPilot")
+        guest.mode,guest.urban="Drive",true
+        broken:input(guest,1,0,0,false,true)
+        assert(body.CFrame==parked and guest.urban and not next(self.lot.bySpot),"R com lotação")
     end)
     for _,part in obstacles do part:Destroy() end
     car:Destroy()
@@ -259,17 +283,61 @@ function Pool:enter(d,index)
     if not h.selection(index) then return end
     if d.urban and d.selected~=index then self.tell(d,"Guarde o carro atual antes de trocar.") return end
     if not d.urban then
-        if not self:parkInLot(d) then self.tell(d,"Estacionamento cheio. Tente novamente.") return end
-        d.selected,d.urban=index,true
-        style(d.car,index)
-        d.car:SetAttribute("ModelIndex",index)
-        d.car:SetAttribute("Urban",true)
-        d.prompt=self.prompt(d.car,"Entrar",h.models[index],function(p)
-            if p==d.player then self.action(p,"Drive",index) end
+        local car=d.car
+        local base=car.CFrame
+        if not self:parkInLot(d) then self.tell(d,"Estacionamento cheio. Tente novamente.") return "full" end
+        -- The ticket is gone. From here the physical chassis holds the bay.
+        d.urban=true
+        local ok,err=pcall(function()
+            style(car,index)
+            d.prompt=self.prompt(car,"Entrar",h.models[index],function(p)
+                if p==d.player then self.action(p,"Drive",index) end
+            end)
+            assert(d.prompt,"Sem comando de entrada")
         end)
-        self.tell(d,h.models[index].."    /    Vaga "..d.car:GetAttribute("Bay"))
+        if not ok then
+            self:release(d)
+            car.CanCollide,car.RoofCollider.CanCollide=false,false
+            car.CFrame=base
+            self.tell(d,"Falha ao preparar o carro. Tente novamente.")
+            return "failed",err
+        end
+        d.selected=index
+        car:SetAttribute("ModelIndex",index)
+        car:SetAttribute("Urban",true)
+        self.tell(d,h.models[index].."    /    Vaga "..car:GetAttribute("Bay"))
     end
-    self:transition(d,false)
+    return self:transition(d,false)
+end
+
+-- Studio only. Both clients opted in. The 23 temporary volumes never cross a physics step.
+function Pool:checkLast(first,second)
+    local blockers=Instance.new("Folder")
+    blockers.Parent=workspace
+    local ok,err=pcall(function()
+        for i,spot in h.spots do
+            local frame=frameFor(spot)
+            assert(freeCar(first,frame),"estacionamento ocupado")
+            if i>1 then
+                local p=Instance.new("Part")
+                p.Anchored,p.CanCollide,p.CanTouch=true,false,false
+                p.Size,p.CFrame,p.Parent=first.car.Size,frame,blockers
+                assert(not freeCar(first,frame),spot.id)
+            end
+        end
+        local base=second.car.CFrame
+        local won=self:enter(first,first.selected)
+        local lost=self:enter(second,second.selected)
+        local spot=h.spots[1]
+        assert(won==true and first.mode=="In" and first.car:GetAttribute("Bay")==spot.id
+            and (first.car.Position-frameFor(spot).Position).Magnitude<0.1,"retirada")
+        assert(lost=="full" and not second.urban and second.mode=="Walk" and second.car.CFrame==base
+            and not second.car:GetAttribute("Bay") and not next(self.lot.byOwner),"duplicação")
+        print("T18: "..spot.id.." única / "..first.player.Name.." embarcou / "..second.player.Name.." a pé")
+    end)
+    blockers:Destroy()
+    if not ok then warn("T18: "..tostring(err)) end
+    return ok
 end
 
 function Pool:input(d,now,gas,steer,brake,reset)
