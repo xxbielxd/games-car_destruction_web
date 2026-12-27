@@ -362,7 +362,8 @@ run.RenderStepped:Connect(function(dt)
         local rear = focus.Position - heading * 5
         local side = focus.CFrame.RightVector * 3
         local blockers = camera:GetPartsObscuringTarget({center, focus.Position, rear + side, rear - side}, {focus})
-        faded = fadeWalls(faded, blockers, workspace:FindFirstChild("Circuito"))
+        local area=if car:GetAttribute("Hub")=="Drive" then "Cais07" else "Circuito"
+        faded = fadeWalls(faded,blockers,workspace:FindFirstChild(area))
     end
     local results = car:GetAttribute("Phase") == "result"
     speed.Visible,status.Visible,hint.Visible = not results,not results,not results and focus == car

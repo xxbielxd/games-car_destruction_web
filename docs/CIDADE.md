@@ -1,6 +1,6 @@
 # Cais 07 · proposta de cidade
 
-**D43 · estudo de produto.** A versão jogável continua descrita no [guia do cais](LOBBY.md). A direção pedida é uma cidade maior, com ruas livres, coleção pessoal de carros, retirada em vaga vazia, café, cinema e prédios próprios para entrar nas partidas. O desenho abaixo é uma proposta para testar. As dimensões, a capacidade e as escolhas de negócio dependem dos primeiros jogadores.
+**D43 · estudo de produto, com circulação revisada em D44.** A versão jogável continua descrita no [guia do cais](LOBBY.md). A direção pedida é uma cidade maior, com ruas livres, coleção pessoal de carros, retirada em vaga vazia, café, cinema e prédios próprios para entrar nas partidas. O desenho abaixo é uma proposta para testar. As dimensões, a capacidade e as escolhas de negócio dependem dos primeiros jogadores.
 
 ## O que uma pessoa faria ali
 
@@ -16,7 +16,7 @@ Você chega a pé na praça e vê a oficina e os letreiros de partida. Na garage
 
 A proposta começa com nove quadras, ruas de mão dupla, cruzamentos e pelo menos dois caminhos até um mesmo destino. O estacionamento tem saídas independentes para o centro e a orla. A avenida costeira pode se prolongar até um bairro industrial quando houver movimento para sustentá-lo. Preservar o estilo portuário do cais, com guindastes, oficina e letreiros reconhecíveis de longe. O Pátio 07 fica separado da circulação urbana.
 
-O centro concentra as pessoas mesmo com poucos jogadores conectados. Praça, mesas e portas dos prédios ficam protegidas do trânsito. Na cidade, evitar dano, atropelamento e bloqueio de outros motoristas. Usar barreiras físicas para delimitar calçadas e [grupos de colisão](https://create.roblox.com/docs/workspace/collisions) para separar carro urbano, pedestre e carro de combate. Em trechos sociais, facilitar passar por outro carro parado. Na arena, manter as colisões e armaduras atuais.
+O centro concentra as pessoas mesmo com poucos jogadores conectados. Ruas, calçadas, becos e praça formam uma superfície contínua, aberta ao carro e a quem anda a pé. É possível atravessar o centro em diagonal, inclusive fora das faixas pintadas. As calçadas aparecem pela paginação do piso, sem cercas invisíveis. As fachadas e os interiores fechados barram veículos. Manter livres as passagens entre os objetos sólidos da rua. O piloto já usa [grupos de colisão](https://create.roblox.com/docs/workspace/collisions) para evitar que o carro empurre um pedestre. Em trechos sociais, facilitar passar por outro carro parado. Na arena, manter as colisões e armaduras atuais.
 
 ## Garagem pessoal e retirada segura
 
@@ -42,7 +42,7 @@ Os três prédios usam os mesmos serviços de partida dos atalhos. Dividir a cid
 
 | Hoje | Mudança necessária |
 |---|---|
-| [Harbor](../roblox/src/shared/Harbor.luau) restringe a direção a um anel e a caminhada à praça. [Promenade](../roblox/src/server/Promenade.luau) constrói a barreira interna. | Gerar ruas, lotes, saídas, pontos seguros e áreas só para pedestres. Reaproveitar a direção de [Simulate](../roblox/src/shared/Simulate.luau). |
+| [Harbor](../roblox/src/shared/Harbor.luau) usa um perímetro externo comum. [Promenade](../roblox/src/server/Promenade.luau) abre a praça e cria calçadas niveladas. | Estender o mesmo princípio a todos os lotes da cidade. Em futuras portas com entrada a pé, usar um bloqueio de veículo limitado ao vão. Reaproveitar a direção de [Simulate](../roblox/src/shared/Simulate.luau). |
 | [MotorPool](../roblox/src/server/MotorPool.luau) associa três boxes a largadas fixas. A porta animada fica no carro exposto. | Separar coleção, reserva de vaga e carro urbano. Levar a animação para o veículo real parado na rua. |
 | [Club](../roblox/src/server/Club.luau) admite jogadores a pé. [Lineup](../roblox/src/server/Lineup.luau) entrega a dupla pronta. | Separar modo de locomoção e estado da fila. Reservar o par até o aceite e limpar o carro na transição para [ArenaRoom](../roblox/src/server/ArenaRoom.luau). |
 | [Startup](../roblox/src/client/Startup.client.luau) aguarda o carro do jogador na cena. | Antes de ampliar a distância, testar [carregamento por proximidade](https://create.roblox.com/docs/workspace/streaming) em deslocamento rápido e ao assistir a uma partida distante. Separar os dados da interface das peças que podem sair da memória do cliente. |

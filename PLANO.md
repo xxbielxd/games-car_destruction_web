@@ -6,7 +6,7 @@ A ideia é vencer pelo jeito de dirigir. Um carro leve o suficiente para fazer u
 
 ## Como seria uma partida
 
-O ponto de encontro é o [Cais 07](docs/LOBBY.md). Você começa a pé, pode conversar no café, pegar um carro para treinar no circuito externo ou entrar no Pátio 07. O piloto compartilha uma arena de combate por servidor e mantém uma fila para quem quiser disputar um duelo.
+O ponto de encontro é o [Cais 07](docs/LOBBY.md). Você começa a pé, pode conversar no café, pegar um carro para circular pelas calçadas, praça e ruas ou entrar no Pátio 07. O piloto compartilha uma arena de combate por servidor e mantém uma fila para quem quiser disputar um duelo.
 
 Você escolhe a cor do carro e entra em uma arena de sucata. Na contagem regressiva, enxerga duas rotas. Pelo centro, uma rampa dá acesso ao nitro. Por fora, uma curva larga permite ganhar velocidade para atingir de lado quem disputou o centro. Você acerta um rival, vê o para-choque se soltar e perde parte da própria blindagem. Quando começa a sair fumaça do capô, precisa decidir se busca proteção ou tenta terminar a luta.
 
@@ -14,7 +14,7 @@ Vence o último carro com vida. Se for eliminado, você acompanha os sobrevivent
 
 ## Evolução proposta para o cais
 
-Na [proposta de cidade](docs/CIDADE.md), cada pessoa pode colecionar veículos, chamar um deles em uma vaga livre, dirigir pelas ruas e descer perto dos destinos. Café, cinema e edifícios de partida compartilham um bairro. Os atalhos preservam a entrada rápida no combate. P5 descreve a hipótese e os testes previstos. A versão jogável ainda usa o circuito externo.
+Na [proposta de cidade](docs/CIDADE.md), cada pessoa pode colecionar veículos, chamar um deles em uma vaga livre, dirigir pelas ruas e descer perto dos destinos. Café, cinema e edifícios de partida compartilham um bairro. Os atalhos preservam a entrada rápida no combate. P5 descreve a hipótese e os testes previstos. A versão jogável já abre a circulação no Cais 07 e conserva a retirada nos três boxes atuais.
 
 ## O que entra no piloto
 

@@ -51,7 +51,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
-- [ ] P4-05 · Em andamento. Cais 07 integrado. T16 já mostrou caminhada, assento, entrada e saída animadas, reta e retorno do solo. Confirmar no Studio o novo botão Levantar (6), preservação da fila e curva na pista externa.
+- [ ] P4-05 · Em andamento. Cais 07 integrado. T16 já mostrou caminhada, assento, entrada e saída animadas, reta e retorno do solo. Em F7, Levantar manteve a fila, mas deixou o piloto sobre a cadeira. Corrigir a saída e confirmar a curva em direção livre.
 - [ ] P4-06 · Em andamento. Fila, convites, espectadores e retorno integrados. Validar T17 e a nova entrada de T06 via F7 com dois clientes na Arena padrão.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
@@ -60,7 +60,8 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [proposta](CIDADE.md) e D43. Somente o planejamento foi concluído.
 - [ ] P5-02 · Após P4-05 e P5-01, prototipar coleção por sessão, retirada segura e estacionamento em dois clientes. T18.
-- [ ] P5-03 · Após P5-02, abrir o primeiro bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19.
+- [x] P5-06 · Abrir o centro do cais atual, calçadas e becos a pé e de carro. T19 no cais em F5 e F7, D44.
+- [ ] P5-03 · Após P5-02 e P5-06, ampliar o bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19 no bairro ampliado.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 

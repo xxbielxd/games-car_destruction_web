@@ -9,6 +9,7 @@
 | [Cidade](CIDADE.md) | Proposta de bairro, regras de estacionamento, viabilidade, hipótese de público e negócio |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
+| [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Travessia da praça, beco, fachada e verificação do pedestre em T19 |
 | [Promenade](../roblox/src/server/Promenade.luau) e [MotorPool](../roblox/src/server/MotorPool.luau) | Praça, café, oficina, reserva dos carros, portas e volta livre |
 | [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
 | [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
@@ -313,3 +314,11 @@ O jogador quer circular por ruas, ter vários carros, retirar um em uma vaga liv
 Conferi Harbor, MotorPool, Vehicle, Club, Lineup e Startup. Hoje os limites físicos, os três pontos fixos de retirada, a devolução no box e a exigência de estar a pé para entrar na partida precisam mudar em conjunto. A reserva de vaga e a consulta de ocupação física tratam falhas diferentes. PLANO.md e docs/LOBBY.md apontam para o estudo. O quadro separa P5-01 do desenvolvimento futuro. T18 a T21 em docs/TESTES.md descrevem verificações futuras, sem resultados de audiência ou receita.
 
 Sem alteração em Luau ou na experiência publicada. O teste do iniciador, 23 suítes Luau e três builds da versão atual passaram. Conferidos os vínculos locais, IDs, roteiro T00 a T21 e integridade de legacy. O próximo passo no piloto atual continua sendo levantar do café com 6 na fila, testar a curva e depois executar F7 em dois clientes. Para começar a cidade, P5-02 usa T18 como primeiro critério de aceite. Referência Git por P5-01.
+
+### 2026-12-26 · P5-06 · D44 · Circulação livre no Cais 07
+
+O jogador corrigiu a proposta de D43. O carro pode sair das ruas e atravessar todo o espaço aberto. A revisão de docs/CIDADE.md e do plano antecipa só a circulação do bairro. Continuam os três boxes e a devolução à oficina. A coleção, o cinema e o estacionamento maior continuam no planejamento.
+
+Reproduzi a recusa em X −96 com o teste de Harbor. A regra de limite agora usa o mesmo contorno externo para carro e pedestre. Promenade remove a mureta e a divisória transparente, mantém um plano físico contínuo, sinaliza calçadas e faixas e abre as passagens entre prédios de 5 para 13 studs. Fachadas fechadas e objetos sólidos continuam físicos. Club, Pilot e MotorPool isolam o pedestre dos colisores do carro de passeio e restauram o grupo padrão ao devolver. Startup e FadeWalls cuidam da câmera no cais. ClubView usa U no Studio. QuayTrial e as suítes de cais, câmera e geometria conferem limites, distâncias, bloqueio e proteção.
+
+Na Arena sincronizada, F5 e U a pé levaram o piloto da praça à faixa no asfalto. Em 4 e U, T19 OK com 226,9, 181,7 e 39,5 studs. T16 repetido em T com 74,9. Desloquei o eixo da travessia de Z 20 para 22 para testar a sobreposição com um pedestre real na chegada. Em F7 com dois clientes, T19 OK com 228,2, 182,6 e 39,5 studs. O piloto a pé permaneceu com a vida intacta e deslocamento máximo exibido de 0,00 stud. Depois entrou na fila, caminhou até o café e sentou. Levantar preservou a fila, mas o personagem ficou em pé na cadeira. Fechei a sessão local. Próximo passo, corrigir a saída de T16. Referência Git por P5-06.

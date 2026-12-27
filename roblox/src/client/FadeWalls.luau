@@ -1,4 +1,4 @@
--- Only fade solid circuit pieces on the local camera's sight lines.
+-- Fade obstructions in the active area, never the other arena or other players.
 return function(previous, parts, track)
     local current = {}
     for _, part in parts do

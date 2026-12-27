@@ -2,7 +2,7 @@
 
 A primeira cena deve mostrar o avatar, o letreiro do clube, a oficina e o caminho até a partida. Um amigo pode ficar sentado no café conversando, outro fazer uma volta de teste e um terceiro procurar adversário. Assistir e jogar são escolhas. O ponto de encontro continua disponível durante o combate.
 
-A [proposta de cidade](CIDADE.md) descreve como abrir as ruas, retirar veículos pessoais no estacionamento e levar os modos de partida a edifícios distintos. Os comandos e dimensões desta página descrevem o piloto atual.
+A [proposta de cidade](CIDADE.md) descreve como ampliar o bairro, retirar veículos pessoais no estacionamento e levar os modos de partida a edifícios distintos. Os comandos e dimensões desta página descrevem o piloto atual.
 
 ## Referências e escolhas
 
@@ -14,13 +14,13 @@ A [proposta de cidade](CIDADE.md) descreve como abrir as ruas, retirar veículos
 
 ## Fluxo do piloto
 
-1. Andar, conversar e sentar com o piloto do jogo. O macacão e o capacete usam peças locais. O [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) controla o personagem R6 e [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D) articula os membros e a porta do carro. Isso evita depender de malhas ou animações remotas para enxergar o piloto no Studio. A praça fica separada do trânsito. A oficina atende a volta livre com entrada e saída animadas. A física de direção é a do Pátio 07.
+1. Andar, conversar e sentar com o piloto do jogo. O macacão e o capacete usam peças locais. O [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) controla o personagem R6 e [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D) articula os membros e a porta do carro. Isso evita depender de malhas ou animações remotas para enxergar o piloto no Studio. Quem anda a pé e quem dirige compartilham ruas, calçadas e praça. As duas passagens entre as fachadas têm 13 studs de largura. O carro de passeio atravessa a posição de um pedestre sem empurrá-lo. A oficina atende a volta livre com entrada e saída animadas. A física de direção é a do Pátio 07.
 2. Escolher treino contra bots, fila pública 1×1, sala por convite ou assistir à disputa em andamento. Quem ainda procura um rival pode circular pela praça. A fila pode ser cancelada.
 3. Uma única pista de combate por servidor. O primeiro par público que ficar completo ocupa uma vaga na ordem das partidas prontas. Um piloto sozinho na fila pública não bloqueia um treino ou uma dupla privada. Convites duram 30 s e não tiram o convidado da praça. A saída ou o cancelamento desfaz a reserva.
 4. A contagem do duelo inicia com os dois pilotos. Em solo, a largada preserva W, Enter e os ensaios do Studio. Depois do placar, devolver os avatares ao cais e liberar o Pátio para o próximo grupo.
 
 ## Onde experimentar
 
-A praça mede 194 × 136 studs. O circuito tem 336 × 276 studs entre as barreiras externas. Há 24 assentos em seis mesas e três boxes. O carro em exibição fica na oficina enquanto o veículo de teste usa a faixa correspondente. A devolução abre a porta no mesmo box e recupera a câmera a pé. A cor do box é temporária. As equipes do duelo continuam laranja e azul. Veja os [comandos no PC](PC.md).
+A praça mede 194 × 136 studs. O cais inteiro tem 336 × 276 studs entre as barreiras externas. Pode-se cruzar a praça por qualquer lado, inclusive pelas calçadas de 10 studs. Paredes e objetos sólidos permanecem físicos. Há 24 assentos em seis mesas e três boxes. O carro em exibição fica na oficina enquanto o veículo de teste usa a faixa correspondente. A devolução abre a porta no mesmo box e recupera a câmera a pé. A cor do box é temporária. As equipes do duelo continuam laranja e azul. Veja os [comandos no PC](PC.md).
 
 O [quadro](QUADRO.md) acompanha o escopo. O [registro](REGISTRO.md) distingue o projeto das medições realizadas.

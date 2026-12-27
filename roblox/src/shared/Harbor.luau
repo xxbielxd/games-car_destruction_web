@@ -1,13 +1,14 @@
--- Local coordinates in the pedestrian plaza and on the outer driving loop.
-local H = {origin=720,halfX=97,halfZ=68,outerX=168,outerZ=138,bays={-41,-55,-69}}
+-- Walkers and drivers share the whole dock. Pavement edges only change the surface.
+local H = {origin=720,halfX=97,halfZ=68,outerX=168,outerZ=138,bays={-41,-55,-69},
+    centers={-55,0,55},frontage=42,tables={-16,6,36},crossing=22}
 
 function H.inside(x,z)
     return math.abs(x)<H.halfX and math.abs(z)<H.halfZ
 end
 
-function H.onTrack(x,z)
+function H.inBounds(x,z)
     return math.abs(x)<H.outerX and math.abs(z)<H.outerZ
-        and math.abs(x)+math.abs(z)<H.outerX+H.outerZ-31 and not H.inside(x,z)
+        and math.abs(x)+math.abs(z)<H.outerX+H.outerZ-31
 end
 
 function H.start(index)

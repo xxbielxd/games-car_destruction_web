@@ -64,6 +64,11 @@ local function stow(d)
 end
 
 function Club.new(room,drivers)
+    local physics=game:GetService("PhysicsService")
+    for _,group in {"CaisPilot","CaisCar"} do
+        if not physics:IsCollisionGroupRegistered(group) then physics:RegisterCollisionGroup(group) end
+    end
+    physics:CollisionGroupSetCollidable("CaisPilot","CaisCar",false)
     local self=setmetatable({room=room,drivers=drivers,people={},line=Lineup.new(),nextCheck=0},Club)
     local remote=Instance.new("RemoteEvent")
     remote.Name,remote.Parent="Club",storage
@@ -217,6 +222,27 @@ function Club:action(p,key,arg)
         self.pool:transition(d,true,onFoot)
     elseif key=="Lap" and d.mode=="Drive" and studio then
         self.pool:lap(d,now)
+    elseif key=="Cross" and studio then
+        if d.mode=="Drive" then
+            local walker
+            if #game.Players:GetPlayers()>1 then
+                for _,other in self.people do
+                    if other.mode=="Walk" and alive(other) then
+                        local pos=other.root.Position
+                        if math.abs(pos.X-h.origin)<10 and math.abs(pos.Z-h.crossing)<3 then
+                            walker={root=other.root,origin=pos,hum=other.hum,life=other.hum.Health}
+                            break
+                        end
+                    end
+                end
+                if not walker then tell("Deixe o outro piloto a pé na chegada") return end
+            end
+            self.pool:cross(d,now,walker)
+        elseif d.mode=="Walk" and not d.hum.Sit then
+            d.cafe=nil
+            d.hum:MoveTo(Vector3.new(h.origin-112,0,h.crossing))
+        end
+        return
     elseif d.mode~="Walk" then return
     elseif key=="Stand" then
         local seat=d.hum.SeatPart
@@ -278,7 +304,7 @@ function Club:step(now,dt)
             self.pool:step(d,now,dt)
         elseif tick and d.mode=="Walk" and alive(d) then
             local p=d.root.Position
-            if not h.inside(p.X-h.origin,p.Z) or p.Y< -3 then
+            if not h.inBounds(p.X-h.origin,p.Z) or p.Y< -3 then
                 onFoot(d)
             elseif d.cafe then
                 local seat=d.cafe

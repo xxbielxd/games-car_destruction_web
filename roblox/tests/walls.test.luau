@@ -15,4 +15,10 @@ state = fade(state,{wall},track)
 assert(band.LocalTransparencyModifier > 0.8)
 state = fade(state,{},track)
 assert(band.LocalTransparencyModifier == 0.03 and next(state)==nil)
-print("Camera: local wall fading and restoration OK")
+local quay={}
+local facade={Parent=quay,CanCollide=true,LocalTransparencyModifier=0}
+state=fade(state,{wall,facade},quay)
+assert(wall.LocalTransparencyModifier==0.1 and facade.LocalTransparencyModifier>0.8)
+state=fade(state,{wall,facade},track)
+assert(wall.LocalTransparencyModifier>0.8 and facade.LocalTransparencyModifier==0)
+print("Camera: arena and plaza occlusion, area change and restoration OK")

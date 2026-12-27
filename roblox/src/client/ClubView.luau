@@ -137,7 +137,10 @@ return function(car,cockpit)
         if mode=="Drive" then
             hint.Text="WASD   DIRIGIR     /     ESPAÇO   FREIO DE MÃO     /     R   REPOSICIONAR"
             button(key.E,"E     DEVOLVER CARRO","Back",nil,aqua)
-            if run:IsStudio() then button(key.T,"T     TESTE DE RETA","Lap") end
+            if run:IsStudio() then
+                button(key.T,"T     TESTE DE RETA","Lap")
+                button(key.U,"U     CRUZAR A PRAÇA","Cross")
+            end
         elseif mode=="Walk" then
             if not state then
                 hint.Text="Explore a pé ou escolha um destino"
@@ -184,6 +187,7 @@ return function(car,cockpit)
     update()
     local function command(code)
         local mode=car:GetAttribute("Hub")
+        if mode=="Walk" and run:IsStudio() and code==key.U then send("Cross") return true end
         if mode=="Walk" and (code==key.Space or code==key.Six) and player:GetAttribute("CafeSeat") then
             send("Stand")
             return true
@@ -216,7 +220,7 @@ return function(car,cockpit)
             camera.CFrame=CFrame.lookAt(target+Vector3.new(7.4,4.6,11),target)
             camera.Focus=CFrame.new(target)
         elseif mode=="Drive" then
-            activity.Text=car:GetAttribute("Lap") or string.format("VOLTA LIVRE     /     %03d STUDS/S",math.round(car.AssemblyLinearVelocity.Magnitude))
+            activity.Text=car:GetAttribute("Lap") or string.format("CIDADE LIVRE     /     %03d STUDS/S",math.round(car.AssemblyLinearVelocity.Magnitude))
         end
         prev=mode
         return mode~="Drive" and mode~="Match"

@@ -19,6 +19,7 @@ Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. O
 - **1** abre a largada contra os bots. **2** procura um rival neste servidor. Enquanto aguarda, você pode andar, conversar e sentar. Backspace cancela a espera.
 - **3** cria uma sala. Escolha um piloto disponível. Ele tem 30 s para aceitar com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.
 - **4** pega o primeiro carro livre. Use WASD, freio de mão com Espaço, R para reposicionar e E para devolver. T mede a reta no Studio. A oficina também permite escolher o box a pé.
+- **U no cais** demonstra a abertura do centro no Studio. A pé na chegada, caminha até a faixa na rua. Ao volante, atravessa a praça e o beco e freia contra a fachada do café. Para dirigir por conta própria, use WASD. Nenhuma calçada exige passagem pela faixa. Em outros modos do jogo, U mantém a função anterior.
 - **5** permite assistir quando a disputa está em andamento. **6** caminha do centro até uma mesa. Para sair da cadeira, clique em **Levantar** ou pressione 6 outra vez. A conversa usa o chat do Roblox conforme as permissões da conta.
 - **Voltar ao cais** ou Backspace sai do combate. Abandonar um duelo depois de iniciar a contagem concede a vitória ao rival.
 

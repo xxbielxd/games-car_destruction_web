@@ -3,6 +3,8 @@ local Tween = game:GetService("TweenService")
 local h = require(game.ReplicatedStorage.Shared.Harbor)
 local vehicle = require(script.Parent.Vehicle)
 local simulate = require(game.ReplicatedStorage.Shared.Simulate)
+local trial = require(script.Parent.QuayTrial)
+local routes = trial.routes(h)
 local at,rot,rgb = CFrame.new,CFrame.Angles,Color3.fromRGB
 local Pool = {}
 Pool.__index = Pool
@@ -58,6 +60,7 @@ end
 function Pool:release(d)
     local bay=d.bay
     if not bay then return end
+    d.car.CollisionGroup,d.car.RoofCollider.CollisionGroup="Default","Default"
     if d.tween then d.tween:Cancel() end
     bay.door.C0,bay.prompt.Enabled,bay.user = bay.closed,true,nil
     d.tween,d.bay,d.lap=nil,nil,nil
@@ -74,7 +77,7 @@ end
 local function resetDrive(d)
     local car=d.car
     local x,z=h.start(d.bay.index)
-    car.CFrame=at(h.origin+x,1.12,z)
+    car.CFrame=at(h.origin+x,1.24,z)
     car.AssemblyLinearVelocity,car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
     d.wheel,d.gas,d.steer,d.brake,d.last,d.lap=0,0,0,false,-1,nil
     car:SetAttribute("Lap",nil)
@@ -124,6 +127,7 @@ function Pool:transition(d,leaving,onFoot)
             root.CFrame=at(h.origin,-36,0)
             hum.Sit=false
             resetDrive(d)
+            car.CollisionGroup,car.RoofCollider.CollisionGroup="CaisCar","CaisCar"
             car.Anchored,car.CanCollide,car.RoofCollider.CanCollide=false,true,true
             car:SetNetworkOwner(nil)
             d.player.ReplicationFocus=car
@@ -166,12 +170,60 @@ function Pool:lap(d,now)
     d.car:SetAttribute("Lap","T16   /   RETA")
 end
 
+function Pool:cross(d,now,walker,index,results)
+    resetDrive(d)
+    index=index or 1
+    local route=routes[index]
+    local start=Vector3.new(h.origin+route.x,1.24,route.z)
+    d.car.CFrame=CFrame.lookAt(start,start+Vector3.new(route.dx,0,route.dz))
+    d.lap={start=now,index=index,results=results or {},walker=walker}
+    d.car:SetAttribute("Lap","T19   /   "..route.name)
+end
+
+local function crossing(self,d,now)
+    local lap,car=d.lap,d.car
+    local route,p=routes[lap.index],car.Position
+    local state,distance=trial.step(route,lap,now-lap.start,p.X-h.origin,p.Z,car.AssemblyLinearVelocity.Magnitude)
+    local walker=lap.walker
+    if walker and lap.index==1 then
+        if not walker.root.Parent or not walker.hum.Parent then
+            state="fail"
+        else
+            local pos=walker.root.Position
+            walker.peak=math.max(walker.peak or 0,(pos-walker.origin).Magnitude)
+            if math.abs(p.X-pos.X)<4 and math.abs(p.Z-pos.Z)<3 then walker.crossed=true end
+            if state=="pass" and not trial.walkerOk(walker.peak,walker.hum.Health,walker.life,walker.crossed) then
+                state="fail"
+            end
+        end
+    end
+    if state=="gas" then return 1,0,false end
+    if state=="brake" then return 0,0,true end
+    local torso=d.root.Parent.Torso
+    if state=="fail" or car:CanCollideWith(torso) or car.RoofCollider:CanCollideWith(torso) then
+        car:SetAttribute("Lap",string.format("T19 FALHA  /  %s  %.1f",route.name,distance))
+        d.lap=nil
+    else
+        table.insert(lap.results,string.format("%.1f",distance))
+        if lap.index<#routes then
+            self:cross(d,now,walker,lap.index+1,lap.results)
+        else
+            local suffix=if walker then string.format("  /  PÉ %.2f",walker.peak) else ""
+            car:SetAttribute("Lap","T19 OK  /  "..table.concat(lap.results," · ")..suffix)
+            d.lap=nil
+        end
+    end
+    return 0,0,true
+end
+
 function Pool:step(d,now,dt)
     local car=d.car
     local p=car.Position
-    if not h.onTrack(p.X-h.origin,p.Z) or p.Y < -3 or p.Y>8 then resetDrive(d) end
+    if not h.inBounds(p.X-h.origin,p.Z) or p.Y < -3 or p.Y>8 then resetDrive(d) end
     local g,s,b=h.controls(now-d.last,d.gas,d.steer,d.brake)
-    if d.lap then
+    if d.lap and d.lap.index then
+        g,s,b=crossing(self,d,now)
+    elseif d.lap then
         local age=now-d.lap.start
         g,s,b=h.lap(age)
         if age>3 then

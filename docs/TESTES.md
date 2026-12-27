@@ -76,9 +76,9 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 4. Shift+V mantém os dois rivais imóveis. Aguardar o relógio completo para conferir empate com 200 de vida e zero abates. Em round.test.luau conferir os desempates por vida e abates, a eliminação conjunta e o retorno a 30, 60 e 120 Hz.
 5. Conferir novamente Shift+H, X, F e Y fora da contagem, além de T e U no treino M. Os ensaios isolados não podem herdar o relógio nem o placar.
 
-## Cidade · ensaios propostos para P5
+## Cidade · ensaios de P5
 
-Estes roteiros se aplicam à [expansão proposta](CIDADE.md). Os comandos do piloto atual continuam em T16 e T17.
+T19 já mede a circulação no cais. Os demais fluxos se aplicam à [expansão proposta](CIDADE.md). Os comandos do piloto atual continuam em T16 e T17.
 
 ### T18 · Coleção e vagas
 
@@ -88,7 +88,11 @@ Estes roteiros se aplicam à [expansão proposta](CIDADE.md). Os comandos do pil
 
 ### T19 · Cidade e segurança dos pedestres
 
-Em F5, dirigir da garagem ao cinema por dois caminhos e seguir a pé do estacionamento à praça. Parar no café e descer, testar uma porta bloqueada e depois as duas, entrar de novo no mesmo carro e verificar sua localização. Em F7, tentar bloquear um cruzamento e alcançar a varanda com um carro. Esperado nenhum dano ou arremesso de pedestre. Medir tempo de quadro, memória e falhas de piso na velocidade máxima e nas mudanças de câmera. Repetir T02 e T16 nos fluxos equivalentes.
+**Cais atual.** Em F5, pressionar U a pé na chegada e conferir se o piloto chega ao asfalto sem reaparecer na praça. Pressionar 4, esperar a transição e usar U sem acelerar. O servidor conduz três trajetos e só posiciona o carro no começo de cada trecho. Esperado T19 OK com 211 a 242 studs na praça, 165 a 195 no beco e 38 a 41 na aproximação da parede fechada do café. O desvio lateral máximo é 1,5 stud. Dirigir ou frear interrompe a demonstração. Repetir T para testar a reta anterior.
+
+Em F7 com dois clientes na Arena padrão, deixar um piloto parado no ponto inicial. No outro usar 4 e U. O servidor exige passagem do chassi pela posição do piloto, deslocamento máximo inferior a 0,5 stud e nenhuma perda de vida durante a travessia. Conferir PÉ no resultado e confirmar que o outro jogador pode caminhar depois.
+
+**Bairro ampliado.** Em F5, dirigir da garagem ao cinema por dois caminhos e seguir a pé do estacionamento à praça. Parar no café e descer, testar uma porta bloqueada e depois as duas, entrar de novo no mesmo carro e verificar sua localização. Em F7, tentar bloquear um cruzamento e alcançar a varanda com um carro. Esperado nenhum dano ou arremesso de pedestre. Medir tempo de quadro, memória e falhas de piso na velocidade máxima e nas mudanças de câmera. Repetir T02 e T16 nos fluxos equivalentes.
 
 ### T20 · Entrada em partida durante o passeio
 
@@ -102,7 +106,7 @@ Se o grupo de combate demorar mais por causa da navegação, rever atalhos e sin
 
 ## T16 · A pé e ao volante
 
-Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, conferir a separação do passeio. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
+Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
 
 ## T17 · Fila e convite
 

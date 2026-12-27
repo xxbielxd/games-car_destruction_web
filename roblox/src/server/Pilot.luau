@@ -10,6 +10,7 @@ return function(player,spawn)
     local function part(name,size,frame,color)
         local p=Instance.new("Part")
         p.Name,p.Size,p.CFrame,p.Color=name,size,frame,color
+        p.CollisionGroup="CaisPilot"
         p.CanCollide,p.Parent=false,model
         return p
     end
