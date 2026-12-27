@@ -18,6 +18,17 @@ local function inCity(d)
     return alive(d) and (d.mode=="Walk" or d.mode=="Drive")
 end
 
+-- Default queries also see cars and pilots that do not collide with one another.
+local function spaceFor(root)
+    local query=OverlapParams.new()
+    if root then query.FilterDescendantsInstances={root.Parent} end
+    query.MaxParts=1
+    return function(x,z)
+        local frame=CFrame.new(h.origin+x,3.2,z)
+        return #workspace:GetPartBoundsInBox(frame,Vector3.new(4.6,5.6,4.6),query)==0
+    end
+end
+
 local function park(d)
     local car=d.car
     d.cafe=nil
@@ -83,7 +94,13 @@ function Club.new(room,drivers)
     self.board=board
     self.screen=screen
     self.pool=Pool.new(prompt,action,function(d,msg) remote:FireClient(d.player,msg) end)
-    if studio then self.pool:checkLayout() end
+    if studio then
+        self.pool:checkLayout()
+        local clear=spaceFor()
+        for index,entry in h.entries do
+            assert(clear(entry.x,entry.z),"T20 entrada bloqueada em "..h.destinations[index][1])
+        end
+    end
     room.onComplete=function() self:finish() end
     remote.OnServerEvent:Connect(function(p,key,arg)
         if type(key)=="string" and #key<=12 and (arg==nil or
@@ -325,18 +342,23 @@ function Club:action(p,key,arg)
         end
         return
     elseif d.mode~="Walk" then return
+    elseif key=="Visit" then
+        if not h.entries[arg] or now<(d.nextVisit or 0) or d.root.Anchored then return end
+        if d.hum.Sit or d.hum.SeatPart then tell("Levante com 6 para visitar outro lugar.") return end
+        local x,z,dir=h.approach(arg,spaceFor(d.root))
+        if not x then tell("Entrada ocupada. Aguarde um instante.") return end
+        d.cafe,d.nextVisit=nil,now+1
+        local point=Vector3.new(h.origin+x,3.2,z)
+        d.root.Parent:PivotTo(CFrame.lookAt(point,point+Vector3.zAxis*dir))
+        d.root.AssemblyLinearVelocity,d.root.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+        d.hum:MoveTo(point)
+        self.remote:FireClient(p,nil,dir)
+        return
     elseif key=="Stand" then
         local seat=d.hum.SeatPart
         if not seat or seat.Occupant~=d.hum or not seat:IsDescendantOf(workspace.Cais07) then return end
         local center,f=seat.Position,seat.CFrame.LookVector
-        -- The default query sees other pilots and cars even though they cannot collide.
-        local query=OverlapParams.new()
-        query.FilterDescendantsInstances={d.root.Parent}
-        query.MaxParts=1
-        local function clear(x,z)
-            local frame=CFrame.new(h.origin+x,3.2,z)
-            return #workspace:GetPartBoundsInBox(frame,Vector3.new(4.6,5.6,4.6),query)==0
-        end
+        local clear=spaceFor(d.root)
         local function exitPoint()
             local x,z=h.stand(center.X-h.origin,center.Z,f.X,f.Z,clear)
             return if x then Vector3.new(h.origin+x,3.2,z) else nil
@@ -387,13 +409,14 @@ function Club:action(p,key,arg)
         if not best then tell("Escolha outra mesa no café") return end
         d.cafe,d.untilSeat=best,now+8
         local approach=best.Position-best.CFrame.LookVector*4.15
-        if dist>100 then
+        local transfer=dist>100 or math.abs(d.root.Position.X-h.origin+220)<48
+        if transfer then
             -- The shortcut lands on the public terrace, still walking to the seat.
             local entry=approach-Vector3.zAxis*11
             d.root.CFrame=CFrame.new(entry.X,3.1,entry.Z)
         end
         -- A CFrame replication can cancel MoveTo on the owner's next physics step.
-        task.delay(if dist>100 then 0.22 else 0,function()
+        task.delay(if transfer then 0.22 else 0,function()
             if self.people[id]==d and d.mode=="Walk" and d.cafe==best and alive(d) then
                 d.hum:MoveTo(approach)
             end

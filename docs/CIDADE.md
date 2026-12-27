@@ -4,7 +4,7 @@
 
 ## O que uma pessoa faria ali
 
-Você chega a pé na praça. Com o mapa aberto, marque o destino para acompanhar a distância até o centro da quadra. Escolha o carro na garagem ou por G e use 4 para dirigir. O aviso indica a vaga. Cruze o centro ou siga pela orla. Desça com E para visitar o café e volte com 4. Quem quer competir pode usar a partida rápida já na chegada.
+Você chega a pé na praça. Com o mapa aberto, marque o destino para acompanhar a direção e a distância à entrada. Para chegar a pé sem a caminhada, clique em **Ir à entrada**. A visita é opcional e mantém o carro estacionado. Escolha o carro na garagem ou por G e use 4 para dirigir. O aviso indica a vaga. Cruze o centro ou siga pela orla. Desça com E para visitar o café e volte com 4. Quem quer competir pode usar a partida rápida já na chegada.
 
 ### Planta inicial, sem escala
 

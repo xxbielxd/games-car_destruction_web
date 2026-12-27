@@ -47,6 +47,7 @@ local function prompt(part,caption,object,fn)
     local p = Instance.new("ProximityPrompt")
     p.ObjectText,p.ActionText = object,caption
     p.RequiresLineOfSight,p.MaxActivationDistance,p.HoldDuration = false,10,0.17
+    p.UIOffset=Vector2.new(0,-85)
     p.Parent = part
     p.Triggered:Connect(function(player)
         local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -224,7 +225,7 @@ local function hall(width,height,accent,title)
     sign(0,height-5,-46.35,width*0.8,7,title,paper,ink,math.pi)
 end
 
-local function garage()
+local function garage(action)
     origin=city*at(-220,0,-204)
     hall(88,21,aqua,"GARAGEM    /    07")
     for i,x in {-19,19} do
@@ -248,14 +249,21 @@ local function garage()
     end
     for _,s in {-1,1} do
         box(-298,0.11,25*s,0.42,0.04,21,paper)
-        for _,a in {-1,1} do box(-220+60*a,7,55*s,1.6,14,1.6,ink,true) end
+        for _,a in {-1,1} do
+            local post=box(-220+60*a,7,55*s,1.6,14,1.6,ink,true)
+            if a==1 and s==-1 then
+                sign(-160,5,-54,11,3,"RETIRADA",ink,aqua)
+                prompt(post,"Retirar o carro","Estacionamento",function(p) action(p,"Drive") end).UIOffset=Vector2.zero
+            end
+        end
         local copy=if s<0 then "A    /    01  —  12" else "B    /    01  —  12"
         for _,a in {-1,1} do sign(-220,13,55*s+a,121,6,"P      •      "..copy.."      •      GARAGEM",ink,aqua,if a<0 then math.pi else 0) end
     end
     for i=-6,6 do box(-220+i*12,0.08,0,6,0.03,0.5,gold) end
 end
 
-local function club(action,site,accent,title,kind,caption)
+local function club(action,site,accent,title,caption)
+    local kind=harbor.entries[site].action
     local location=harbor.destinations[site]
     origin=city*at(location[2],0,location[3]-20)
     local top=if kind=="Solo" then 31 elseif kind=="Host" then 23 else 36
@@ -263,7 +271,7 @@ local function club(action,site,accent,title,kind,caption)
     local pad=box(0,1.7,24,8,3.4,4,ink,true)
     box(0,3.5,24,8.2,0.36,4.3,accent,false,light)
     sign(0,2,26.2,7,2,"ENTRAR",accent,ink)
-    prompt(pad,caption,title,function(p) action(p,kind) end)
+    prompt(pad,caption,title,function(p) action(p,kind) end).HoldDuration=0
     for s=-1,1,2 do
         for j=0,6 do
             box(s*20,0.11,32+j*4,19,0.08,1.8,accent)
@@ -283,11 +291,11 @@ local function club(action,site,accent,title,kind,caption)
             bench(20*s,14)
         end
     end
-    sign(0,top*0.48,5,45,7,caption,paper,ink)
+    sign(0,11.7,5,42,4.5,caption,paper,ink)
     if kind=="Solo" then return sign(0,top-8,32,60,5,"PÁTIO  07",paper,ink) end
 end
 
-local function cafe()
+local function cafe(action)
     origin=city*at(-220,0,204)*rot(0,math.pi,0)
     hall(94,16,gold,"CAFÉ    DO    CAIS")
     for i=-7,7 do
@@ -295,7 +303,8 @@ local function cafe()
         piece(v(6,0.65,11),at(i*6,11,35)*rot(0.24,0,0),color)
         box(i*6,9,40,6,2.5,0.75,color)
     end
-    box(0,2,6,70,4,5,wood,true,plank)
+    local counter=box(0,2,6,70,4,5,wood,true,plank)
+    prompt(counter,"Sentar na varanda","Café do Cais",function(p) action(p,"Cafe") end).HoldDuration=0
     box(0,4.3,6,71,0.65,6,paper,true)
     for i=-4,4 do
         disk(i*7,5.2,6,0.8,1.2,paper)
@@ -320,7 +329,7 @@ local function cafe()
     end
 end
 
-local function waterfront()
+local function waterfront(action)
     origin=city*at(0,0,204)
     box(0,0.08,0,38,0.04,150,sand,false,plank)
     for _,s in {-1,1} do
@@ -346,6 +355,10 @@ local function waterfront()
     box(0,20,5,85,20,0.55,ink)
     sign(0,25,5.4,68,6,"CAR  DESTRUCTION  ARENA",gold,ink)
     local screen=sign(0,16,5.4,76,6,"SESSÃO     /     PÁTIO  07",paper,ink)
+    local booth=box(-21,1.7,24,7,3.4,3,ink,true)
+    box(-21,3.5,24,7.3,0.28,3.3,red,false,light)
+    sign(-21,2,25.7,6.5,2,"ASSISTIR",paper,red)
+    prompt(booth,"Assistir à arena","Cine 07",function(p) action(p,"Watch") end).HoldDuration=0
     for s=-1,1,2 do
         box(s*46,15,8,3,30,3,red,true)
         for j=1,7 do disk(s*46,j*4,8,2.7,1,gold,false,light) end
@@ -369,12 +382,12 @@ return function(action)
     origin=city
     streets()
     plaza()
-    garage()
-    local status=club(action,2,gold,"SOLO    /    PÁTIO  07","Solo","Treinar com bots")
-    club(action,3,orange,"DUELO    /    1  ×  1","Public","Entrar na fila")
-    club(action,6,aqua,"CLUBE    /    AMIGOS","Host","Criar sala")
-    cafe()
-    local screen=waterfront()
+    garage(action)
+    local status=club(action,2,gold,"SOLO    /    PÁTIO  07","Treinar com bots")
+    club(action,3,orange,"DUELO    /    1  ×  1","Entrar na fila")
+    club(action,6,aqua,"CLUBE    /    AMIGOS","Criar sala")
+    cafe(action)
+    local screen=waterfront(action)
     origin=city
     return status,prompt,screen
 end

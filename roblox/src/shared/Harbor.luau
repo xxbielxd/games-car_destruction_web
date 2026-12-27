@@ -26,6 +26,39 @@ function H.distance(target,x,z)
     if site then return math.round(math.sqrt((x-site[2])^2+(z-site[3])^2)) end
 end
 
+-- Safe pedestrian approaches. A map selection names a site, never an arbitrary position.
+H.entries={
+    {x=-239,z=-180,tip="Escolher o carro"},
+    {x=0,z=-193,tip="Treinar com bots",action="Solo"},
+    {x=220,z=-193,tip="Entrar na fila",action="Public"},
+    {x=-160,z=-47,tip="Retirar o carro"},
+    {x=0,z=24,tip="Ponto de encontro"},
+    {x=220,z=11,tip="Criar sala",action="Host"},
+    {x=-220,z=190,tip="Sentar na varanda",south=true},
+    {x=0,z=238,tip="Encontro na orla"},
+    {x=199,z=235,tip="Assistir à arena"},
+}
+
+function H.approach(index,clear)
+    local entry=H.entries[index]
+    if not entry then return end
+    for _,back in {0,6,12} do
+        local z=entry.z+(if entry.south then -back else back)
+        for _,dx in {0,-5,5,-10,10} do
+            local x=entry.x+dx
+            if H.inBounds(x,z) and clear(x,z) then return x,z,if entry.south then 1 else -1 end
+        end
+    end
+end
+
+function H.route(index,x,z,fx,fz)
+    local entry=H.entries[index]
+    if not entry then return nil end
+    local dx,dz=entry.x-x,entry.z-z
+    local angle=math.atan2(fx*dz-fz*dx,fx*dx+fz*dz)
+    return math.round(math.sqrt(dx*dx+dz*dz)),math.round(angle*4/math.pi)%8+1
+end
+
 function H.exitSide(left,right)
     if left then return -1 end
     if right then return 1 end

@@ -41,7 +41,8 @@ return function(car,cockpit)
         fit()
         return b
     end
-    local updateMap,toggleMap=require(script.Parent:WaitForChild("CityMap"))(root,car,text)
+    local function send(action,arg) remote:FireServer(action,arg) end
+    local updateMap,toggleMap=require(script.Parent:WaitForChild("CityMap"))(root,car,text,send)
     local header=block(396,34,12,true)
     text(header,0,0,96,34,"CAIS   07",15,ink,aqua)
     local activity=text(header,96,0,300,34,"",13,white)
@@ -60,6 +61,15 @@ return function(car,cockpit)
     choices.Size,choices.BackgroundTransparency,choices.Parent=UDim2.fromScale(1,1),1,queue
     local deadline,duration
     local invite=block(376,208,-201)
+    local function alignInvite()
+        if root.AbsoluteSize.X>=1040 then
+            invite.AnchorPoint,invite.Position=Vector2.new(1,1),UDim2.new(1,-14,1,-201)
+        else
+            invite.AnchorPoint,invite.Position=Vector2.new(0.5,1),UDim2.new(0.5,0,1,-201)
+        end
+    end
+    root:GetPropertyChangedSignal("AbsoluteSize"):Connect(alignInvite)
+    alignInvite()
     text(invite,14,5,348,35,"CONVIDAR PARA UM DUELO",16,white)
     local list=Instance.new("ScrollingFrame")
     list.Size,list.Position=UDim2.fromOffset(348,111),UDim2.fromOffset(14,41)
@@ -69,14 +79,16 @@ return function(car,cockpit)
     local msg=text(toast,4,0,402,36,"",14,white)
     toast.Visible=false
     local lastMessage=0
-    local function notify(message)
+    local arrival
+    local function notify(message,direction)
+        if direction then arrival=direction end
         lastMessage+=1
+        if not message then toast.Visible=false return end
         local serial=lastMessage
         msg.Text,toast.Visible=message,true
         task.delay(4,function() if serial==lastMessage then toast.Visible=false end end)
     end
     remote.OnClientEvent:Connect(notify)
-    local function send(action,arg) remote:FireServer(action,arg) end
     local function inviteFriends()
         if game.GameId==0 or run:IsStudio() then
             notify("No Studio, escolha um piloto deste servidor.")
@@ -263,12 +275,13 @@ return function(car,cockpit)
         local mode=car:GetAttribute("Hub")
         if mode=="Walk" then
             local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-            if hum and (prev~=mode or camera.CameraSubject~=hum) then
+            if hum and (prev~=mode or camera.CameraSubject~=hum or arrival) then
                 camera.CameraType,camera.CameraSubject=Enum.CameraType.Custom,hum
                 local rootPart=hum.RootPart
                 if rootPart then
                     local p=rootPart.Position
-                    local dir=if prev=="Out" then Vector3.new(0.72,0,0.7) else -Vector3.zAxis
+                    local dir=if arrival then Vector3.zAxis*arrival
+                        elseif prev=="Out" then Vector3.new(0.72,0,0.7) else -Vector3.zAxis
                     camera.CFrame=CFrame.lookAt(p-dir*14+Vector3.yAxis*6.4,p+dir*6+Vector3.yAxis)
                 end
             end
@@ -281,7 +294,7 @@ return function(car,cockpit)
         elseif mode=="Drive" then
             activity.Text=car:GetAttribute("Lap") or string.format("CIDADE    /    "..h.models[car:GetAttribute("ModelIndex") or 1].."    /    %03d STUDS/S",math.round(car.AssemblyLinearVelocity.Magnitude))
         end
-        prev=mode
+        prev,arrival=mode,nil
         return mode~="Drive" and mode~="Match"
     end
     return {command=command,step=step}

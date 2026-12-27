@@ -14,11 +14,11 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 ## Cais 07
 
-**Como reconhecer a cidade.** Em **Arena.rbxlx**, F5 começa a pé no Cais 07. Procure o mapa de nove quadras à esquerda, o portal com as placas Garagem, Solo e Duelo e o círculo laranja e turquesa no chão. Clique em uma quadra para acompanhar a distância ao centro dela. Clique de novo para desmarcar. M esconde ou mostra o mapa.
+**Como reconhecer a cidade.** Em **Arena.rbxlx**, F5 começa a pé no Cais 07. Procure o mapa de nove quadras à esquerda, o portal com as placas Garagem, Solo e Duelo e o círculo laranja e turquesa no chão. Clique em uma quadra para ver a direção e a distância até a entrada. Clique de novo para desmarcar. M esconde ou mostra o mapa. A seta continua visível com o mapa recolhido. Com o destino marcado, você pode dirigir até ele. Se estiver a pé, **Ir à entrada** coloca só o piloto perto do terminal, mantendo o carro onde estava. Levante da mesa antes de usar esse atalho.
 
 Se aparecerem os três boxes antigos e o café ao lado dos terminais, pare com Shift+F5, confira o título e a conexão do Rojo acima e reinicie com F5. Para abrir sem Rojo em outro PC, siga o procedimento de build abaixo. No Pátio 07 com bots, use **Voltar ao cais**.
 
-Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
+Use WASD para andar. Pressione E no terminal de Solo, Duelo ou Amigos, no balcão do Café ou na bilheteria do Cine 07. Na garagem, no estacionamento e perto do próprio carro, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
 
 - **1** abre a largada contra os bots. **2** procura um rival neste servidor, a pé ou ao volante. Enquanto aguarda, você pode andar, conversar, sentar, retirar e dirigir seu carro. Backspace ou **Sair da fila** cancela a busca. Use E para descer sem sair da fila.
 - **3** cria uma sala. Escolha um piloto disponível, inclusive ao volante. Ele tem 30 s para aceitar o convite com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.

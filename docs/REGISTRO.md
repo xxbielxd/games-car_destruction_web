@@ -10,7 +10,7 @@
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
 | [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Praça, avenida leste, fachada, pedestre e aproximação da varanda ocupada em T19 |
-| [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras e mapa com destino e veículo estacionado |
+| [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras, terminais e mapa com direção e visita. [Teste de entradas](../roblox/tests/venues.test.luau) cobre espaço e orientação em Harbor |
 | [MotorPool](../roblox/src/server/MotorPool.luau), [Parking](../roblox/src/server/Parking.luau) e [teste](../roblox/tests/parking.test.luau) | Carros urbanos, portas e reservas. checkLayout testa recuperação de montagem e checkLast disputa a última vaga em F7 |
 | [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas até o cinema, velocidade de aproximação e frenagem diante de outro carro |
 | [CityMetrics](../roblox/src/client/CityMetrics.luau) e [teste](../roblox/tests/citymetrics.test.luau) | Leitura de desempenho do cliente, câmera e apoio no piso durante T19 no Studio |
@@ -408,3 +408,13 @@ Em F7 com dois clientes, 2, U e Backspace permitiram caminhar até a faixa e vol
 Em 3, testei recusa, expiração de 30 s e novo convite para o motorista. Ele aceitou e confirmou pelo botão. O anfitrião confirmou na mesa com F. A dupla iniciou a contagem. Após a saída do laranja, 1 aguardou o placar e abriu o solo com os bots. Com a disputa em curso, 5 mostrou a vida e a câmera do laranja, S seguiu o vermelho e Backspace devolveu o espectador à cidade com o treino ainda em curso. T17 passou. O toque curto em W não comprovou a batida de T06. O diagnóstico T06 isolado ficou fora dessa sessão. Encerrei os clientes temporários.
 
 Conferidos inicializador, 28 suítes, compilação e três builds, vínculos, IDs, histórico e legacy. Atualizei o plano, README, guias, mapa de arquivos, testes, quadro e AGENTS. Próximo passo em T20, chegar ao prédio pelo mapa e verificar o mesmo fluxo no terminal com outro piloto ao volante. Referência Git por P5-04.
+
+### 2026-12-27 · P5-04 · D54 · Do mapa aos terminais
+
+Harbor e CityMap apontam para a entrada de cada quadra em vez do centro do quarteirão. Mantive a marcação para dirigir e acrescentei uma visita opcional a pé para quem quer chegar rápido. O cliente só escolhe o destino. Club valida o estado e procura espaço entre 15 pontos próximos, com a mesma consulta usada ao levantar do café. Em Promenade, E aciona os três terminais, o balcão do café e a bilheteria. Vagas ganhou uma retirada no poste da fileira A. ClubView ajusta a câmera na chegada. A suíte venues.test verifica as nove entradas, bloqueios, alcance e oito direções.
+
+Em F7, o Studio passou na consulta física dos nove pontos. Marquei Duelo a 307 studs, visitei a entrada, usei E e recebi a posição 1. No outro cliente, 4, P e 2 abriram a confirmação em movimento. Dois F iniciaram a contagem. Fechei a janela laranja. O azul viu AZUL VENCEU, LARANJA / SAIU e voltou sozinho à praça. No café, E no balcão deixou o piloto sentado na varanda. Vi sobreposição da placa com os avisos de chegada. Passei as instruções para o mapa e afastei a lista de convites do centro.
+
+Em novo F7, E no Clube abriu a lista à direita. O convidado aceitou e confirmou sozinho. Visitou a mesma entrada e apareceu ao lado do anfitrião, com a reserva mantida até terminar o prazo. O painel mostrou confirmação expirada, fila zero e arena livre. Em Solo, E abriu a largada com bots. Durante a partida o outro cliente visitou o Cine 07 e E abriu o espectador aos 02:47 com vidas 147, 160 e 178. Na entrada, parte do texto do cinema ficou fora do enquadramento. A contagem antiga usa o tamanho do grupo da arena, incluindo quem assiste. Próximo passo, revisar o telão e as informações das fachadas em T20.
+
+Atualizei README, cidade, PC, testes, mapa de arquivos, quadro e AGENTS. Conferi inicializador, 29 suítes, compilação, três builds, links, IDs, histórico e legacy. Referência Git por P5-04.

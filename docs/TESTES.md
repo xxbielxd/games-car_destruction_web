@@ -112,6 +112,10 @@ Em F7 com dois clientes na Arena padrão, deixar um piloto parado no ponto inici
 
 ### T20 · Entrada em partida durante o passeio
 
+**Visitas a pé.** Marcar Duelo, conferir seta e distância, recolher com M e abrir de novo. O primeiro clique só marca. Usar **Ir à entrada** e conferir o comando E. Repetir no segundo cliente com o primeiro na porta e exigir posições distintas. O servidor verifica os nove pontos principais na abertura do Studio. Verificar no volante que a visita rápida fica oculta e que a seta acompanha as curvas. Depois de E para descer, o carro deve continuar estacionado se o piloto visitar outra quadra.
+
+**Terminais.** Usar E em Duelo com o rival dirigindo, em Amigos para escolher um piloto, em Solo para abrir o treino, no balcão do Café para sentar e na bilheteria do Cine 07 para assistir durante a partida. Conferir a liberação de assentos e o retorno. Em Vagas e nos expositores da Garagem, segurar E para retirar o veículo em local livre. Mirante e Praça são pontos de encontro.
+
 1. Em F7 com dois clientes, escolher o Maré SUV com G. Entrar com 2, usar 4 e, após fechar a porta, iniciar L. No segundo cliente usar 2. Conferir o nome do rival e 20 s de prazo. Confirmar com F no SUV e recusar com Backspace no outro. O carro deve seguir o passeio e o primeiro piloto deve permanecer em FILA #1. Descer com E e voltar com 4 mantendo a fila.
 2. Repetir 2 no segundo cliente e confirmar só nesse cliente. Ao expirar o tempo, exigir o segundo na posição 1 e o primeiro livre, ainda com o carro. Reentrar com 2 ao volante. Confirmar com F nas duas janelas. Conferir uma única contagem, ausência de carros duplicados, resultado e retorno com a coleção intacta. Testar entrada pelo prédio de duelo com o rival dirigindo.
 3. Criar uma sala por 3, escolher o motorista na lista e aguardar F para aceitar o convite. Confirmar separadamente a largada nos dois clientes. Testar também o fim do prazo e a recusa. Não completar uma dupla privada com um piloto aleatório. Se a arena estiver ocupada, esperar a vez sem disparar a confirmação antecipadamente. Repetir T06 e T17.
