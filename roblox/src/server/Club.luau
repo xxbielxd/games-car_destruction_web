@@ -247,14 +247,36 @@ function Club:action(p,key,arg)
     elseif key=="Stand" then
         local seat=d.hum.SeatPart
         if not seat or seat.Occupant~=d.hum or not seat:IsDescendantOf(workspace.Cais07) then return end
-        local p,f=seat.Position,seat.CFrame.LookVector
-        local x,z=h.stand(p.X-h.origin,p.Z,f.X,f.Z)
+        local center,f=seat.Position,seat.CFrame.LookVector
+        local x,z=h.stand(center.X-h.origin,center.Z,f.X,f.Z)
         if not x then return end
         leaveSeat(d)
+        -- Let the client detach from the seat before sending the new position.
+        local root,hum=d.root,d.hum
         local pos=Vector3.new(h.origin+x,3.2,z)
-        d.root.CFrame=CFrame.lookAt(pos,pos+f)
-        d.root.AssemblyLinearVelocity=Vector3.zero
-        d.hum:MoveTo(pos)
+        root.Anchored=true
+        local function walking()
+            return self.people[id]==d and d.mode=="Walk" and d.root==root and alive(d)
+        end
+        task.delay(0.09,function()
+            if not walking() then return end
+            root.Parent:PivotTo(CFrame.lookAt(pos,pos+f))
+            root.AssemblyLinearVelocity,root.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+            hum:MoveTo(pos)
+            task.delay(0.08,function()
+                if walking() then root.Anchored=false end
+            end)
+        end)
+        if studio then
+            task.delay(0.7,function()
+                if not walking() or d.lastAction~=now or hum.MoveDirection.Magnitude>0 then return end
+                local at=root.Position
+                local ok=not root.Anchored and not hum.SeatPart and not hum.Sit
+                    and h.standing(at.X-pos.X,at.Y,at.Z-pos.Z)
+                tell(string.format("T16 %s   /   X %.1f   Y %.1f   Z %.1f",if ok then "OK" else "FALHA",
+                    at.X-h.origin,at.Y,at.Z))
+            end)
+        end
         return
     elseif key=="Cafe" then
         if d.hum.Sit then tell("Use 6 para levantar") return end

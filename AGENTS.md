@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P4-05 · D45 no [registro](docs/REGISTRO.md). Separar a remoção da solda e o reposicionamento do piloto no café. Repetir T16 com 6 e Levantar na fila. Conferir a altura no Studio.
+
 - 2026-12-26 · P5-06 · D44 no [registro](docs/REGISTRO.md). Calçadas e praça abertas. U no Studio mede T19. Preservar os grupos CaisPilot e CaisCar, o piso contínuo e o limite externo compartilhado. Repetir em F7 com um piloto parado na chegada.
 
 - 2026-12-26 · P5-01 · D43 no [registro](docs/REGISTRO.md). Ler a [proposta de cidade](docs/CIDADE.md) antes de alterar garagem, circulação ou fila. T18 a T21 cobrem a expansão. D44 antecipa o trecho de circulação de T19.

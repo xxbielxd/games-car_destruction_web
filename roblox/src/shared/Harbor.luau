@@ -32,6 +32,11 @@ function H.stand(x,z,frontX,frontZ)
     if H.inside(px,pz) then return px,pz end
 end
 
+-- The R6 root rests three studs above the pavement when both feet are down.
+function H.standing(dx,y,dz)
+    return dx*dx+dz*dz<1 and math.abs(y-3)<0.35
+end
+
 function H.lap(t)
     return if t<1.6 then 1 else 0,0,t>=1.6
 end

@@ -51,7 +51,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P4-01 · Pátio 07, rampas, caixas, ilhas, pressão, nitro e blindagem. T02, T12 e T13 em solo, T07 em solo e nas rotas do duelo local T06. Ver D32 a D36.
 - [ ] P4-02 · Em andamento. Poeira, vida crítica e efeitos de impacto validados em solo e em dois clientes. T04, parte de efeitos de T08 e T15. Falta avaliar a mixagem no PC com G e B no treino plano e Y no pátio conforme T15. Ver D37 e D38.
-- [ ] P4-05 · Em andamento. Cais 07 integrado. T16 já mostrou caminhada, assento, entrada e saída animadas, reta e retorno do solo. Em F7, Levantar manteve a fila, mas deixou o piloto sobre a cadeira. Corrigir a saída e confirmar a curva em direção livre.
+- [ ] P4-05 · Em andamento. Cais 07 integrado. T16 já mostrou caminhada, assento, entrada e saída animadas, reta e retorno do solo. Em F7 o botão e a tecla 6 devolveram o piloto ao chão, mantendo a fila. Falta confirmar a curva em direção livre com A e D.
 - [ ] P4-06 · Em andamento. Fila, convites, espectadores e retorno integrados. Validar T17 e a nova entrada de T06 via F7 com dois clientes na Arena padrão.
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.

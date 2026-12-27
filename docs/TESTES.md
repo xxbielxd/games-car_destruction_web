@@ -106,7 +106,7 @@ Se o grupo de combate demorar mais por causa da navegação, rever atalhos e sin
 
 ## T16 · A pé e ao volante
 
-Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
+Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Em ambas as saídas aguardar um segundo sem andar. Exigir T16 OK, Y próximo de 3, pés no chão atrás do encosto e a mesma posição na fila. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
 
 ## T17 · Fila e convite
 

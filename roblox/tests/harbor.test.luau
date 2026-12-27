@@ -35,10 +35,14 @@ for _,x in {44,65} do
             local px,pz=h.stand(sx,sz,dx,dz)
             assert(h.inside(px,pz) and (px-sx)*dx+(pz-sz)*dz < -4)
             assert((px-x)^2+(pz-z)^2>9^2)
+            assert(not h.standing(sx-px,4.88,sz-pz)) -- on top of the seat
+            assert(not h.standing(sx-px,3,sz-pz))
         end
     end
 end
 assert(not h.stand(96,1,-1,0))
+assert(h.standing(0,3.03,0))
+assert(not h.standing(0,4.88,0))
 assert(h.controls(0,1,-1,false)==1 and not h.controls(0,2,1,false))
 assert(not h.controls(0,1,0/0,true) and not h.controls(0,1,0,1))
 local gas,steer,brake=h.controls(0.36,1,1,false)
