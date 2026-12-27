@@ -41,6 +41,7 @@ return function(car,cockpit)
         fit()
         return b
     end
+    local updateMap,toggleMap=require(script.Parent:WaitForChild("CityMap"))(root,car,text)
     local header=block(396,34,12,true)
     text(header,0,0,96,34,"CAIS   07",15,ink,aqua)
     local activity=text(header,96,0,300,34,"",13,white)
@@ -136,18 +137,24 @@ return function(car,cockpit)
         end
         if mode=="Drive" then
             hint.Text="WASD   DIRIGIR     /     ESPAÇO   FREIO DE MÃO     /     R   REPOSICIONAR"
-            button(key.E,"E     DEVOLVER CARRO","Back",nil,aqua)
+            button(key.E,"E     DESCER","Back",nil,aqua)
             if run:IsStudio() then
-                button(key.T,"T     TESTE DE RETA","Lap")
-                button(key.U,"U     CRUZAR A PRAÇA","Cross")
+                button(key.T,"T    RETA","Lap")
+                button(key.U,"U    PRAÇA","Cross")
+                button(key.P,"P   CINE · PRAÇA","Tour",1)
+                button(key.L,"L   CINE · ORLA","Tour",2)
             end
         elseif mode=="Walk" then
             if not state then
-                hint.Text="Explore a pé ou escolha um destino"
+                local parked=car:GetAttribute("Urban")
+                local model=h.models[car:GetAttribute("ModelIndex") or 1]
+                hint.Text=if parked then model.."     /     4 volta ao carro estacionado     •     M mapa"
+                    else model.."     /     G troca o modelo     •     4 retira o carro     •     M mapa"
                 button(key.One,"1     SOLO","Solo",nil,orange)
                 button(key.Two,"2     DUELO  1×1","Public",nil,aqua)
                 button(key.Three,"3     AMIGOS","Host")
-                button(key.Four,"4     DIRIGIR","Drive")
+                button(key.Four,if parked then "4   VOLTAR" else "4   DIRIGIR","Drive",nil,aqua)
+                if parked then button(key.G,"G   GUARDAR","Store") else button(key.G,"G   TROCAR","Model") end
                 if remote:GetAttribute("Watch") then button(key.Five,"5     ASSISTIR","Watch") end
                 cafe()
             elseif state=="Host" then
@@ -183,10 +190,11 @@ return function(car,cockpit)
     for _,attr in {"Queue","Partner","Offer","CafeSeat"} do player:GetAttributeChangedSignal(attr):Connect(update) end
     remote.AttributeChanged:Connect(update)
     local prev
-    car:GetAttributeChangedSignal("Hub"):Connect(update)
+    for _,attr in {"Hub","Urban","ModelIndex"} do car:GetAttributeChangedSignal(attr):Connect(update) end
     update()
     local function command(code)
         local mode=car:GetAttribute("Hub")
+        if (mode=="Walk" or mode=="Drive") and code==key.M then toggleMap() return true end
         if mode=="Walk" and run:IsStudio() and code==key.U then send("Cross") return true end
         if mode=="Walk" and (code==key.Space or code==key.Six) and player:GetAttribute("CafeSeat") then
             send("Stand")
@@ -201,6 +209,7 @@ return function(car,cockpit)
         return mode~="Match" and mode~="Drive"
     end
     local function step(camera)
+        updateMap(camera,car:GetAttribute("Hub"),player.Character and player.Character:FindFirstChild("HumanoidRootPart"))
         local mode=car:GetAttribute("Hub")
         if mode=="Walk" then
             local hum=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
@@ -214,13 +223,13 @@ return function(car,cockpit)
                 end
             end
         elseif mode=="In" or mode=="Out" then
-            local x=h.bays[car:GetAttribute("Bay") or 1]
-            local target=Vector3.new(h.origin+x+1.7,2.4,-22)
+            local side=car:GetAttribute("Side") or -1
+            local target=car.CFrame:PointToWorldSpace(Vector3.new(side*1.7,1.2,0))
             camera.CameraType=Enum.CameraType.Scriptable
-            camera.CFrame=CFrame.lookAt(target+Vector3.new(7.4,4.6,11),target)
+            camera.CFrame=CFrame.lookAt(target+car.CFrame:VectorToWorldSpace(Vector3.new(side*8,4.9,10)),target)
             camera.Focus=CFrame.new(target)
         elseif mode=="Drive" then
-            activity.Text=car:GetAttribute("Lap") or string.format("CIDADE LIVRE     /     %03d STUDS/S",math.round(car.AssemblyLinearVelocity.Magnitude))
+            activity.Text=car:GetAttribute("Lap") or string.format("CIDADE    /    "..h.models[car:GetAttribute("ModelIndex") or 1].."    /    %03d STUDS/S",math.round(car.AssemblyLinearVelocity.Magnitude))
         end
         prev=mode
         return mode~="Drive" and mode~="Match"

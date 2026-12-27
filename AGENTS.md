@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P5-02 e P5-03 · D48 no [registro](docs/REGISTRO.md). A Arena padrão abre a [cidade de nove quadras](docs/CIDADE.md). Em F5, G seleciona, 4 dirige, P e L demonstram os caminhos até o cinema. E desce e G guarda o carro. Preservar a reserva física em R. Repetir T16, T18 e T19.
+
 - 2026-12-26 · P5-02 · D47 no [registro](docs/REGISTRO.md). Parking reserva por identidade de pedido. Revalidar o espaço antes de colocar o carro sem suspender a execução do servidor. Ver T18.
 
 - 2026-12-26 · P4-05 · D45 no [registro](docs/REGISTRO.md). Separar a remoção da solda e o reposicionamento do piloto no café. Repetir T16 com 6 e Levantar na fila. Conferir a altura no Studio.

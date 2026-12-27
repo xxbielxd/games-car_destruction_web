@@ -14,16 +14,18 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 ## Cais 07
 
-**Como reconhecer a versão com a praça aberta.** Em **Arena.rbxlx**, F5 começa a pé no Cais 07. Há três boxes à esquerda, os terminais à frente e o café à direita. A pista continua em volta da praça e o carro começa nela. Pressione **4 · Dirigir**, espere a porta fechar e procure **U · Cruzar a praça**. Para experimentar, clique nesse botão e solte WASD e Espaço até aparecer **T19 OK**. Você também pode sair do asfalto por conta própria.
+**Como reconhecer a cidade.** Em **Arena.rbxlx**, F5 começa a pé no Cais 07. Procure o mapa de nove quadras à esquerda, o portal com as placas Garagem, Solo e Duelo e o círculo laranja e turquesa no chão. Clique em uma quadra para acompanhar a distância ao centro dela. Clique de novo para desmarcar. M esconde ou mostra o mapa.
 
-Se abrir o Pátio 07 com os bots, use **Voltar ao cais**. Se o botão U faltar ao volante no Studio, pare com Shift+F5, confira o título do lugar e a conexão do Rojo acima. Abra o teste de novo. O cinema e o estacionamento de 24 vagas fazem parte da [proposta de cidade](CIDADE.md). Não há outro arquivo do Studio para abrir esse bairro.
+Se aparecerem os três boxes antigos e o café ao lado dos terminais, pare com Shift+F5, confira o título e a conexão do Rojo acima e reinicie com F5. Para abrir sem Rojo em outro PC, siga o procedimento de build abaixo. No Pátio 07 com bots, use **Voltar ao cais**.
 
 Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
 
 - **1** abre a largada contra os bots. **2** procura um rival neste servidor. Enquanto aguarda, você pode andar, conversar e sentar. Backspace cancela a espera.
 - **3** cria uma sala. Escolha um piloto disponível. Ele tem 30 s para aceitar com F ou recusar. No Studio, teste com outro cliente local. O seletor de amigos da plataforma exige disponibilidade na experiência publicada.
-- **4** pega o primeiro carro livre. Use WASD, freio de mão com Espaço, R para reposicionar e E para devolver. T mede a reta no Studio. A oficina também permite escolher o box a pé.
-- **U no cais** demonstra a abertura do centro no Studio. A pé na chegada, caminha até a faixa na rua. Ao volante, atravessa a praça e o beco e freia contra a fachada do café. Para dirigir por conta própria, use WASD. Nenhuma calçada exige passagem pela faixa. Em outros modos do jogo, U mantém a função anterior.
+- **G** alterna Brasa GT e Maré SUV. **4** chama o modelo selecionado, coloca o carro em uma vaga livre e embarca o piloto. Também é possível escolher nos expositores da garagem com E. O aviso indica a vaga inicial, por exemplo A12. Use WASD, Espaço para o freio de mão e R para retornar a uma vaga livre.
+- **E** desce ao lado do carro. Um P marca a posição dele no mapa. **4** retorna ao mesmo carro de qualquer ponto. De perto, segure E no veículo. **G** a pé guarda o carro estacionado. Depois use G novamente para trocar. Entrar em partida guarda o veículo urbano e mantém o modelo escolhido.
+- **P** e **L** ao volante no Studio iniciam passeios automáticos da rua da garagem até o Cine 07, pela praça ou pela orla. Solte WASD e Espaço. Aguarde cerca de 20 segundos. Dirigir ou frear interrompe o passeio. **T** testa a reta.
+- **U no cais** demonstra a abertura do centro no Studio. A pé na chegada, caminha até a faixa na rua. Ao volante, atravessa a praça, percorre a avenida leste e freia contra a fachada do café. Para dirigir por conta própria, use WASD. Nenhuma calçada exige passagem pela faixa. Em outros modos do jogo, U mantém a função anterior.
 - **5** permite assistir quando a disputa está em andamento. **6** caminha do centro até uma mesa. Para sair da cadeira, clique em **Levantar** ou pressione 6 outra vez. A conversa usa o chat do Roblox conforme as permissões da conta.
 - **Voltar ao cais** ou Backspace sai do combate. Abandonar um duelo depois de iniciar a contagem concede a vitória ao rival.
 

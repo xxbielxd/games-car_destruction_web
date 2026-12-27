@@ -1,10 +1,10 @@
-# Cais 07 · proposta de cidade
+# Cais 07 · cidade de nove quadras
 
-**D43 · estudo de produto, com circulação revisada em D44.** A versão jogável continua descrita no [guia do cais](LOBBY.md). A direção pedida é uma cidade maior, com ruas livres, coleção pessoal de carros, retirada em vaga vazia, café, cinema e prédios próprios para entrar nas partidas. O desenho abaixo é uma proposta para testar. As dimensões, a capacidade e as escolhas de negócio dependem dos primeiros jogadores.
+**Versão de teste de D48.** A [Arena padrão](PC.md#cais-07) já abre neste bairro. D43 registrou a proposta, D44 abriu a praça e D47 introduziu a reserva de vagas. O piloto tem 720 × 672 studs. Inclui as nove quadras abaixo, duas rotas de demonstração, minimapa, estacionamento e dois carros de empréstimo por sessão. As hipóteses de uso e negócio continuam em avaliação.
 
 ## O que uma pessoa faria ali
 
-Você chega a pé na praça e vê a oficina e os letreiros de partida. Na garagem, escolhe um dos seus carros. O painel indica **B06** e o carro pisca os faróis. Você anda até ele, entra pela porta e escolhe entre cruzar o centro e seguir pela orla. Para na frente do café, desce ali mesmo e consegue ver seu carro da mesa. Um amigo chega dirigindo, estaciona ao lado e os dois combinam um duelo. Quem quer só competir pode abrir a partida rápida já na chegada.
+Você chega a pé na praça. Com o mapa aberto, marque o destino para acompanhar a distância até o centro da quadra. Escolha o carro na garagem ou por G e use 4 para dirigir. O aviso indica a vaga. Cruze o centro ou siga pela orla. Desça com E para visitar o café e volte com 4. Quem quer competir pode usar a partida rápida já na chegada.
 
 ### Planta inicial, sem escala
 
@@ -20,30 +20,30 @@ O centro concentra as pessoas mesmo com poucos jogadores conectados. Ruas, calç
 
 ## Garagem pessoal e retirada segura
 
-**Coleção** é a lista de carros do jogador com identificador, modelo e aparência de cada exemplar. **Carro ativo** é a única unidade dele presente na cidade, inclusive se ele descer para tomar café. **Vaga** é espaço físico compartilhado. Ela volta a servir a qualquer motorista quando o carro sai por inteiro. Para a primeira sessão, testar dois modelos distintos emprestados a cada piloto. As três pinturas atuais não representam três veículos diferentes. Persistência da coleção entre sessões é uma etapa separada com [DataStoreService](https://create.roblox.com/docs/cloud-services/data-stores), recuperação de falhas e testes em ambiente próprio.
+**Coleção.** Para a primeira sessão, Brasa GT e Maré SUV compartilham física e desempenho. Mudam a carroceria e a pintura. Cada jogador tem uma seleção no servidor e no máximo um veículo ativo, inclusive quando desce. A primeira retirada já coloca o piloto no carro. Para trocar, saia, guarde com G, alterne com G e retire novamente. Ao começar uma partida, o servidor guarda o carro urbano e mantém a escolha. Uma coleção salva entre sessões exige uma etapa separada com [DataStoreService](https://create.roblox.com/docs/cloud-services/data-stores).
 
-Proposta de **24 vagas numeradas** em duas fileiras de 12, com margem para a meta de 12 a 20 participantes. Dimensionar pelo maior veículo aceito, incluindo abertura da porta e saída a pé. A capacidade precisa ser medida. Vagas públicas perto dos destinos permitem estacionar lá sem devolver o carro à garagem.
+São **24 vagas numeradas** em duas fileiras de 12. A capacidade precisa ser medida com mais participantes. Diante do cinema há outras dez vagas para estacionar manualmente.
 
-1. O jogador solicita um carro da coleção. O servidor valida proprietário, estado e pedido em curso. Repetir a chamada do mesmo carro mostra a localização dele. Para trocar, devolver o anterior no estacionamento e confirmar a troca. Sem retirar um carro ocupado.
+1. O servidor valida o jogador, o modelo e o estado. Repetir o atalho de retirada quando o carro já está na rua volta ao mesmo veículo. O mapa indica sua posição. Para este teste é possível guardá-lo a pé de qualquer lugar.
 2. [Parking](../roblox/src/server/Parking.luau) no servidor escolhe e reserva uma vaga compatível, sem ceder a execução entre conferir a reserva e registrá-la. Cada reserva tem dono, identificador e prazo. A conclusão de uma operação antiga não pode liberar uma reserva nova.
 3. Validar a área real da vaga com [GetPartBoundsInBox](https://create.roblox.com/docs/reference/engine/classes/WorldRoot#GetPartBoundsInBox), orientada como a vaga e com folga para manobra. Incluir pedestres, veículos estacionados manualmente, peças salientes, carros cruzando a faixa e obstáculos. Os volumes usados na consulta precisam ser detectáveis mesmo quando carro e pedestre não colidem. Ignorar apenas o piso e enfeites permitidos.
-4. Preparar o modelo fora da cena. Revalidar reserva, dono e espaço imediatamente antes de posicionar o carro. Fazer a conferência final e a colocação na mesma execução do servidor. Se houver bloqueio, desfazer só a própria reserva e tentar outra vaga. Com tudo ocupado, manter a situação atual e avisar o jogador. Nunca usar uma posição fixa como alternativa.
+4. O chassi já existe fora da área jogável. O servidor revalida a reserva, o dono e o espaço e coloca o carro na mesma execução. Sem vaga, mantém a situação anterior e avisa o jogador. Uma ocupação tardia cancela o pedido.
 5. Ao sair do carro, verificar o espaço da porta e o piso. Se um lado estiver bloqueado, buscar o outro ou pedir para manobrar. O carro estacionado permanece localizável. Ao entrar numa partida, guardar o carro urbano e preservar a seleção para a volta. Desconexões, falhas e devoluções limpam a reserva correspondente. Reposicionar com R também exige destino livre.
 
 ## Partidas e vida social
 
-Os três prédios usam os mesmos serviços de partida dos atalhos. Dividir a cidade em locais distintos não exige dividir os jogadores em servidores distintos. Permitir entrar na fila e continuar dirigindo. Ao encontrar um rival, oferecer **Pronto** aos dois. Se alguém recusar ou perder o prazo, preservar a prioridade de quem confirmou. Tirar o carro da rua apenas após confirmação e disponibilidade da arena. Se o Pátio estiver ocupado, exibir a espera e a opção de assistir. A disputa continua com uma arena por servidor no piloto.
+Os três prédios usam os mesmos serviços de partida dos atalhos 1, 2 e 3. No piloto a fila funciona a pé. A evolução em P5-04 é permitir dirigir na fila, pedir confirmação aos dois e preservar a prioridade quando alguém recusa.
 
-**Cinema.** Começar com cartazes de rodadas, resultado e destaque da maior batida, todos gerados pelo próprio jogo. A evolução seria reconstruir no telão alguns segundos de uma colisão gravando posições e estados dos carros. Medir custo antes de manter histórico. Um estacionamento de frente para a tela permite assistir de dentro do carro.
+**Cinema.** O telão do Cine 07 indica o estado da arena e pode mostrar o resultado da rodada. A evolução é reconstruir uma colisão com posições gravadas no próprio jogo.
 
-**Café.** A varanda dá vista para as vagas e tem mesas para pequenos grupos. Dar uma opção de encontrar um amigo e marcar um ponto de encontro sem exigir chat. Uma ideia posterior é sair em comboio e reunir os carros no mirante para uma foto.
+**Café.** A varanda tem seis mesas. O atalho 6 aproxima o piloto da varanda se estiver longe e o faz caminhar até uma cadeira. Outra pressão levanta. Encontros em comboio e fotos no mirante são ideias futuras.
 
 ## Viabilidade e mudanças no projeto
 
 | Hoje | Mudança necessária |
 |---|---|
-| [Harbor](../roblox/src/shared/Harbor.luau) usa um perímetro externo comum. [Promenade](../roblox/src/server/Promenade.luau) abre a praça e cria calçadas niveladas. | Estender o mesmo princípio a todos os lotes da cidade. Em futuras portas com entrada a pé, usar um bloqueio de veículo limitado ao vão. Reaproveitar a direção de [Simulate](../roblox/src/shared/Simulate.luau). |
-| [MotorPool](../roblox/src/server/MotorPool.luau) associa três boxes a largadas fixas. A porta animada fica no carro exposto. | Separar coleção, reserva de vaga e carro urbano. Levar a animação para o veículo real parado na rua. |
+| [Harbor](../roblox/src/shared/Harbor.luau) alimenta [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau). As calçadas são niveladas. | Ao abrir interiores só para pedestres, limitar o bloqueio de veículos ao vão. |
+| [MotorPool](../roblox/src/server/MotorPool.luau) cuida dos dois modelos, da ocupação física e das portas do carro na rua. | Medir uso simultâneo e projetar uma coleção persistente. |
 | [Club](../roblox/src/server/Club.luau) admite jogadores a pé. [Lineup](../roblox/src/server/Lineup.luau) entrega a dupla pronta. | Separar modo de locomoção e estado da fila. Reservar o par até o aceite e limpar o carro na transição para [ArenaRoom](../roblox/src/server/ArenaRoom.luau). |
 | [Startup](../roblox/src/client/Startup.client.luau) aguarda o carro do jogador na cena. | Antes de ampliar a distância, testar [carregamento por proximidade](https://create.roblox.com/docs/workspace/streaming) em deslocamento rápido e ao assistir a uma partida distante. Separar os dados da interface das peças que podem sair da memória do cliente. |
 

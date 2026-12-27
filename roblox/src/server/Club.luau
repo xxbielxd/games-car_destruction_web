@@ -31,7 +31,7 @@ local function park(d)
 end
 
 local function onFoot(d,position)
-    park(d)
+    if not d.urban then park(d) end
     if alive(d) then
         local root=d.root
         local spot=(d.player.UserId%5-2)*3
@@ -74,9 +74,11 @@ function Club.new(room,drivers)
     remote.Name,remote.Parent="Club",storage
     self.remote=remote
     local function action(p,key,index) self:action(p,key,index) end
-    local board,prompt=promenade(action)
+    local board,prompt,screen=promenade(action)
     self.board=board
-    self.pool=Pool.new(prompt,action)
+    self.screen=screen
+    self.pool=Pool.new(prompt,action,function(d,msg) remote:FireClient(d.player,msg) end)
+    if studio then self.pool:checkLayout() end
     room.onComplete=function() self:finish() end
     remote.OnServerEvent:Connect(function(p,key,arg)
         if type(key)=="string" and #key<=12 and (arg==nil or
@@ -108,10 +110,19 @@ function Club:refresh()
     self.remote:SetAttribute("Busy",occupied)
     self.remote:SetAttribute("Watch",watch)
     local label=if occupied then "EM DISPUTA" else "LIVRE"
+    self.screen.Text=if occupied then "AO VIVO    •    PÁTIO 07    /    "..#self.room.roster.." NO JOGO"
+        else self.lastShow or "PRÓXIMA SESSÃO     •     DUELO 1 × 1"
     self.board.Text=string.format("PÁTIO  07    /    %s     •     FILA  %d",label,public)
 end
 
 function Club:finish()
+    local lead=self.room.roster[1]
+    if lead then
+        local winner=lead.car:GetAttribute("Winner")
+        self.lastShow=if winner==0 then "ÚLTIMA RODADA    /    EMPATE"
+            elseif winner then "ÚLTIMA VITÓRIA    /    "..({"LARANJA","AZUL","VERMELHO"})[winner]
+            else "FIM DA SESSÃO    •    PÁTIO 07"
+    end
     self.room:clear()
     for player in self.drivers do
         self.drivers[player]=nil
@@ -135,7 +146,8 @@ function Club:join(player)
     player.CameraMaxZoomDistance=36
     player.CameraMinZoomDistance=16
     local car=vehicle.create("Car_"..player.UserId)
-    local d={player=player,mode="Loading",car=car,lastAction=-2,lastOffer=-15}
+    local d={player=player,mode="Loading",car=car,selected=1,lastAction=-2,lastOffer=-15}
+    car:SetAttribute("ModelIndex",1)
     self.people[player.UserId]=d
     onFoot(d)
     self:refresh()
@@ -186,6 +198,7 @@ function Club:leave(player)
 end
 
 function Club:admit(d)
+    self.pool:release(d)
     stow(d)
     d.player.ReplicationFocus=d.car
     d.mode="Match"
@@ -220,6 +233,8 @@ function Club:action(p,key,arg)
         onFoot(d)
     elseif key=="Back" and d.mode=="Drive" then
         self.pool:transition(d,true,onFoot)
+    elseif key=="Tour" and d.mode=="Drive" and studio then
+        self.pool:tour(d,now,arg==2)
     elseif key=="Lap" and d.mode=="Drive" and studio then
         self.pool:lap(d,now)
     elseif key=="Cross" and studio then
@@ -240,7 +255,7 @@ function Club:action(p,key,arg)
             self.pool:cross(d,now,walker)
         elseif d.mode=="Walk" and not d.hum.Sit then
             d.cafe=nil
-            d.hum:MoveTo(Vector3.new(h.origin-112,0,h.crossing))
+            d.hum:MoveTo(Vector3.new(h.origin-103,0,h.crossing))
         end
         return
     elseif d.mode~="Walk" then return
@@ -287,7 +302,18 @@ function Club:action(p,key,arg)
         end
         if not best then tell("Escolha outra mesa no café") return end
         d.cafe,d.untilSeat=best,now+8
-        d.hum:MoveTo(best.Position-Vector3.xAxis*3.65)
+        local approach=best.Position-best.CFrame.LookVector*4.15
+        if dist>100 then
+            -- The shortcut lands on the public terrace, still walking to the seat.
+            local entry=approach-Vector3.zAxis*11
+            d.root.CFrame=CFrame.new(entry.X,3.1,entry.Z)
+        end
+        -- A CFrame replication can cancel MoveTo on the owner's next physics step.
+        task.delay(if dist>100 then 0.22 else 0,function()
+            if self.people[id]==d and d.mode=="Walk" and d.cafe==best and alive(d) then
+                d.hum:MoveTo(approach)
+            end
+        end)
         return
     elseif key=="Cancel" then
         local e=self.line.entries[id]
@@ -310,7 +336,16 @@ function Club:action(p,key,arg)
     elseif key=="Drive" then
         if d.hum.SeatPart then tell("Levante com 6 para dirigir") return end
         d.cafe=nil
-        if not self.pool:enter(d,arg) then tell("Box ocupado. Experimente outra vaga.") end
+        self.pool:enter(d,arg or d.selected)
+    elseif key=="Model" then
+        if d.urban then tell("Guarde o carro para trocar de modelo.") return end
+        d.selected=d.selected%#h.models+1
+        d.car:SetAttribute("ModelIndex",d.selected)
+        tell("Garagem    /    "..h.models[d.selected])
+    elseif key=="Store" and d.urban then
+        self.pool:release(d)
+        park(d)
+        tell("Carro guardado na garagem.")
     elseif key=="Watch" then
         local lead=self.room.roster[1]
         if lead and lead.car:GetAttribute("Phase")=="live" then self:admit(d) else tell("Aguarde a largada") end

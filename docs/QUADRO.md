@@ -56,12 +56,12 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [ ] P4-03 · Completar garagem com cores, estatísticas e Primeiro Abate. T08.
 - [ ] P4-04 · Executar T00 a T09 e T10 a T17, registrar cinco partidas e avaliação no PC. Fechar apenas com os critérios do [plano](../PLANO.md) atendidos.
 
-## P5 · Estudo e proposta de cidade
+## P5 · Cidade e garagem
 
-- [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [proposta](CIDADE.md) e D43. Somente o planejamento foi concluído.
-- [ ] P5-02 · Em andamento por pedido do jogador antes da curva de P4-05. Reservas cobertas em Luau. Integrar garagem à cidade e testar vagas ocupadas no Studio com dois clientes. T18.
-- [x] P5-06 · Abrir o centro do cais atual, calçadas e becos a pé e de carro. T19 no cais em F5 e F7, D44. Para reconhecer esta versão, ver [Cais 07 no PC](PC.md#cais-07).
-- [ ] P5-03 · Após P5-02 e P5-06, ampliar o bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19 no bairro ampliado.
+- [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [cidade](CIDADE.md) e D43.
+- [ ] P5-02 · Em andamento. D47 e D48. Coleção por sessão, 24 vagas, duas retiradas em F7 e obstrução no Studio validadas. Em T18 falta repetir a disputa da última vaga com dois jogadores reais, desconexão e troca de dono da vaga.
+- [x] P5-06 · Abrir o centro do cais, calçadas e becos a pé e de carro. T19 no cais inicial em F5 e F7, D44. Para reconhecer a cidade de D48, ver [Cais 07 no PC](PC.md#cais-07).
+- [ ] P5-03 · Em andamento. Antecipado com P5-02 a pedido do jogador. Cidade de nove quadras jogável, P e L até o cinema, café e retorno ao veículo validados em D48. Em T19 faltam volta manual com A/D, medir desempenho e repetir bloqueios em circulação com dois clientes.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 

@@ -22,7 +22,7 @@ Execute .\roblox\build.ps1 para a suíte Luau e a geração do lugar. Na Arena p
 | T07 | Disputar o mesmo item, renovar blindagem, aguardar 10 s, usar nitro duas vezes com uma carga e reiniciar. | Um vencedor por coleta, bônus limitado a 20, expiração correta, um impulso e limpeza de efeitos e temporizadores. |
 | T08 | Escolher cor, cair até 30% de vida, destruir dois rivais, voltar à garagem. | Cor preservada na sessão, aviso legível, som e fumaça coerentes, peças removidas e Primeiro Abate concedido uma vez. |
 | T09 | Completar cinco rodadas seguidas, incluindo solo e dois clientes. Comparar contagem de carros, conexões monitoradas e efeitos após limpeza. | Sem erros novos no Output, duplicações ou crescimento acumulado. Anotar FPS, máquina e modo, sem extrapolar para 20 jogadores. |
-| T16 | F5 no cais. Caminhar, sentar, levantar, entrar no carro, virar, frear, retornar à oficina e sair. Jogar solo e voltar. | Câmera e teclas acompanham o modo. Sem atropelar pedestres, efeitos de combate na praça ou avatares presos. |
+| T16 | F5 no cais. Caminhar, sentar, levantar, entrar no carro, virar, frear, descer, voltar ao carro e guardar. Jogar solo e voltar. | Câmera e teclas acompanham o modo. Sem atropelar pedestres, efeitos de combate na praça ou avatares presos. |
 | T17 | F7 com dois clientes. Aguardar na fila, cancelar, recusar e aceitar convite, sair da partida e disputar uma pública. | A seleção é voluntária. Só a dupla escolhida entra. A arena e os avatares são liberados no fim. |
 
 ## Evidência e falhas
@@ -78,9 +78,11 @@ Na abertura, verificar três vidas em 200 e ausência de ataques até a largada.
 
 ## Cidade · ensaios de P5
 
-T19 já mede a circulação no cais. Os demais fluxos se aplicam à [expansão proposta](CIDADE.md). Os comandos do piloto atual continuam em T16 e T17.
+T18 e T19 cobrem a [cidade](CIDADE.md). T20 e T21 tratam das próximas etapas. Os comandos do piloto atual continuam em T16 e T17.
 
 ### T18 · Coleção e vagas
+
+Antes da chegada dos pilotos, o Studio executa MotorPool.checkLayout e marca ParkingChecked no Cais07 quando passa. A rotina usa volumes reais descartáveis para disputar a última vaga, obstruir depois do pedido, verificar saída parcial, lotação e as duas portas. A inspeção complementa os dois clientes abaixo. Em F7, 4 no primeiro cliente deve mostrar A12 quando o estacionamento começa vazio. Deixe o carro ali e use 4 no outro. Espere B12. Desça com E, use G para guardar, G para trocar e 4 de novo. A12 deve continuar ocupada pelo primeiro.
 
 1. Em Luau, controlar relógio e ordem de chegada. Simular dois pedidos para a última vaga, repetição do mesmo pedido, tentativa de chamar carro alheio, falha ao montar o veículo, prazo vencido e resposta atrasada. Exigir no máximo uma reserva válida por vaga, um veículo urbano por dono e nenhuma remoção da reserva seguinte.
 2. No Studio com F7 e dois clientes, deixar uma única vaga disponível e confirmar quase ao mesmo tempo. Só um recebe a vaga. Repetir com um pedestre, um veículo atravessado sobre a faixa e outro entrando entre a reserva e a colocação. Nenhum carro pode surgir sobre um ocupante. Repetir com R e na troca de modelo.
@@ -88,11 +90,11 @@ T19 já mede a circulação no cais. Os demais fluxos se aplicam à [expansão p
 
 ### T19 · Cidade e segurança dos pedestres
 
-**Cais atual.** Em F5, pressionar U a pé na chegada e conferir se o piloto chega ao asfalto sem reaparecer na praça. Pressionar 4, esperar a transição e usar U sem acelerar. O servidor conduz três trajetos e só posiciona o carro no começo de cada trecho. Esperado T19 OK com 211 a 242 studs na praça, 165 a 195 no beco e 38 a 41 na aproximação da parede fechada do café. O desvio lateral máximo é 1,5 stud. Dirigir ou frear interrompe a demonstração. Repetir T para testar a reta anterior.
+**Travessia.** Em F5, pressionar U a pé na chegada e conferir se o piloto chega ao asfalto sem reaparecer na praça. Pressionar 4, esperar a transição e usar U sem acelerar. O servidor conduz três trajetos e só posiciona o carro no começo de cada trecho. Esperado T19 OK com 211 a 242 studs na praça, 165 a 195 na avenida leste e 38 a 41 na aproximação da parede fechada do café. O desvio lateral máximo é 1,5 stud. Dirigir ou frear interrompe a demonstração. Repetir T para testar a reta anterior.
 
 Em F7 com dois clientes na Arena padrão, deixar um piloto parado no ponto inicial. No outro usar 4 e U. O servidor exige passagem do chassi pela posição do piloto, deslocamento máximo inferior a 0,5 stud e nenhuma perda de vida durante a travessia. Conferir PÉ no resultado e confirmar que o outro jogador pode caminhar depois.
 
-**Bairro ampliado.** Em F5, dirigir da garagem ao cinema por dois caminhos e seguir a pé do estacionamento à praça. Parar no café e descer, testar uma porta bloqueada e depois as duas, entrar de novo no mesmo carro e verificar sua localização. Em F7, tentar bloquear um cruzamento e alcançar a varanda com um carro. Esperado nenhum dano ou arremesso de pedestre. Medir tempo de quadro, memória e falhas de piso na velocidade máxima e nas mudanças de câmera. Repetir T02 e T16 nos fluxos equivalentes.
+**Bairro ampliado.** Marcar Cine 07 no minimapa e conferir a distância. M esconde e mostra o mapa. Em 4, aguarde a porta fechar. P parte da rua da garagem via praça, L via orla. Aguardar CINE 07 e OK ao final de cada passeio. O percurso usa direção e freios do carro. Pressionar WASD ou Espaço deve cancelar. E desce no local, P no mapa marca o carro, 4 volta a ele. Testar G para guardar e trocar. Em F5, dirigir da garagem ao cinema por dois caminhos e seguir a pé do estacionamento à praça. Parar no café e descer, testar uma porta bloqueada e depois as duas, entrar de novo no mesmo carro e verificar sua localização. Em F7, tentar bloquear um cruzamento e alcançar a varanda com um carro. Esperado nenhum dano ou arremesso de pedestre. Medir tempo de quadro, memória e falhas de piso na velocidade máxima e nas mudanças de câmera. Repetir T02 e T16 nos fluxos equivalentes.
 
 ### T20 · Entrada em partida durante o passeio
 
@@ -106,7 +108,7 @@ Se o grupo de combate demorar mais por causa da navegação, rever atalhos e sin
 
 ## T16 · A pé e ao volante
 
-Em F5, conferir piloto com capacete e membros visíveis, três boxes com rodas, teto e portas alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Em ambas as saídas aguardar um segundo sem andar. Exigir T16 OK, Y próximo de 3, pés no chão atrás do encosto e a mesma posição na fila. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída no circuito. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro na faixa. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
+Em F5, conferir piloto com capacete e membros visíveis, mapa de nove quadras e dois carros de exposição com rodas e teto alinhados. Usar 6 na praça, verificar caminhada e assento, pressionar 6 outra vez para levantar atrás da cadeira. Repetir na fila usando o botão Levantar. Em ambas as saídas aguardar um segundo sem andar. Exigir T16 OK, Y próximo de 3, pés no chão atrás do encosto e a mesma posição na fila. Conferir se o piloto anda sem retornar sozinho à cadeira e sai da fila com Backspace. Entrar por E em um dos carros da oficina e repetir pelo 4. Acompanhar a porta, a troca de câmera e a saída da vaga. Em T aguardar 65 a 86 studs e velocidade final abaixo de 1. R recoloca o carro em vaga livre. Acelerar, virar e frear, atravessar a calçada e conferir a circulação na praça. Usar E para sair. Repetir 1, Shift+Y e aguardar a volta automática a pé, sem painel de combate.
 
 ## T17 · Fila e convite
 

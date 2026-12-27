@@ -1,18 +1,42 @@
--- Walkers and drivers share the whole dock. Pavement edges only change the surface.
-local H = {origin=720,halfX=97,halfZ=68,outerX=168,outerZ=138,bays={-41,-55,-69},
-    centers={-55,0,55},frontage=42,tables={-16,6,36},crossing=22}
-
-function H.inside(x,z)
-    return math.abs(x)<H.halfX and math.abs(z)<H.halfZ
+-- Local X grows east, Z south. The HUD, world, parking checks and routes use this plan.
+local H={origin=1050,outerX=360,outerZ=336,pitchX=220,pitchZ=204,crossing=22,
+    bays={-239,-201},models={"BRASA GT","MARÉ SUV"},tables={163,185,215},
+    destinations={
+        {"Garagem",-220,-204},{"Solo",0,-204},{"Duelo",220,-204},
+        {"Vagas",-220,0},{"Praça",0,0},{"Amigos",220,0},
+        {"Café",-220,204},{"Mirante",0,204},{"Cine 07",220,204},
+    },spots={}}
+for col=12,1,-1 do
+    for _,s in {-1,1} do
+        table.insert(H.spots,{id=string.format("%s%02d",if s<0 then "A" else "B",col),
+            x=-220+(col-6.5)*13,z=s*25,dir=-s})
+    end
 end
 
 function H.inBounds(x,z)
     return math.abs(x)<H.outerX and math.abs(z)<H.outerZ
-        and math.abs(x)+math.abs(z)<H.outerX+H.outerZ-31
 end
 
-function H.start(index)
-    return -119-(index-1)*13,48-(index-1)*28
+function H.district(x,z)
+    return 5+math.clamp(math.round(x/H.pitchX),-1,1)+3*math.clamp(math.round(z/H.pitchZ),-1,1)
+end
+
+function H.distance(target,x,z)
+    local site=H.destinations[target]
+    if site then return math.round(math.sqrt((x-site[2])^2+(z-site[3])^2)) end
+end
+
+function H.exitSide(left,right)
+    if left then return -1 end
+    if right then return 1 end
+end
+
+function H.inLot(x,z)
+    return math.abs(x+220)<84 and math.abs(z)<75
+end
+
+function H.selection(index)
+    return type(index)=="number" and H.models[index]~=nil
 end
 
 function H.controls(age,gas,steer,brake)
@@ -29,7 +53,7 @@ end
 -- Move behind the chair, clear of both the backrest and automatic reseating.
 function H.stand(x,z,frontX,frontZ)
     local px,pz=x-frontX*4.15,z-frontZ*4.15
-    if H.inside(px,pz) then return px,pz end
+    if H.inBounds(px,pz) then return px,pz end
 end
 
 -- The R6 root rests three studs above the pavement when both feet are down.

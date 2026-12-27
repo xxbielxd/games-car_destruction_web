@@ -1,42 +1,65 @@
--- Static display cars have a door pivot. The driving body keeps its arcade colliders.
+-- The same chassis serves one owner on foot, on the street and in combat.
 local Tween = game:GetService("TweenService")
 local h = require(game.ReplicatedStorage.Shared.Harbor)
 local vehicle = require(script.Parent.Vehicle)
 local simulate = require(game.ReplicatedStorage.Shared.Simulate)
 local trial = require(script.Parent.QuayTrial)
 local routes = trial.routes(h)
+local tour=require(script.Parent.CityTour)
 local at,rot,rgb = CFrame.new,CFrame.Angles,Color3.fromRGB
 local Pool = {}
 Pool.__index = Pool
 
-local function pivot(car,color)
-    local hinge = at(-3.22,-0.35,-1.84)
-    local door = Instance.new("Part")
-    door.Name,door.Size,door.Color = "Porta",Vector3.new(0.18,1.35,3.55),color
-    door.CFrame = car.CFrame*hinge*at(0,0.68,1.78)
-    door.CanCollide,door.CanTouch,door.CanQuery,door.Massless = false,false,false,true
-    door.Parent = car
-    local joint = Instance.new("Motor6D")
-    joint.Name,joint.Part0,joint.Part1 = "Dobradiça",car,door
-    joint.C0,joint.C1,joint.Parent = hinge,at(0,-0.68,-1.78),car
-    local function trim(size,offset,paint)
-        local p=Instance.new("Part")
-        p.CanCollide,p.CanTouch,p.CanQuery,p.Massless=false,false,false,true
-        p.Size,p.Color,p.CFrame,p.Parent = size,paint,door.CFrame*offset,door
-        local weld=Instance.new("WeldConstraint")
-        weld.Part0,weld.Part1,weld.Parent = door,p,p
+local Parking=require(script.Parent.Parking)
+local v=Vector3.new
+local colors={rgb(255,86,25),rgb(12,178,163)}
+
+local function trim(parent,name,size,offset,paint)
+    local p=Instance.new("Part")
+    p.Name,p.Size,p.Color=name,size,paint
+    p.Material=Enum.Material.SmoothPlastic
+    p.Massless,p.CanCollide,p.CanQuery,p.CanTouch=true,false,false,false
+    p.CFrame=parent.CFrame*offset
+    local weld=Instance.new("WeldConstraint")
+    weld.Part0,weld.Part1,weld.Parent=parent,p,p
+    p.Parent=parent
+end
+
+local function style(car,index)
+    vehicle.color(car,false,colors[index])
+    if index==2 then
+        -- Taller estate body, tailgate and luggage rails on the shared driving chassis.
+        trim(car,"Touring",v(5.2,1.68,5.94),at(0,1.85,1.45),rgb(25,54,69))
+        trim(car,"Touring",v(5.4,0.34,6.3),at(0,2.79,1.38),colors[index])
+        trim(car,"Touring",v(5.5,0.65,0.45),at(0,1.39,4.72),colors[index])
+        for _,s in {-1,1} do
+            trim(car,"Touring",v(0.28,0.32,5.4),at(s*2.1,3.1,1.4),rgb(32,39,54))
+            trim(car,"Touring",v(0.36,1.85,0.42),at(s*2.5,1.92,4.25),colors[index])
+        end
     end
-    trim(Vector3.new(0.13,1.4,3.35),at(0.25,1.36,0)*rot(0,0,-0.29),rgb(32,57,68))
-    trim(Vector3.new(0.18,0.16,0.62),at(-0.13,0.29,1.1),rgb(232,228,209))
+end
+
+local function pivot(car,index,side)
+    local hinge=at(side*3.22,-0.35,-1.84)
+    local door=Instance.new("Part")
+    door.Name,door.Size,door.Color="Porta",v(0.18,1.35,3.55),colors[index]
+    door.CFrame=car.CFrame*hinge*at(0,0.68,1.78)
+    door.Massless,door.CanCollide,door.CanQuery,door.CanTouch=true,false,false,false
+    door.Parent=car
+    local joint=Instance.new("Motor6D")
+    joint.Name,joint.Part0,joint.Part1="Dobradiça",car,door
+    joint.C0,joint.C1,joint.Parent=hinge,at(0,-0.68,-1.78),door
+    trim(door,"Vidro",v(0.13,1.4,3.35),at(-side*0.25,1.36,0)*rot(0,0,side*0.29),rgb(32,57,68))
+    trim(door,"Puxador",v(0.18,0.16,0.62),at(side*0.13,0.29,1.1),rgb(232,228,209))
     return joint,hinge
 end
 
-function Pool.new(prompt,action)
-    local self=setmetatable({bays={}},Pool)
-    local colors={rgb(255,78,21),rgb(24,177,166),rgb(244,171,39)}
+function Pool.new(prompt,action,tell)
+    local self=setmetatable({lot=Parking.new(h.spots),tell=tell,prompt=prompt,action=action},Pool)
     for i,x in h.bays do
-        local frame = at(h.origin+x,1.24,-22)*rot(0,math.pi,0)
+        local frame=at(h.origin+x,1.31,-188)*rot(0,math.pi,0)
         local car=vehicle.create("Box"..i,colors[i],frame)
+        style(car,i)
         if game:GetService("RunService"):IsStudio() then
             task.delay(1,function()
                 local wheels=0
@@ -49,23 +72,126 @@ function Pool.new(prompt,action)
                 assert(wheels==8 and (car.RoofCollider.Position-car.Position).Magnitude<2,"T16 cabine")
             end)
         end
-        local door,closed=pivot(car,colors[i])
-        local bay={display=car,door=door,closed=closed,index=i,color=colors[i]}
-        bay.prompt=prompt(car,"Entrar no carro","Oficina 0"..i,function(p) action(p,"Drive",i) end)
-        self.bays[i]=bay
+        prompt(car,"Retirar no estacionamento",h.models[i],function(p) action(p,"Drive",i) end)
     end
     return self
 end
 
-function Pool:release(d)
-    local bay=d.bay
-    if not bay then return end
-    d.car.CollisionGroup,d.car.RoofCollider.CollisionGroup="Default","Default"
-    if d.tween then d.tween:Cancel() end
-    bay.door.C0,bay.prompt.Enabled,bay.user = bay.closed,true,nil
-    d.tween,d.bay,d.lap=nil,nil,nil
-    d.car:SetAttribute("Bay",nil)
+local function stop(car)
+    car.Anchored=true
+    car.AssemblyLinearVelocity,car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+end
+
+local function clearMotion(d)
+    d.wheel,d.gas,d.steer,d.brake,d.last,d.lap=0,0,0,false,-1,nil
     d.car:SetAttribute("Lap",nil)
+end
+
+function Pool:release(d)
+    local car=d.car
+    if not d.urban then return end
+    d.urban=nil
+    if d.tween then d.tween:Cancel() d.tween=nil end
+    if d.prompt then d.prompt:Destroy() d.prompt=nil end
+    for _,part in car:GetChildren() do
+        if part.Name=="Touring" or part.Name=="Porta" then part:Destroy() end
+    end
+    car.CollisionGroup,car.RoofCollider.CollisionGroup="Default","Default"
+    car:SetAttribute("Urban",nil)
+    car:SetAttribute("Bay",nil)
+    clearMotion(d)
+end
+
+local function frameFor(spot)
+    local p=v(h.origin+spot.x,1.26,spot.z)
+    return CFrame.lookAt(p,p+v(0,0,spot.dir))
+end
+
+-- Default queries see both CaisPilot and CaisCar, including non-colliding limbs.
+local function empty(frame,size,ignore)
+    local query=OverlapParams.new()
+    query.FilterDescendantsInstances=ignore
+    query.MaxParts=1
+    return #workspace:GetPartBoundsInBox(frame,size,query)==0
+end
+
+local function freeCar(d,frame)
+    return empty(frame*at(0,2.15,0),v(12.8,6.4,15),{d.car})
+end
+
+function Pool:parkInLot(d)
+    local owner=d.player.UserId
+    local function clear(spot) return freeCar(d,frameFor(spot)) end
+    local ticket=self.lot:reserve(owner,time(),clear)
+    if not ticket then return false end
+    local car=d.car
+    local placed=self.lot:place(owner,ticket,time(),clear,function(spot)
+        stop(car)
+        car.CFrame=frameFor(spot)
+        car.CanCollide,car.RoofCollider.CanCollide=true,true
+        car.CollisionGroup,car.RoofCollider.CollisionGroup="CaisCar","CaisCar"
+        car:SetAttribute("Bay",spot.id)
+        clearMotion(d)
+    end)
+    if placed and d.mode=="Drive" then
+        car.Anchored=false
+        car:SetNetworkOwner(nil)
+    end
+    return placed
+end
+
+local function doorSide(d)
+    local base=d.car.CFrame
+    local function clear(side)
+        local f=base*at(5.85*side,1.9,0.45)
+        return h.inBounds(f.X-h.origin,f.Z) and f.Y>2 and f.Y<4.5
+            and empty(f,v(4.6,5.6,4.6),{d.car,d.root.Parent})
+    end
+    return h.exitSide(clear(-1),clear(1))
+end
+
+-- Run once in Studio before spawning any characters. Use the real physics queries.
+function Pool:checkLayout()
+    local car=Instance.new("Part")
+    car.Anchored,car.Size,car.CollisionGroup=true,v(6.6,2.4,11),"CaisCar"
+    local test={car=car,root={Parent=car}}
+    local obstacles={}
+    local function block(frame,size,group)
+        local p=Instance.new("Part")
+        p.Anchored,p.Size,p.CFrame,p.CollisionGroup=true,size,frame,group
+        p.CanCollide=group~="CaisPilot"
+        p.Parent=workspace
+        table.insert(obstacles,p)
+        return p
+    end
+    local ok,err=pcall(function()
+        local first=frameFor(h.spots[1])
+        car.CFrame,car.Parent=first,workspace
+        for _,spot in h.spots do assert(freeCar(test,frameFor(spot)),spot.id) end
+        assert(doorSide(test)==-1,"porta livre")
+        local left=block(first*at(-5,2,0),v(2,4,2),"CaisPilot")
+        assert(not freeCar(test,first) and doorSide(test)==1,"pedestre")
+        local right=block(first*at(5,2,0),v(2,4,2),"Default")
+        assert(not doorSide(test),"portas bloqueadas")
+        left:Destroy()
+        right:Destroy()
+        local other=block(first*at(10,0,0)*rot(0,math.pi/2,0),car.Size,"CaisCar")
+        assert(not freeCar(test,first),"saída parcial")
+        other.CFrame=first*at(15,0,0)
+        assert(freeCar(test,first),"saída completa")
+        other:Destroy()
+        for i=2,#h.spots do block(frameFor(h.spots[i]),car.Size,"CaisCar") end
+        local function free(spot) return freeCar(test,frameFor(spot)) end
+        local ticket=self.lot:reserve(1,0,free)
+        assert(ticket and not self.lot:reserve(2,0,free),"última vaga")
+        block(first,v(2,4,2),"CaisPilot")
+        assert(not self.lot:place(1,ticket,0,free,function() error("vaga ocupada") end))
+        assert(not self.lot:reserve(2,0,free),"estacionamento cheio")
+    end)
+    for _,part in obstacles do part:Destroy() end
+    car:Destroy()
+    assert(ok,"T18: "..tostring(err))
+    workspace.Cais07:SetAttribute("ParkingChecked",true)
 end
 
 local function tween(obj,seconds,params)
@@ -74,40 +200,30 @@ local function tween(obj,seconds,params)
     return t
 end
 
-local function resetDrive(d)
-    local car=d.car
-    local x,z=h.start(d.bay.index)
-    car.CFrame=at(h.origin+x,1.24,z)
-    car.AssemblyLinearVelocity,car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
-    d.wheel,d.gas,d.steer,d.brake,d.last,d.lap=0,0,0,false,-1,nil
-    car:SetAttribute("Lap",nil)
-end
-
 function Pool:transition(d,leaving,onFoot)
-    local bay,root,hum = d.bay,d.root,d.hum
-    local car=d.car
+    local root,hum,car=d.root,d.hum,d.car
+    local side=doorSide(d)
+    if not side then self.tell(d,"Portas bloqueadas. Use R para voltar às vagas.") return false end
     local mode=if leaving then "Out" else "In"
+    stop(car)
+    clearMotion(d)
     d.mode=mode
-    car:SetAttribute("Bay",bay.index)
+    d.prompt.Enabled=false
+    car:SetAttribute("Side",side)
     car:SetAttribute("Hub",mode)
-    if leaving then
-        car.Anchored,car.CanCollide,car.RoofCollider.CanCollide=true,false,false
-        car:RemoveTag("ArenaCar")
-        car.CFrame=at(h.origin,-42,0)
-    end
-    local base=bay.display.CFrame
-    local stand=base*at(-5.7,hum.HipHeight+root.Size.Y/2-1.05,0.82)*rot(0,-math.pi/2,0)
-    if hum.RigType==Enum.HumanoidRigType.R6 then stand=stand+Vector3.yAxis*2 end
-    local lean=base*at(-3.95,1.07,1.02)*rot(-0.29,-0.62,-0.09)
-    local seat=base*at(-1.1,-0.15,0.62)*rot(-0.12,0,0)
+    local base=car.CFrame
+    local door,closed=pivot(car,d.selected,side)
+    local stand=base*at(side*5.85,3.15-base.Y,0.45)*rot(0,side*math.pi/2,0)
+    local lean=base*at(side*3.95,1.07,0.62)*rot(-0.29,0.62*side,0)
+    local seat=base*at(side*1.1,0.65,0.12)
     root.Anchored,hum.AutoRotate=true,false
     hum.Sit=leaving
     root.CFrame=if leaving then seat else stand
     local function valid()
-        return d.mode==mode and d.bay==bay and d.root==root and root.Parent and hum.Health>0
+        return d.mode==mode and d.root==root and root.Parent and hum.Health>0 and door.Parent
     end
     task.spawn(function()
-        d.tween=tween(bay.door,0.32,{C0=bay.closed*rot(0,-1.32,0)})
+        d.tween=tween(door,0.32,{C0=closed*rot(0,side*1.32,0)})
         task.wait(0.27)
         if not valid() then return end
         d.tween=tween(root,0.34,{CFrame=lean})
@@ -117,43 +233,51 @@ function Pool:transition(d,leaving,onFoot)
         d.tween=tween(root,0.38,{CFrame=if leaving then stand else seat})
         task.wait(0.4)
         if not valid() then return end
-        d.tween=tween(bay.door,0.33,{C0=bay.closed})
+        d.tween=tween(door,0.33,{C0=closed})
         task.wait(0.35)
         if not valid() then return end
+        door.Parent:Destroy()
+        d.tween=nil
         if leaving then
-            self:release(d)
+            d.prompt.Enabled=true
             onFoot(d,stand)
         else
             root.CFrame=at(h.origin,-36,0)
             hum.Sit=false
-            resetDrive(d)
-            car.CollisionGroup,car.RoofCollider.CollisionGroup="CaisCar","CaisCar"
-            car.Anchored,car.CanCollide,car.RoofCollider.CanCollide=false,true,true
+            car.Anchored=false
             car:SetNetworkOwner(nil)
             d.player.ReplicationFocus=car
-            vehicle.color(car,false,bay.color)
-            car:SetAttribute("Life",200)
             car:AddTag("ArenaCar")
             d.mode="Drive"
             car:SetAttribute("Hub","Drive")
         end
     end)
+    return true
 end
 
 function Pool:enter(d,index)
-    for i,bay in self.bays do
-        if (not index or index==i) and not bay.user then
-            bay.user,d.bay,bay.prompt.Enabled=d,bay,false
-            self:transition(d,false)
-            return true
-        end
+    if not h.selection(index) then return end
+    if d.urban and d.selected~=index then self.tell(d,"Guarde o carro atual antes de trocar.") return end
+    if not d.urban then
+        if not self:parkInLot(d) then self.tell(d,"Estacionamento cheio. Tente novamente.") return end
+        d.selected,d.urban=index,true
+        style(d.car,index)
+        d.car:SetAttribute("ModelIndex",index)
+        d.car:SetAttribute("Urban",true)
+        d.prompt=self.prompt(d.car,"Entrar",h.models[index],function(p)
+            if p==d.player then self.action(p,"Drive",index) end
+        end)
+        self.tell(d,h.models[index].."    /    Vaga "..d.car:GetAttribute("Bay"))
     end
-    return false
+    self:transition(d,false)
 end
 
 function Pool:input(d,now,gas,steer,brake,reset)
     if reset==true then
-        if now-(d.reset or -2)>1 then resetDrive(d) d.reset=now end
+        if now-(d.reset or -2)>1 then
+            d.reset=now
+            if not self:parkInLot(d) then self.tell(d,"Estacionamento cheio.") end
+        end
         return
     end
     if reset or now-d.last<0.01 or not h.controls(0,gas,steer,brake) then return end
@@ -164,18 +288,35 @@ function Pool:input(d,now,gas,steer,brake,reset)
     end
 end
 
+function Pool:tour(d,now,coast)
+    local frame=at(h.origin-110,1.24,-172)*rot(0,math.pi,0)
+    if not freeCar(d,frame) then self.tell(d,"Saída da garagem ocupada.") return end
+    clearMotion(d)
+    d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+    d.car.CFrame=frame
+    d.lap=tour.new(coast,now)
+    d.car:SetAttribute("Lap","CINE 07    /    VIA "..d.lap.name)
+end
+
 function Pool:lap(d,now)
-    resetDrive(d)
+    local start=at(h.origin-110,1.24,22)
+    if not freeCar(d,start) then self.tell(d,"Início da reta ocupado.") return end
+    clearMotion(d)
+    d.car.CFrame=start
+    d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
     d.lap={start=now,z=d.car.Position.Z}
     d.car:SetAttribute("Lap","T16   /   RETA")
 end
 
 function Pool:cross(d,now,walker,index,results)
-    resetDrive(d)
+    clearMotion(d)
     index=index or 1
     local route=routes[index]
     local start=Vector3.new(h.origin+route.x,1.24,route.z)
-    d.car.CFrame=CFrame.lookAt(start,start+Vector3.new(route.dx,0,route.dz))
+    local face=CFrame.lookAt(start,start+Vector3.new(route.dx,0,route.dz))
+    if not freeCar(d,face) then self.tell(d,"Início do trajeto ocupado.") return end
+    d.car.AssemblyLinearVelocity,d.car.AssemblyAngularVelocity=Vector3.zero,Vector3.zero
+    d.car.CFrame=face
     d.lap={start=now,index=index,results=results or {},walker=walker}
     d.car:SetAttribute("Lap","T19   /   "..route.name)
 end
@@ -219,9 +360,22 @@ end
 function Pool:step(d,now,dt)
     local car=d.car
     local p=car.Position
-    if not h.inBounds(p.X-h.origin,p.Z) or p.Y < -3 or p.Y>8 then resetDrive(d) end
+    if not h.inBounds(p.X-h.origin,p.Z) or p.Y < -3 or p.Y>8 then
+        if now-(d.rescue or -2)>1 then
+            d.rescue=now
+            if not self:parkInLot(d) then stop(car) self.tell(d,"Aguardando vaga livre.") end
+        end
+        return
+    end
     local g,s,b=h.controls(now-d.last,d.gas,d.steer,d.brake)
-    if d.lap and d.lap.index then
+    if d.lap and d.lap.path then
+        local f,result=car.CFrame.LookVector,nil
+        g,s,b,result=tour.step(d.lap,now,p.X-h.origin,p.Z,f.X,f.Z,car.AssemblyLinearVelocity.Magnitude)
+        if result then
+            car:SetAttribute("Lap","CINE 07    /    "..d.lap.name.."    /    "..result)
+            d.lap=nil
+        end
+    elseif d.lap and d.lap.index then
         g,s,b=crossing(self,d,now)
     elseif d.lap then
         local age=now-d.lap.start

@@ -5,7 +5,10 @@ local steel,ink,slate,glass = rgb(49,65,79),rgb(18,29,43),rgb(83,100,112),rgb(40
 local paper,aqua,orange,gold = rgb(241,237,214),rgb(43,230,207),rgb(246,81,34),rgb(255,179,65)
 local wood,stone,curb = rgb(156,99,65),rgb(134,146,151),rgb(196,202,194)
 local light,plank = Enum.Material.Neon,Enum.Material.Wood
-local origin = at(harbor.origin,0,0)
+local city = at(harbor.origin,0,0)
+local origin=city
+local red,blue=rgb(217,53,68),rgb(41,96,185)
+local lawn,sand,sea=rgb(100,161,123),rgb(224,201,159),rgb(42,159,181)
 local folder
 
 local function piece(size,frame,color,solid,material,class)
@@ -28,8 +31,8 @@ end
 local function bar(a,b,w,color,mat)
     return piece(v(w,w,(a-b).Magnitude),CFrame.lookAt((a+b)/2,b),color,false,mat)
 end
-local function sign(x,y,z,w,h,label,color,bg,angle)
-    local board = piece(v(w,h,0.28),at(x,y,z)*rot(0,angle or 0,0),bg)
+local function sign(x,y,z,w,h,label,color,bg,angle,flat)
+    local board = piece(v(w,h,0.28),at(x,y,z)*rot(0,angle or 0,0)*rot(if flat then -math.pi/2 else 0,0,0),bg)
     local gui = Instance.new("SurfaceGui")
     gui.Face,gui.LightInfluence,gui.PixelsPerStud = Enum.NormalId.Back,0,24
     gui.SizingMode,gui.Parent = Enum.SurfaceGuiSizingMode.PixelsPerStud,board
@@ -52,112 +55,6 @@ local function prompt(part,caption,object,fn)
     return p
 end
 
-local function sidewalk(frame,length)
-    local color=rgb(174,182,181)
-    piece(v(length,0.04,10),frame*at(0,0.01,0),color,false,Enum.Material.Concrete)
-    for _,s in {-1,1} do
-        piece(v(length,0.03,0.48),frame*at(0,0.03,4.76*s),curb)
-    end
-    for i=-length/2+4,length/2-1,5 do
-        piece(v(0.10,0.02,9),frame*at(i,0.032,0),stone)
-    end
-end
-
-local function road()
-    local px,pz=harbor.halfX,harbor.halfZ
-    -- One solid contact plane. Sidewalks, plaza, joints and paint are flush overlays.
-    box(0,-1,0,338,2,278,steel,true,Enum.Material.Asphalt)
-    box(0,-0.49,0,2*px,1,2*pz,stone,false,Enum.Material.Concrete)
-    for i=-5,5 do box(i*16,0.014,0,0.08,0.02,2*pz-20,slate) end
-    for i=-3,3 do box(0,0.014,i*16,2*px-20,0.02,0.08,slate) end
-    for _,s in {-1,1} do
-        sidewalk(at(0,0,s*(pz-5)),2*px)
-        sidewalk(at(s*(px-5),0,0)*rot(0,math.pi/2,0),2*pz-20)
-        -- Concrete alleys between the three storefronts open into the plaza.
-        sidewalk(at(s*27.5,0,-30)*rot(0,math.pi/2,0),56)
-        for j=1,11 do
-            box(s*(px+5*j),0.025,harbor.crossing,2.4,0.04,12,paper)
-            box(s*27.5,0.025,-pz-5*j,11,0.04,2.4,paper)
-        end
-        for _,m in {0,1} do
-            local a,b=harbor.outerX,harbor.outerZ
-            if m==1 then a,b=b,a end
-            local frame = rot(0,m*math.pi/2,0)*at(0,0,s*b)
-            local len = 2*(a-31)
-            piece(v(len,3.8,1.6),frame*at(0,1.7,0),ink,true)
-            piece(v(len,0.23,1.72),frame*at(0,3.55,0),orange,false,light)
-            piece(v(len,0.03,0.56),frame*at(0,0.02,s*-2),paper)
-            for i=-a+36,a-35,14 do
-                piece(v(6,1.85,1.7),frame*at(i,1.6,0),orange)
-            end
-        end
-        for _,t in {-1,1} do
-            local corner=at(s*152.5,1.75,t*122.5)*rot(0,s*t*math.pi/4,0)
-            piece(v(45,4,2),corner,orange,true)
-            for n=-3,3 do piece(v(1.8,3.3,2.2),corner*at(n*5,0,0)*rot(0,0,0.45),paper) end
-            for j=1,5 do
-                local angle = j*math.pi/12
-                piece(v(2,0.04,7),at(s*(80+52*math.cos(angle)),0.01,t*(50+52*math.sin(angle)))*rot(0,-s*t*angle,0),paper)
-            end
-        end
-        for i=-3,3 do
-            if i~=1 and i~=2 then box(132*s,0.01,i*14,1.7,0.04,8,paper) end
-        end
-        for i=-5,5 do
-            if s==1 or math.abs(i)~=2 then box(i*14,0.01,102*s,8,0.04,1.7,paper) end
-        end
-    end
-    for i=0,10 do
-        for j=0,1 do box(-164+i*6,0.01,66+j*3,6,0.04,3,if (i+j)%2==0 then ink else paper) end
-    end
-    for _,x in {-163,-102} do box(x,9,67,1,18,1,steel,true) end
-    sign(-132.5,17,67,62,5,"07     /     VOLTA LIVRE",paper,ink)
-    sign(-132.5,17,66,62,5,"07     /     VOLTA LIVRE",aqua,ink,math.pi)
-    for _,s in {-1,1} do
-        for i=-4,4 do
-            local x = i*16
-            local z = s*(if i%2==0 then 88 else 117)
-            box(x,0.14,z,3.1,0.5,3.1,ink)
-            for n=1,4 do
-                local w = 2.8-n*0.55
-                box(x,n*0.65+0.15,z,w,0.65,w,if n==3 then paper else orange)
-            end
-        end
-    end
-end
-
-local function skyline()
-    -- Harbor water and a distant skyline, confined to this side of the map.
-    box(0,-5,0,810,3,890,rgb(48,127,150),false,Enum.Material.Glass)
-    for i=-10,10 do
-        local h = 26 + (i*49)%53
-        box(i*34,h/2-5,-300-(i%4)*18,32,h,46,rgb(95+h,127+h,139+h))
-        if i%3==0 then box(i*34,h-1,-300-(i%4)*18,19,9,25,slate) end
-    end
-    for _,s in {-1,1} do
-        for i=1,8 do
-            local x,z = s*(202+i%3*11),i*40-176
-            local h=35+(i*37)%60
-            box(x,h/2-5,z,32,h,32,rgb(60+h,89+h,97+h))
-            box(x-s*16,h*0.64,z,0.6,2,31,glass)
-        end
-        local x,z = s*134,-186
-        for _,d in {-1,1} do
-            bar(v(x+16*d,-3,z),v(x+6*d,51,z),3,orange)
-            bar(v(x+6*d,51,z),v(x,74,z),2,orange)
-            bar(v(x,74,z),v(x+48*d,55,z),0.55,steel)
-        end
-        box(x,52,z,113,4,5,orange)
-        box(x+s*29,57,z,15,6,8,steel)
-        box(x-s*37,40,z,0.5,23,0.5,ink)
-        box(x-s*37,26,z,20,7,7,orange)
-        for i=1,5 do box(x-s*37-11+i*3.5,26,z+3.6,0.4,6.8,0.36,gold) end
-        for i=1,9 do
-            box(s*(32+i*12),-3.36,160+i*8,17+i,0.02,0.4,aqua)
-        end
-    end
-end
-
 local function palm(x,z,height)
     disk(x,0.88,z,4,1.75,ink,true)
     disk(x,1.82,z,4.1,0.22,curb,true)
@@ -174,65 +71,238 @@ local function palm(x,z,height)
     end
 end
 
-local function buildings(action)
-    local span=harbor.frontage
-    for _,x in harbor.centers do
-        local color = if x==0 then orange elseif x<0 then aqua else gold
-        local top = if x==0 then 19 else 13
-        box(x,top/2,-42,span,top,14,ink,true)
-        -- Service entrances are visible from the alleys. The facade remains solid.
+local function lamp(x,z)
+    box(x,6,z,0.42,12,0.42,ink,true)
+    box(x,12,z,2.8,0.48,2.8,ink)
+    disk(x,11.46,z,0.74,0.86,paper,false,light)
+    disk(x,0.5,z,0.72,1,steel,true)
+end
+
+local function bench(x,z)
+    box(x,1.5,z,10,0.54,2.5,wood,true,plank)
+    box(x,2.8,z-1.14,10,2,0.32,wood,true,plank)
+    for _,s in {-1,1} do box(x+s*4,0.75,z,0.52,1.5,2.3,ink,true) end
+end
+
+local function avenue(frame,pitch)
+    for _,s in {-1,1} do
+        for i=-1,1 do
+            local center=frame*at(0,0,pitch*i)
+            piece(v(0.6,0.04,pitch-49),center*at(s*22,0.03,0),paper)
+            piece(v(0.34,0.04,pitch-76),center*at(s*0.6,0.03,0),gold)
+            for j=-3,3 do piece(v(0.42,0.04,9),center*at(s*11,0.03,j*17),paper) end
+            if math.abs(frame.Position.X)+math.abs(frame.Position.Z)<200 then
+                for j=-5,5 do
+                    piece(v(2.25,0.04,9),center*at(j*4,0.04,s*(pitch/2-31)),paper)
+                end
+            end
+        end
+    end
+end
+
+local function streets()
+    -- One solid slab. All changes of pavement stay flush and non-colliding.
+    local x,z=harbor.outerX,harbor.outerZ
+    box(0,-1,0,x*2+2,2,z*2+2,steel,true,Enum.Material.Asphalt)
+    box(0,-7,0,1640,8,1720,sea,false,Enum.Material.Glass)
+    for i=-1.5,1.5 do
+        avenue(at(i*220,0,0),204)
+        avenue(at(0,0,i*204)*rot(0,math.pi/2,0),220)
+    end
+    for i,site in harbor.destinations do
+        local a,b=site[2],site[3]
+        box(a,-0.47,b,172,1,156,curb,false,Enum.Material.Concrete)
+        box(a,-0.45,b,150,1,134,if i==4 then slate elseif i==8 then lawn else stone,false,Enum.Material.Concrete)
         for _,s in {-1,1} do
-            box(x+s*14,5.3,-49.06,10,9,0.11,glass)
-            box(x+s*14,5.4,-49.15,10,0.24,0.12,steel)
-            box(x+s*14,5.3,-49.16,0.25,9,0.15,steel)
-            box(x+s*21.05,4.8,-42,0.14,8.8,10,glass)
-            box(x+s*21.13,2,-42,0.08,0.42,10,color)
+            box(a+s*85,0.05,b,0.85,0.05,156,paper)
+            box(a,0.05,b+s*77,169,0.05,0.85,paper)
+            for j=-3,3 do
+                box(a+s*80,0.05,b+j*20,10,0.03,0.16,stone)
+                box(a+j*23,0.05,b+s*72,0.16,0.03,10,stone)
+            end
+            lamp(a+s*79,b+s*71)
+            palm(a+s*69,b-s*61,17+i%3*3)
         end
-        box(x,4.5,-49.06,12,9,0.11,steel)
-        for j=1,8 do box(x,j,-49.14,12,0.12,0.1,slate) end
-        box(x,9.1,-49.32,12,0.23,0.7,color,false,light)
-        sign(x,10.9,-49.22,22,2.85,if x==0 then "CAIS  07" elseif x<0 then "OFICINA" else "CAFÉ",color,ink,math.pi)
-        for i=-2,2 do
-            box(x+i*8,top/2,-34.75,7.4,top-2,0.5,glass,true,Enum.Material.Glass)
-            box(x+i*8,top*0.52,-34.42,7.4,0.5,0.3,steel)
+    end
+    for _,s in {-1,1} do
+        for _,q in {0,1} do
+            local n=if q==0 then x else z
+            local f=rot(0,q*math.pi/2,0)*at(0,0,s*(if q==0 then z else x))
+            piece(v(2*n,3.8,1.6),f*at(0,1.5,0),ink,true)
+            piece(v(2*n,0.3,2),f*at(0,3.4,0),aqua,false,light)
+            for j=-n+12,n-12,24 do
+                piece(v(13,1.1,1.8),f*at(j,1.8,0),paper)
+            end
         end
-        box(x,top,-29,span+2,1.5,42,steel,true)
-        box(x,top+1,-29,span+2,0.65,42,color)
-        box(x,top-0.7,-8,span+2,0.36,0.36,color,false,light)
-        for _,s in {-1,1} do
-            box(x+s*20,top/2,-12,1.5,top,1.5,steel,true)
-            box(x+s*20,2.4,-12,1.7,4.8,1.7,color,true)
-            bar(v(x+s*20,top-6,-12),v(x+s*14,top-0.4,-12),0.9,steel)
+        for i=-6,6 do
+            local h=48+(i*37+31*s)%99
+            local a=s*(x+90+(i%4)*30)
+            box(a,h/2-4,i*64,51,h,46,rgb(74+h/2,104+h/2,132+h/2))
+            for j=1,4 do box(a-s*25.5,h*j/5,i*64,1,4,41,glass) end
         end
-        for i=-2,2 do box(x+9*i,top-0.86,-21,0.52,0.2,16,paper,false,light) end
+        for i=1,8 do box(s*(50+i*29),-2.9,355+i*19,37+(i*33)%57,0.08,1.9,aqua) end
+        local a,b=s*265,-395
+        for _,d in {-1,1} do
+            bar(v(a+22*d,-4,b),v(a+7*d,76,b),4,orange)
+            bar(v(a+7*d,76,b),v(a,112,b),3,orange)
+            bar(v(a,112,b),v(a+76*d,77,b),0.9,ink)
+        end
+        box(a,76,b,160,6,7,orange)
+        box(a+s*42,82,b,18,10,12,glass)
+        box(a-s*53,54,b,0.8,42,0.8,ink)
+        box(a-s*53,30,b,29,9,9,orange)
     end
-    sign(-55,13.7,-7.6,span,5,"OFICINA    /    03",ink,aqua)
-    sign(55,13.7,-7.6,span,5,"CAFÉ     DO     CAIS",ink,gold)
-    box(0,20,-7.6,span,8,0.3,ink)
-    for i=-2,2 do
-        piece(v(1.75,5.7,0.4),at(-18+(i+2)*2.1,19.8,-7.3)*rot(0,0,-0.27),orange)
+    for i=-8,8 do
+        local h=58+(i*49)%105
+        local a,b=i*58,-510-(i%4)*32
+        box(a,h/2-5,b,53,h,58,rgb(86+h/2,113+h/2,125+h/2))
+        box(a,h-2,b,31,12,34,steel)
+        for j=1,5 do box(a,h*j/6,b+29,48,3,0.6,glass) end
     end
-    sign(5,20,-7.15,33,7.5,"CAIS   07",paper,ink)
-    for i=-1,1 do
-        local x,c = i*15,({gold,orange,aqua})[i+2]
-        box(x,4.5,-22,13,9,2,ink,true)
-        box(x,9.2,-22,13,0.45,2,c,false,light)
-        sign(x,6.25,-20.8,12.9,3.7,({"SOLO","DUELO","AMIGOS"})[i+2],c,ink)
-        local pad=box(x,1.4,-16,5,2.8,2.3,slate,true)
-        box(x,2.86,-16,5.1,0.2,2.4,c,false,light)
-        local kind=({"Solo","Public","Host"})[i+2]
-        prompt(pad,({"Jogar com bots","Entrar na fila","Criar sala"})[i+2],"Pátio 07",function(p) action(p,kind) end)
-        for j=0,5 do box(x,0.05,-12+j*2.4,4-j*0.35,0.05,0.4,c) end
-    end
-    local status=sign(0,12,-21,38,3.2,"PÁTIO  07",paper,ink)
-    -- The coffee bar and seated conversation circles.
-    box(55,2,-29,39,4,4,wood,true,plank)
-    box(55,4.2,-29,40,0.45,5,paper,true)
+end
+
+local function plaza()
     for i=-3,3 do
-        disk(55+4*i,4.85,-29,0.48,1,if i%2==0 then paper else gold)
-        disk(55+4*i,5.39,-29,0.53,0.12,ink)
+        box(i*20,0.06,0,0.12,0.02,134,slate)
+        box(0,0.06,i*20,150,0.02,0.12,slate)
     end
-    for _,x in {44,65} do
+    for i,c in {ink,paper,ink,aqua,ink} do disk(0,0.08+i*0.016,6,24-i,0.025,c) end
+    for _,s in {-1,1} do
+        for j=-1,1 do
+            piece(v(2,0.025,13),at(s*6+j*4,0.18,6)*rot(0,-0.36,0),if s<0 then orange else aqua)
+        end
+        for _,b in {-45,49} do
+            box(s*50,0.19,b,38,0.25,32,lawn)
+            for _,q in {-1,1} do palm(s*50+q*12,b,17+q*3) end
+            bench(s*50,b+8)
+        end
+        for _,j in {-1,1} do
+            local a=s*(if j==1 then 25 else 28)
+            box(a,11,-25,1.8,22,1.8,ink,true)
+            box(a,4,-25,2.15,8,2.15,if s<0 then orange else aqua,true)
+        end
+        for i=0,8 do box(s*(31+i*5),0.08,1,3,0.04,0.6,paper) end
+        local post=v(s*40,16,2)
+        box(post.X,8,2,0.64,16,0.64,ink,true)
+        local function point(i) return post+v(s*i*3,-math.sin(i*math.pi/10)*3,-i*5.8) end
+        for i=0,9 do
+            bar(point(i),point(i+1),0.11,ink)
+            local bulb=piece(v(0.78,0.78,0.78),at(point(i)-v(0,0.38,0)),gold,false,light)
+            bulb.Shape=Enum.PartType.Ball
+        end
+    end
+    box(0,19,-25,58,8,1,ink)
+    box(0,14.9,-25,58,0.35,1.2,aqua,false,light)
+    sign(0,19.4,-24.2,52,6.8,"C A I S     0 7",paper,ink)
+    sign(0,19.4,-25.8,52,6.8,"O R L A     ↓",paper,ink,math.pi)
+    sign(-18,13,-24,17,2.9,"←  GARAGEM",ink,aqua)
+    sign(0,13,-24,18,2.9,"↑  SOLO",ink,gold)
+    sign(18,13,-24,17,2.9,"DUELO  →",paper,red)
+    local spawn=piece(v(6,0.2,4),at(0,0.08,24),ink,false,nil,"SpawnLocation")
+    spawn.Transparency,spawn.Duration,spawn.Neutral=1,0,true
+end
+
+-- Local storefront coordinates face south. Buildings have solid rear walls.
+local function hall(width,height,accent,title)
+    box(0,height/2,-23,width,height,46,ink,true)
+    for _,s in {-1,1} do
+        box(s*(width/2-1),height/2,13,2,height,26,steel,true)
+        box(s*(width/2-1),height/2,26,2,height,1,accent)
+        for i=-2,1 do
+            box(s*width/2,height*0.48,i*12-12,0.3,height*0.6,10,glass)
+        end
+        box(s*(width/2+0.22),height-2,-10,0.5,1.8,72,accent)
+    end
+    box(0,height, -9,width+5,2.4,81,slate,true)
+    box(0,height+1.4,-9,width+5,0.65,81,accent,false,light)
+    for i=-4,4 do
+        box(i*width/10,height*0.46,0.2,width/10-0.6,height*0.76,0.5,glass,true,Enum.Material.Glass)
+        box(i*width/10,height*0.44,0.6,width/10-0.7,0.48,0.3,steel)
+        box(i*width/10,height-1.6,13,0.55,0.3,20,paper,false,light)
+    end
+    sign(0,height-0.2,32,width+4,7.6,title,ink,accent)
+    sign(0,height-5,-46.35,width*0.8,7,title,paper,ink,math.pi)
+end
+
+local function garage()
+    origin=city*at(-220,0,-204)
+    hall(88,21,aqua,"GARAGEM    /    07")
+    for i,x in {-19,19} do
+        box(x,0.09,16,23,0.08,22,ink)
+        box(x,0.14,16,21,0.06,20,slate)
+        for _,s in {-1,1} do
+            box(x+s*9.5,0.21,16,0.48,0.08,20,aqua,false,light)
+            box(x+s*9.5,5,8,1.6,10,1.6,orange,true)
+            for j=1,5 do disk(x+s*14,j*1.08,6,2,1.05,ink,true) end
+        end
+        sign(x,10.5,4,24,4.2,harbor.models[i],paper,ink)
+        for j=1,5 do box(x,0.09,25+j*6,7,0.04,1.2,paper) end
+    end
+    origin=city
+    for _,spot in harbor.spots do
+        local x,z,s=spot.x,spot.z,-spot.dir
+        box(x,0.08,z,12.4,0.04,21,steel)
+        box(x,0.12,z+10.5*s,12.4,0.03,0.66,aqua)
+        box(x+6.5,0.11,z,0.42,0.04,21,paper)
+        sign(x,-0.025,z+15*s,9.5,4,spot.id,paper,ink,if s==1 then math.pi else 0,true)
+    end
+    for _,s in {-1,1} do
+        box(-298,0.11,25*s,0.42,0.04,21,paper)
+        for _,a in {-1,1} do box(-220+60*a,7,55*s,1.6,14,1.6,ink,true) end
+        local copy=if s<0 then "A    /    01  —  12" else "B    /    01  —  12"
+        for _,a in {-1,1} do sign(-220,13,55*s+a,121,6,"P      •      "..copy.."      •      GARAGEM",ink,aqua,if a<0 then math.pi else 0) end
+    end
+    for i=-6,6 do box(-220+i*12,0.08,0,6,0.03,0.5,gold) end
+end
+
+local function club(action,site,accent,title,kind,caption)
+    local location=harbor.destinations[site]
+    origin=city*at(location[2],0,location[3]-20)
+    local top=if kind=="Solo" then 31 elseif kind=="Host" then 23 else 36
+    hall(90,top,accent,title)
+    local pad=box(0,1.7,24,8,3.4,4,ink,true)
+    box(0,3.5,24,8.2,0.36,4.3,accent,false,light)
+    sign(0,2,26.2,7,2,"ENTRAR",accent,ink)
+    prompt(pad,caption,title,function(p) action(p,kind) end)
+    for s=-1,1,2 do
+        for j=0,6 do
+            box(s*20,0.11,32+j*4,19,0.08,1.8,accent)
+        end
+        local x=s*32
+        box(x,top/2,18,7,top,8,steel,true)
+        box(x,top/2,22.1,4,top,0.24,accent,false,light)
+        if kind=="Solo" then
+            for i=0,3 do
+                for j=0,3 do box(x-6+i*4,top+4+j*4,15,4,4,2,if (i+j)%2==0 then ink else paper) end
+            end
+        elseif kind=="Public" then
+            box(x,top+9,-17,16,21,23,ink,true)
+            for j=0,3 do box(x,top+3+j*5,-17,17,1.2,24,if s==1 then blue else red,false,light) end
+        else
+            for j=0,3 do disk(x,top+3+j*2.7,-12,9-j,2,if j%2==0 then accent else ink) end
+            bench(20*s,14)
+        end
+    end
+    sign(0,top*0.48,5,45,7,caption,paper,ink)
+    if kind=="Solo" then return sign(0,top-8,32,60,5,"PÁTIO  07",paper,ink) end
+end
+
+local function cafe()
+    origin=city*at(-220,0,204)*rot(0,math.pi,0)
+    hall(94,16,gold,"CAFÉ    DO    CAIS")
+    for i=-7,7 do
+        local color=if i%2==0 then paper else orange
+        piece(v(6,0.65,11),at(i*6,11,35)*rot(0.24,0,0),color)
+        box(i*6,9,40,6,2.5,0.75,color)
+    end
+    box(0,2,6,70,4,5,wood,true,plank)
+    box(0,4.3,6,71,0.65,6,paper,true)
+    for i=-4,4 do
+        disk(i*7,5.2,6,0.8,1.2,paper)
+        disk(i*7,5.85,6,0.83,0.12,ink)
+    end
+    origin=city
+    for _,x in {-274,-166} do
         for _,z in harbor.tables do
             disk(x,1.5,z,0.6,3,steel,true)
             disk(x,3,z,3.55,0.45,wood,true,plank)
@@ -240,62 +310,71 @@ local function buildings(action)
             for i=1,4 do
                 local frame=at(x,0,z)*rot(0,i*math.pi/2,0)*at(0,0,5.35)
                 local seat=piece(v(3.25,0.65,3),frame*at(0,1.55,0),wood,true,plank,"Seat")
-                if i==3 and x==44 then seat:AddTag("CafeSeat") end
+                if i==3 and x==-274 or i==1 and x==-166 then seat:AddTag("CafeSeat") end
                 piece(v(3.25,2.3,0.5),frame*at(0,2.7,1.4),gold,true)
                 piece(v(2.4,1.25,2.4),frame*at(0,0.62,0),steel,true)
             end
-            if z>0 then
-                disk(x,6,z,0.12,6,ink)
-                disk(x,9,z,7,0.32,if x==44 then gold else orange)
-                disk(x,9.28,z,4.8,0.3,paper)
-            end
+            disk(x,6,z,0.12,6,ink)
+            for j=0,3 do disk(x,9+j*0.45,z,7-j*1.6,0.5,if j%2==0 then gold else paper) end
         end
     end
-    return status
+end
+
+local function waterfront()
+    origin=city*at(0,0,204)
+    box(0,0.08,0,38,0.04,150,sand,false,plank)
+    for _,s in {-1,1} do
+        for j=-1,1 do
+            palm(s*42,j*42,20+j*4)
+            bench(s*32,j*42+6)
+        end
+        box(s*23,7,-51,1,14,1,ink,true)
+        bar(v(0,4,0),v(s*12,20,0),2.6,paper)
+        bar(v(s*12,20,0),v(0,34,0),2.6,aqua,light)
+    end
+    sign(0,14,-51,47,5,"M I R A N T E",ink,gold,math.pi)
+    disk(0,1,0,19,2,paper,true)
+    disk(0,2,0,17,0.12,sea)
+    disk(0,3,0,3.8,3,ink,true)
+    bar(v(0,4,0),v(0,41,0),1.7,orange)
+    for j=0,12 do box(0,0.13,17+j*4,23,0.05,3.6,wood,false,plank) end
+
+    origin=city*at(220,0,204)
+    hall(106,34,red,"★     C I N E     0 7     ★")
+    box(0,20,3,88,23,3,ink,true)
+    box(0,20,4.58,86,21,0.4,gold)
+    box(0,20,5,85,20,0.55,ink)
+    sign(0,25,5.4,68,6,"CAR  DESTRUCTION  ARENA",gold,ink)
+    local screen=sign(0,16,5.4,76,6,"SESSÃO     /     PÁTIO  07",paper,ink)
+    for s=-1,1,2 do
+        box(s*46,15,8,3,30,3,red,true)
+        for j=1,7 do disk(s*46,j*4,8,2.7,1,gold,false,light) end
+        for j=1,5 do
+            local x=s*(j*13-6.5)
+            box(x,0.1,51,12.2,0.04,21,steel)
+            box(x+s*6.5,0.12,51,0.34,0.04,21,paper)
+        end
+        for i=-9,9 do
+            local bulb=box(i*5,34+s*3.4,32.32,1,1,0.6,gold,false,light)
+            bulb.Shape=Enum.PartType.Ball
+        end
+    end
+    sign(0,39,-18,73,11,"CINE    07",paper,red,math.pi)
+    return screen
 end
 
 return function(action)
     folder=Instance.new("Folder")
     folder.Name,folder.Parent="Cais07",workspace
-    road()
-    skyline()
-    local status = buildings(action)
-    for i,x in harbor.bays do
-        sign(x,8.7,-34,10,3.5,"BOX   0"..i,aqua,ink)
-        box(x,1.7,-32.4,10,3.4,3,slate,true)
-        box(x,3.47,-32.4,10.4,0.25,3.3,ink,true)
-        for j=1,3 do
-            box(x-1.8,j-0.45,-30.85,5.8,0.87,0.13,steel)
-            box(x-1.8,j-0.26,-30.74,3.6,0.12,0.16,curb)
-            disk(x+3,3.3+j*0.72,-32.4,1.43,0.69,ink)
-        end
-        disk(x+3,5.83,-32.4,0.83,0.07,slate)
-        for j=1,4 do disk(x-5+j*1.05,4.27,-32.3,0.39,1.4,if j==i then orange else aqua) end
-    end
-    for _,s in {-1,1} do
-        for _,z in {-9,6,54} do palm(s*82,z,17+z%5) end
-        for _,z in {4,43} do palm(s*19,z,15+z%6) end
-        for _,x in harbor.bays do
-            if s==1 then box(x,0.04,-22,11,0.06,17,ink) end
-            box(x+5.5*s,0.09,-22,0.18,0.06,17,aqua)
-        end
-        for i=0,7 do
-            box(-68+i*4,0.06,19+s*10,2.8,0.08,0.8,paper)
-        end
-        local post=v(s*34,16,11)
-        box(post.X,8,11,0.6,16,0.6,ink,true)
-        for i=0,7 do
-            local function point(n) return post+v(s*n*7,-math.sin(n*math.pi/8)*3,0) end
-            bar(point(i),point(i+1),0.11,ink)
-            local bulb=piece(v(0.58,0.75,0.58),at(point(i)-v(0,0.38,0)),gold,false,light)
-            bulb.Shape=Enum.PartType.Ball
-        end
-    end
-    for i,c in {ink,aqua,ink} do disk(0,i*0.028,9,14-i*0.55,0.04,c) end
-    for _,s in {-1,1} do
-        piece(v(1.4,0.09,12),at(s*2.2,0.1,9)*rot(0,-0.45,0),if s==1 then orange else paper)
-    end
-    local spawn=piece(v(6,0.2,4),at(0,0.08,24),ink,false,nil,"SpawnLocation")
-    spawn.Transparency,spawn.Duration,spawn.Neutral=1,0,true
-    return status,prompt
+    origin=city
+    streets()
+    plaza()
+    garage()
+    local status=club(action,2,gold,"SOLO    /    PÁTIO  07","Solo","Treinar com bots")
+    club(action,3,orange,"DUELO    /    1  ×  1","Public","Entrar na fila")
+    club(action,6,aqua,"CLUBE    /    AMIGOS","Host","Criar sala")
+    cafe()
+    local screen=waterfront()
+    origin=city
+    return status,prompt,screen
 end

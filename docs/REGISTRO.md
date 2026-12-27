@@ -9,8 +9,10 @@
 | [Cidade](CIDADE.md) | Proposta de bairro, regras de estacionamento, viabilidade, hipótese de público e negócio |
 | [Cais 07](LOBBY.md) | Pesquisa, interação social, entrada na partida e alcance dos convites |
 | [Club](../roblox/src/server/Club.luau) e [ClubView](../roblox/src/client/ClubView.luau) | Entrada no cais, ações, filas, seletor de convites, câmera e liberação do Pátio |
-| [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Travessia da praça, beco, fachada e verificação do pedestre em T19 |
-| [Promenade](../roblox/src/server/Promenade.luau) e [MotorPool](../roblox/src/server/MotorPool.luau) | Praça, café, oficina, reserva dos carros, portas e volta livre |
+| [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Travessia da praça, avenida leste, fachada e verificação do pedestre em T19 |
+| [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras e mapa com destino e veículo estacionado |
+| [MotorPool](../roblox/src/server/MotorPool.luau), [Parking](../roblox/src/server/Parking.luau) e [teste](../roblox/tests/parking.test.luau) | Modelos urbanos, portas, reserva, consulta física e verificação das vagas no Studio |
+| [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas da rua da garagem ao cinema pela praça e pela orla |
 | [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
 | [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
@@ -340,3 +342,15 @@ Conferi a janela única de Arena.rbxlx, o servidor local e o plugin com roblox/d
 O jogador pediu a cidade da prévia no Roblox. Antecipamos a entrega de P5 sem dar por concluída a curva manual de P4-05. Em roblox/src/server/Parking.luau cada pedido tem identidade, dono, prazo e vaga. Separar a reserva curta da ocupação física permite reutilizar a vaga assim que o carro sai, mantendo a proteção entre escolha e colocação. Em docs/CIDADE.md consta o caminho do módulo.
 
 Em roblox/tests/parking.test.luau simulei disputa da última vaga, dono incorreto, obstrução após a reserva, expiração, repetição, falha de montagem e resposta atrasada. Iniciador, 25 suítes, compilação e três builds passaram. O módulo ainda não altera a partida. Integrar consulta física, coleção e nova planta e conferir T18 no Studio. Referência Git por P5-02.
+
+### 2026-12-26 · P5-02 e P5-03 · D48 · Cidade de nove quadras jogável
+
+O jogador pediu para jogar no bairro da prévia. Mantive Arena.rbxlx como única entrada padrão, com 720 × 672 studs de área compartilhada e os mesmos atalhos da arena. Harbor descreve a planta e as vagas, Promenade constrói a cidade e CityMap acompanha o piloto. Os três prédios de partida chamam as ações existentes. Club e ClubView integram café, mapa e garagem. Cine 07 exibe um painel de rodadas. A proposta, o plano, o guia do cais, o README e o guia do PC agora distinguem o piloto dos passos futuros.
+
+Os modelos Brasa GT e Maré SUV usam o mesmo chassi com carrocerias diferentes. Parking e MotorPool verificam obstrução na retirada e em R. A porta abre no próprio carro, inclusive na rua. Para facilitar a avaliação, 4 retorna ao veículo e G permite guardar de qualquer ponto a pé. A seleção dura a sessão. O novo traçado substitui o beco de D44 pela avenida leste em U, preservando as distâncias exigidas. CityTour usa a simulação do carro para chegar ao cinema. Atualizei harbor.test, quay.test, tour.test e T16 a T19 para abranger a nova geometria.
+
+F5 exibiu o portal e o mapa. Corrigi a inicialização da velocidade de U e o cálculo de distância do mapa após falhas no Studio. T19 OK em U com 228,0, 181,3 e 39,5 studs. P e o botão da orla terminaram em OK no Cine 07. E deixou o SUV estacionado e 4 voltou a ele. O atalho 1 abriu a largada com dois bots. Troquei a tecla O por L após O não responder. O café exigiu duas ações na primeira tentativa. Separei a aproximação e o início da caminhada.
+
+Em F7, a verificação física da última vaga, pedestre, saída parcial, lotação e portas passou antes de entrar. O primeiro jogador ocupou A12. U registrou 229,5, 182,8 e 39,5 com PÉ 0,00 e vida preservada. R voltou ao estacionamento. O outro jogador recebeu B12 e viu o primeiro carro. L concluiu ORLA OK. E, 6 e 6 mostraram o piloto sentado com um toque e depois em pé em Y 3,0, mantendo o carro no cinema. G, G e 4 trocaram o Brasa pelo Maré em B12. T registrou 76,4 studs. Encerrei F7 e voltei a Teste com uma única janela. No novo F5, marcar Cine 07 mostrou 284 studs desde a chegada. Próximo passo, completar os pontos de T18 e T19 indicados no quadro. Referência Git por P5-03.
+
+A verificação final de D48 incluiu o iniciador, 26 suítes Luau, compilação e os três builds. Conferi a presença de CityMap, CityTour, ParkingChecked e dos dois modelos no Arena.rbxlx gerado, além dos vínculos, IDs, sessões históricas e integridade de legacy.

@@ -14,7 +14,7 @@ Vence o último carro com vida. Se for eliminado, você acompanha os sobrevivent
 
 ## Evolução proposta para o cais
 
-Na [proposta de cidade](docs/CIDADE.md), cada pessoa pode colecionar veículos, chamar um deles em uma vaga livre, dirigir pelas ruas e descer perto dos destinos. Café, cinema e edifícios de partida compartilham um bairro. Os atalhos preservam a entrada rápida no combate. P5 descreve a hipótese e os testes previstos. A versão jogável já abre a circulação no Cais 07 e conserva a retirada nos três boxes atuais.
+Na [proposta de cidade](docs/CIDADE.md), cada pessoa pode colecionar veículos, chamar um deles em uma vaga livre, dirigir pelas ruas e descer perto dos destinos. Café, cinema e edifícios de partida compartilham um bairro. Os atalhos preservam a entrada rápida no combate. P5 descreve a hipótese e os testes previstos. O piloto de nove quadras oferece dois modelos por sessão, 24 vagas, retirada e saída na rua. A confirmação de dupla ao volante e a coleção permanente são etapas posteriores.
 
 ## O que entra no piloto
 
