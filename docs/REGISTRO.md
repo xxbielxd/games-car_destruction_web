@@ -12,7 +12,7 @@
 | [QuayTrial](../roblox/src/server/QuayTrial.luau) e [teste](../roblox/tests/quay.test.luau) | Travessia da praça, avenida leste, fachada e verificação do pedestre em T19 |
 | [Promenade](../roblox/src/server/Promenade.luau) e [CityMap](../roblox/src/client/CityMap.luau) | Construção das nove quadras e mapa com destino e veículo estacionado |
 | [MotorPool](../roblox/src/server/MotorPool.luau), [Parking](../roblox/src/server/Parking.luau) e [teste](../roblox/tests/parking.test.luau) | Carros urbanos, portas e reservas. checkLayout testa recuperação de montagem e checkLast disputa a última vaga em F7 |
-| [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas da rua da garagem ao cinema pela praça e pela orla |
+| [CityTour](../roblox/src/server/CityTour.luau) e [teste](../roblox/tests/tour.test.luau) | Rotas automáticas até o cinema, velocidade de aproximação e frenagem diante de outro carro |
 | [Pilot](../roblox/src/server/Pilot.luau), [PilotMotion](../roblox/src/client/PilotMotion.luau), [Stride](../roblox/src/shared/Stride.luau) e [teste](../roblox/tests/pilot.test.luau) | Corpo local do piloto, movimentos e poses |
 | [Lineup](../roblox/src/server/Lineup.luau) e [Harbor](../roblox/src/shared/Harbor.luau) | Ordem das partidas, convites, limites da praça, largadas do teste e validação de comandos |
 | [Padrões](PADROES.md) | Preferências reutilizáveis, Git e modelos de registro |
@@ -362,3 +362,9 @@ Em MotorPool, a reserva terminava assim que o chassi ocupava a vaga. Forcei a in
 ClubView e Club oferecem J a pé somente no Studio. Em F7, dois pedidos confirmados em clientes diferentes passam por MotorPool.enter na mesma atualização, com 23 volumes temporários. O servidor registrou Player2 embarcado na única A12 e Player1 a pé. Vi o Brasa parado e o aviso de lotação no cliente do Maré. Fechei o cliente do Brasa, aguardei um piloto no cais e 4 entregou o Maré SUV na A12 sem sobreposição. O ensaio usa duas instâncias locais. A medição de capacidade fica em E-01.
 
 Atualizei AGENTS, o mapa, o quadro e T18. O iniciador, as 26 suítes, a compilação, os três builds, os links locais, os IDs, o histórico e legacy passaram na revisão. Próximo passo em T19, repetir a avenida bloqueada com T e E no primeiro cliente e L no segundo. Referência Git por P5-02.
+
+### 2026-12-26 · P5-03 · D50 · Passeio com a avenida bloqueada
+
+Em F7, T percorreu 75,5 studs. E deixou o primeiro piloto ao lado do carro. O passeio L do segundo bateu no carro parado, continuou acelerando e terminou em FALHA aos 36 s. MotorPool agora consulta o espaço à frente do para-choque nos passeios. CityTour considera a distância de frenagem e dá três segundos para a passagem liberar. Se a via continuar ocupada, interrompe o passeio com o carro parado. O motorista pode assumir a qualquer momento. A consulta só considera carros urbanos. Direção livre, travessia a pé e combate seguem iguais. A primeira reta da orla agora permite atingir 96 studs/s para a medição de T19.
+
+Na repetição, o primeiro piloto permaneceu em pé. O segundo freou com espaço visível, mostrou AGUARDANDO VIA e depois VIA OCUPADA. Após G no primeiro e novo L no segundo, o painel confirmou ORLA OK no Cine 07. A retomada antes do limite ficou coberta pela simulação. tour.test verifica as duas rotas, as paradas a três distâncias e a velocidade da reta em 30, 60 e 120 Hz. Atualizei o mapa, AGENTS, PC, T19 e quadro. Próximo passo, medir quadro, memória e continuidade do piso durante os passeios. Referência Git por P5-03.

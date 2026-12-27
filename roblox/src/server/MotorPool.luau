@@ -425,6 +425,15 @@ local function crossing(self,d,now)
     return 0,0,true
 end
 
+local function traffic(car,lap,speed)
+    local range=tour.sight(lap,speed)
+    local frame=car.CFrame*at(0,0,-(car.Size.Z+range)/2)
+    for _,part in workspace:GetPartBoundsInBox(frame,v(car.Size.X+1,2,range)) do
+        if part~=car and part:GetAttribute("Urban") then return true end
+    end
+    return false
+end
+
 function Pool:step(d,now,dt)
     local car=d.car
     local p=car.Position
@@ -437,11 +446,15 @@ function Pool:step(d,now,dt)
     end
     local g,s,b=h.controls(now-d.last,d.gas,d.steer,d.brake)
     if d.lap and d.lap.path then
-        local f,result=car.CFrame.LookVector,nil
-        g,s,b,result=tour.step(d.lap,now,p.X-h.origin,p.Z,f.X,f.Z,car.AssemblyLinearVelocity.Magnitude)
+        local f,speed=car.CFrame.LookVector,car.AssemblyLinearVelocity.Magnitude
+        local waiting,result=d.lap.waiting,nil
+        g,s,b,result=tour.step(d.lap,now,p.X-h.origin,p.Z,f.X,f.Z,speed,traffic(car,d.lap,speed))
         if result then
-            car:SetAttribute("Lap","CINE 07    /    "..d.lap.name.."    /    "..result)
+            car:SetAttribute("Lap","CINE 07  /  "..d.lap.name.."  /  "..result)
             d.lap=nil
+        elseif waiting~=d.lap.waiting then
+            car:SetAttribute("Lap",if d.lap.waiting then "CINE 07    /    AGUARDANDO VIA"
+                else "CINE 07    /    VIA "..d.lap.name)
         end
     elseif d.lap and d.lap.index then
         g,s,b=crossing(self,d,now)

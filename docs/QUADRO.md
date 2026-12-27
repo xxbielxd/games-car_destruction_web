@@ -1,6 +1,6 @@
 # Quadro de desenvolvimento
 
-**Última atualização em 26/12/2026.** Prioridade para o bairro em P5-02 e P5-03. Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
+**Última atualização em 26/12/2026.** Prioridade para o bairro em P5-03. Retomar T16 em P4-05 e depois T17 em P4-06 antes de P4-03. P4-02 aguarda avaliação de áudio no PC.
 
 Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho parcial, acrescentar “em andamento” ou “bloqueado” na linha com o passo restante. Os IDs T00–T21 remetem aos [roteiros de teste](TESTES.md). Dentro de cada fase, seguir a ordem indicada, salvo dependência explícita.
 
@@ -61,7 +61,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [cidade](CIDADE.md) e D43.
 - [x] P5-02 · Coleção por sessão, 24 vagas e T18 em D47 a D49. Validados obstrução, falha de montagem, lotação com R, dois pedidos na mesma atualização e reuso da A12 após desconexão em F7.
 - [x] P5-06 · Abrir o centro do cais, calçadas e becos a pé e de carro. T19 no cais inicial em F5 e F7, D44. Para reconhecer a cidade de D48, ver [Cais 07 no PC](PC.md#cais-07).
-- [ ] P5-03 · Em andamento. Antecipado com P5-02 a pedido do jogador. Cidade de nove quadras jogável, P e L até o cinema, café e retorno ao veículo validados em D48. Em T19 faltam volta manual com A/D, medir desempenho e repetir bloqueios em circulação com dois clientes.
+- [ ] P5-03 · Em andamento. Nove quadras, café e rotas ao cinema em D48. Bloqueio na avenida e nova tentativa em F7 validados em D50. Em T19 faltam volta manual com A/D, medidas de desempenho e aproximação da varanda com dois clientes.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
 

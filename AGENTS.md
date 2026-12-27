@@ -21,6 +21,8 @@ O projeto ativo é um jogo Roblox em Luau. Este arquivo substitui o guia da vers
 
 ## Marcos
 
+- 2026-12-26 · P5-03 · D50 no [registro](docs/REGISTRO.md). Em T19, a reta inicial de L chega à velocidade máxima. Para bloquear o passeio em F7, usar 4, T e E em um cliente e 4 e L no outro. A frenagem automática vale só para P e L.
+
 - 2026-12-26 · P5-02 · D49 no [registro](docs/REGISTRO.md). T18 força falha de montagem e verifica a devolução da vaga. Em F7 usar J a pé nos dois clientes, fechar só o primeiro e retirar com 4 no segundo.
 
 - 2026-12-26 · P5-02 e P5-03 · D48 no [registro](docs/REGISTRO.md). A Arena padrão abre a [cidade de nove quadras](docs/CIDADE.md). Em F5, G seleciona, 4 dirige, P e L demonstram os caminhos até o cinema. E desce e G guarda o carro. Preservar a reserva física em R. Repetir T16, T18 e T19.

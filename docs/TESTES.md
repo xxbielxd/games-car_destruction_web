@@ -94,6 +94,8 @@ Antes da chegada dos pilotos, o Studio executa MotorPool.checkLayout e marca Par
 
 ### T19 · Cidade e segurança dos pedestres
 
+**Avenida ocupada.** Em F7, usar 4, T e esperar T16 OK no primeiro cliente. Descer com E e ficar junto ao carro. No segundo usar 4 e L. Exigir espaço entre os carros, pedestre em pé e mensagem AGUARDANDO VIA. Se o primeiro guardar o carro com G antes de três segundos de bloqueio, o passeio deve prosseguir. Com bloqueio prolongado, exigir VIA OCUPADA e controle manual. Guardar o carro do primeiro e repetir L até ORLA OK. A suíte tour.test simula também aproximações a diferentes velocidades e separações a 30, 60 e 120 Hz.
+
 **Travessia.** Em F5, pressionar U a pé na chegada e conferir se o piloto chega ao asfalto sem reaparecer na praça. Pressionar 4, esperar a transição e usar U sem acelerar. O servidor conduz três trajetos e só posiciona o carro no começo de cada trecho. Esperado T19 OK com 211 a 242 studs na praça, 165 a 195 na avenida leste e 38 a 41 na aproximação da parede fechada do café. O desvio lateral máximo é 1,5 stud. Dirigir ou frear interrompe a demonstração. Repetir T para testar a reta anterior.
 
 Em F7 com dois clientes na Arena padrão, deixar um piloto parado no ponto inicial. No outro usar 4 e U. O servidor exige passagem do chassi pela posição do piloto, deslocamento máximo inferior a 0,5 stud e nenhuma perda de vida durante a travessia. Conferir PÉ no resultado e confirmar que o outro jogador pode caminhar depois.
