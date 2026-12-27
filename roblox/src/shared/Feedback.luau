@@ -22,6 +22,13 @@ function Feedback.dust(sliding,side,gap)
     return math.round(8 + 24*math.clamp((math.abs(side)-5)/27,0,1))
 end
 
+-- The club can detach the observer before Life changes back to full.
+function Feedback.restoreShell(state)
+    if not state.hidden then return end
+    for part,original in state.hidden do part.Transparency = original end
+    state.hidden = nil
+end
+
 -- The player's root stays replicated for the HUD and the next round. Hide
 -- the shell under the explosion, preserving the panel-specific local trim.
 function Feedback.hideWreck(body,state,life)
@@ -33,9 +40,8 @@ function Feedback.hideWreck(body,state,life)
                 part.Transparency = 1
             end
         end
-    elseif life > 0 and state.hidden then
-        for part,original in state.hidden do part.Transparency = original end
-        state.hidden = nil
+    elseif life > 0 then
+        Feedback.restoreShell(state)
     end
 end
 

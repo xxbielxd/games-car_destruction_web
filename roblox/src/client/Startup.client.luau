@@ -29,6 +29,7 @@ end
 local marks = if not rayStep then require(script.Parent:WaitForChild("SkidMarks"))(car) else nil
 local feedback = if not rayStep then require(script.Parent:WaitForChild("CrashView"))(car) else nil
 local fadeWalls = require(script.Parent:WaitForChild("FadeWalls"))
+local cameraArm = require(script.Parent:WaitForChild("CameraArm"))
 local faded = {}
 local camera = workspace.CurrentCamera
 local gui = Instance.new("ScreenGui")
@@ -349,6 +350,14 @@ run.RenderStepped:Connect(function(dt)
     local aim = view * Vector3.new(0,0,-6)
     if smooth then
         aim = aim:Lerp(center + heading * 7, math.exp(-math.abs(yaw) * 3))
+    end
+    if not rayStep and car:GetAttribute("Hub")~="Drive" then
+        local offset=eye-center
+        local distance,lift=cameraArm(yard,center.X,center.Z,offset.X,offset.Z)
+        if distance<1 then
+            eye=center+Vector3.new(offset.X*distance,offset.Y+lift,offset.Z*distance)
+            aim=center:Lerp(aim,distance)
+        end
     end
     camera.CameraType = Enum.CameraType.Scriptable
     local frame = CFrame.lookAt(eye, aim)

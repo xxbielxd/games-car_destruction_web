@@ -69,6 +69,7 @@ tags:GetInstanceRemovedSignal("ArenaCar"):Connect(function(body)
     local state = outlets[body]
     if state then
         state.connection:Disconnect()
+        feedback.restoreShell(state)
         if state.outlet then state.outlet:Destroy() end
         outlets[body] = nil
     end

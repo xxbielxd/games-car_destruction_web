@@ -169,6 +169,8 @@ local function fence(root,frame,length)
 end
 
 local function surroundings(root)
+    -- Backdrop below the playing surface, visible when the camera rises by a wall.
+    part(root,"Piso externo",v(540,0.2,680),cf(0,-0.34,0),steel,mat.Asphalt)
     local light = game:GetService("Lighting")
     light.ClockTime,light.Brightness = 15.7,2.4
     light.OutdoorAmbient,light.Ambient = rgb(144,151,166),rgb(95,97,111)

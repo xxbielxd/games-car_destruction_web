@@ -90,4 +90,15 @@ for i=1,5 do
     feedback.hideWreck(body,data,200)
     assert(lamp.Transparency == 0 and glass.Transparency == 0.4 and roof.Transparency == 1 and data.hidden == nil)
 end
-print("T05: countdown, clock, recovery lock, result, timeout, draws, spectator and reset OK")
+-- T06: the club removes ArenaCar before publishing the next Life.
+-- Both the lobby and the next observer must inherit a visible shell.
+for i=1,3 do
+    feedback.hideWreck(body,data,0)
+    feedback.restoreShell(data)
+    feedback.restoreShell(data)
+    assert(not data.hidden and lamp.Transparency==0 and glass.Transparency==0.4)
+    data={}
+    feedback.hideWreck(body,data,200)
+    assert(lamp.Transparency==0 and glass.Transparency==0.4 and roof.Transparency==1)
+end
+print("T05/T06: countdown, recovery, results, spectator and shell after tag removal OK")
