@@ -14,6 +14,10 @@ Se o plugin não aparecer após a primeira instalação, reinicie o Studio uma v
 
 ## Cais 07
 
+**Como reconhecer a versão com a praça aberta.** Em **Arena.rbxlx**, F5 começa a pé no Cais 07. Há três boxes à esquerda, os terminais à frente e o café à direita. A pista continua em volta da praça e o carro começa nela. Pressione **4 · Dirigir**, espere a porta fechar e procure **U · Cruzar a praça**. Para experimentar, clique nesse botão e solte WASD e Espaço até aparecer **T19 OK**. Você também pode sair do asfalto por conta própria.
+
+Se abrir o Pátio 07 com os bots, use **Voltar ao cais**. Se o botão U faltar ao volante no Studio, pare com Shift+F5, confira o título do lugar e a conexão do Rojo acima. Abra o teste de novo. O cinema e o estacionamento de 24 vagas fazem parte da [proposta de cidade](CIDADE.md). Não há outro arquivo do Studio para abrir esse bairro.
+
 Use WASD para andar. Perto de um terminal ou de um carro da oficina, segure E. Os botões na tela e as teclas numéricas funcionam mesmo à distância.
 
 - **1** abre a largada contra os bots. **2** procura um rival neste servidor. Enquanto aguarda, você pode andar, conversar e sentar. Backspace cancela a espera.

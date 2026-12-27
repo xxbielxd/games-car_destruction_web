@@ -60,7 +60,7 @@ Cada caixa marcada exige evidência no [registro](REGISTRO.md). Para trabalho pa
 
 - [x] P5-01 · Estudar circulação urbana, coleção, vagas seguras, locais sociais, partidas e interesse do público. Ver [proposta](CIDADE.md) e D43. Somente o planejamento foi concluído.
 - [ ] P5-02 · Após P4-05 e P5-01, prototipar coleção por sessão, retirada segura e estacionamento em dois clientes. T18.
-- [x] P5-06 · Abrir o centro do cais atual, calçadas e becos a pé e de carro. T19 no cais em F5 e F7, D44.
+- [x] P5-06 · Abrir o centro do cais atual, calçadas e becos a pé e de carro. T19 no cais em F5 e F7, D44. Para reconhecer esta versão, ver [Cais 07 no PC](PC.md#cais-07).
 - [ ] P5-03 · Após P5-02 e P5-06, ampliar o bairro, duas rotas até o cinema, café e entrada e saída do veículo na rua. T19 no bairro ampliado.
 - [ ] P5-04 · Após P4-06 e P5-03, integrar prédios, fila em movimento, confirmação e volta da arena. T20.
 - [ ] P5-05 · Após P5-04, comparar o bairro com o cais atual antes de ampliar a cidade ou testar receita. T21.
